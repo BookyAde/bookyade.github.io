@@ -1,0 +1,3458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Bountiful Support Plus — Admin (Compiled Prototype)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+
+/* ===== shared tokens, layout, base components ===== */
+:root{
+    --ink: #12213A;
+    --ink-2: #1B2E4A;
+    --paper: #F7F9FA;
+    --card: #FFFFFF;
+    --line: #E3E8EC;
+    --teal: #0E8388;
+    --teal-tint: #E3F3F2;
+    --green: #2E7D5B;
+    --green-tint: #E7F3EC;
+    --amber: #C6852B;
+    --amber-tint: #FBF1E3;
+    --red: #B3413B;
+    --red-tint: #F8E9E7;
+    --grey: #5C6B7A;
+    --grey-tint: #EEF1F3;
+    --text-2: #5C6B7A;
+    --text-3: #8B98A6;
+  }
+  *{ box-sizing:border-box; }
+  body{
+    margin:0;
+    min-height:100vh;
+    background:#E7EBEE;
+    font-family:'Inter', sans-serif;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding:40px 16px 64px;
+    gap:18px;
+  }
+  .label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:#5C6B7A;
+  }
+  .phone{
+    width:340px;
+    height:700px;
+    background:var(--paper);
+    border-radius:52px;
+    border: 8px solid #05070C;
+    box-shadow: 0 24px 60px rgba(18,33,58,0.28), 0 2px 6px rgba(18,33,58,0.15);
+    position:relative;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+  }
+  .dynamic-island{
+    position:absolute;
+    top:16px;
+    left:50%;
+    transform:translateX(-50%);
+    width:100px;
+    height:28px;
+    background:#000;
+    border-radius:16px;
+    z-index:5;
+  }
+  .status-bar{
+    position:relative;
+    z-index:4;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    color:var(--paper);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    padding:16px 22px 0;
+  }
+  .header{
+    position:relative;
+    background: radial-gradient(circle at 80% 0%, rgba(14,131,136,0.20), transparent 55%), linear-gradient(160deg, var(--ink) 0%, var(--ink-2) 100%);
+    padding:10px 20px 18px;
+    flex-shrink:0;
+    border-radius:0 0 26px 26px;
+  }
+  .greeting{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:#7C93A8;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin:10px 0 2px;
+  }
+  .hero-row{
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+    margin-top:6px;
+  }
+  .hero-num{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:700;
+    font-size:44px;
+    line-height:0.85;
+    color:var(--paper);
+    letter-spacing:-0.02em;
+  }
+  .hero-caption{
+    font-family:'Inter', sans-serif;
+    font-size:12px;
+    line-height:1.25;
+    color:#9FB3C8;
+    padding-bottom:4px;
+  }
+  .live-chip{
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    background:rgba(14,131,136,0.20);
+    border:1px solid rgba(14,131,136,0.45);
+    border-radius:20px;
+    padding:6px 12px 6px 10px;
+    margin-top:12px;
+  }
+  .live-dot{
+    width:7px; height:7px; border-radius:50%;
+    background:var(--teal);
+    animation: pulse-dot 1.8s ease-in-out infinite;
+  }
+  .live-chip span{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    color:#CFEAE9;
+  }
+  .search-bar{
+    margin:14px 20px 0;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:13px;
+    padding:10px 13px;
+    flex-shrink:0;
+  }
+  .search-bar input{
+    border:none;
+    outline:none;
+    background:transparent;
+    font-family:'Inter', sans-serif;
+    font-size:13px;
+    color:var(--ink);
+    flex:1;
+    min-width:0;
+  }
+  .search-bar input::placeholder{ color:var(--text-3); }
+  .filter-row{
+    display:flex;
+    gap:8px;
+    padding:12px 20px 0;
+    flex-shrink:0;
+    overflow-x:auto;
+  }
+  .filter-row::-webkit-scrollbar{ display:none; }
+  .filter-chip{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px;
+    letter-spacing:0.02em;
+    padding:6px 12px;
+    border-radius:20px;
+    white-space:nowrap;
+    border:1px solid var(--line);
+    background:var(--card);
+    color:var(--text-2);
+    flex-shrink:0;
+  }
+  .filter-chip.active{
+    background:var(--ink);
+    border-color:var(--ink);
+    color:var(--paper);
+  }
+  .filter-chip .count{ opacity:0.6; margin-left:3px; }
+  .content{
+    flex:1;
+    overflow-y:auto;
+    padding:14px 20px 12px;
+  }
+  .content::-webkit-scrollbar{ display:none; }
+  .group-label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--text-3);
+    margin:14px 2px 8px;
+  }
+  .group-label:first-child{ margin-top:2px; }
+  .list{
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+  }
+  .item{
+    position:relative;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:11px 13px 11px 17px;
+    display:flex;
+    align-items:center;
+    gap:11px;
+    box-shadow:0 1px 2px rgba(18,33,58,0.03);
+    overflow:hidden;
+  }
+  .item::before{
+    content:"";
+    position:absolute;
+    left:0; top:0; bottom:0;
+    width:4px;
+  }
+  .item.on-shift{ background:#F3FAF7; border-color:rgba(46,125,91,0.16); }
+  .item.on-shift::before{ background:var(--green); }
+  .item.off-shift{ background:var(--card); }
+  .item.off-shift::before{ background:#C7D0D8; }
+  .item.flagged{ background:#FBF0EF; border-color:rgba(179,65,59,0.22); }
+  .item.flagged::before{ background:var(--red); }
+  .avatar{
+    width:38px; height:38px; border-radius:11px;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:700;
+    font-size:13px;
+    flex-shrink:0;
+  }
+  .item-body{ flex:1; min-width:0; }
+  .item-name{
+    font-size:13px;
+    font-weight:600;
+    color:var(--ink);
+  }
+  .item-sub{
+    font-size:11.5px;
+    color:var(--text-2);
+    margin-top:1px;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+  .item-meta{
+    display:flex;
+    flex-direction:column;
+    align-items:flex-end;
+    gap:5px;
+    flex-shrink:0;
+  }
+  .chip{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:9.5px;
+    letter-spacing:0.03em;
+    padding:3px 8px;
+    border-radius:20px;
+    white-space:nowrap;
+  }
+  .chip.green{ background:var(--green-tint); color:var(--green); }
+  .chip.grey{ background:var(--grey-tint); color:var(--grey); }
+  .chip.red{ background:var(--red-tint); color:var(--red); }
+  .item-score{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px;
+    color:var(--text-3);
+  }
+  .gps-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:4px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:9.5px;
+    padding:4px 7px 4px 6px;
+    border-radius:9px;
+    border:1px solid var(--line);
+    background:#fff;
+    color:var(--text-2);
+    cursor:pointer;
+  }
+  .gps-btn.ok{ color:var(--green); border-color:rgba(46,125,91,0.32); background:#F3FAF7; }
+  .gps-btn.bad{ color:var(--red); border-color:rgba(179,65,59,0.32); background:#FBF0EF; }
+  .gps-btn svg{ flex-shrink:0; }
+  .gps-btn .chev{ opacity:0.55; }
+  .fab{
+    position:absolute;
+    right:20px;
+    bottom:78px;
+    width:52px;
+    height:52px;
+    border-radius:16px;
+    background:var(--ink);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow:0 10px 24px rgba(18,33,58,0.35);
+    z-index:6;
+    cursor:pointer;
+  }
+  .fab svg{ color:var(--teal); }
+  .tab-bar{
+    flex-shrink:0;
+    display:flex;
+    align-items:center;
+    background:var(--card);
+    border-top:1px solid var(--line);
+    padding:9px 8px 8px;
+  }
+  .tab{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:3px;
+  }
+  .tab .icon-wrap{
+    position:relative;
+    width:24px; height:24px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .tab span{
+    font-size:9.5px;
+    color:var(--text-3);
+    font-weight:500;
+  }
+  .tab.active span{ color:var(--ink); font-weight:600; }
+  .tab.active .icon-wrap svg{ color:var(--teal); }
+  .icon-wrap svg{ color:var(--teal); }
+  .tab-badge{
+    position:absolute;
+    top:-4px; right:-6px;
+    background:var(--red);
+    color:#fff;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:8.5px;
+    width:14px; height:14px;
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    border:2px solid var(--card);
+  }
+@keyframes pulse-dot{
+    0%,100%{ box-shadow:0 0 0 0 rgba(14,131,136,0.55); }
+    50%{ box-shadow:0 0 0 5px rgba(14,131,136,0); }
+  }
+
+/* ===== overview / dashboard ===== */
+.hero-wave{
+    width:100%;
+    height:42px;
+    margin:8px 0 4px;
+    display:block;
+  }
+  .hero-wave path{
+    fill:none;
+    stroke:var(--teal);
+    stroke-width:2;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+    opacity:0.8;
+  }
+  .stat-grid{
+    display:grid;
+    grid-template-columns:1.25fr 1fr;
+    grid-template-rows:auto auto;
+    gap:10px;
+    margin-bottom:24px;
+  }
+  .stat-card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:14px;
+    box-shadow:0 1px 2px rgba(18,33,58,0.04);
+  }
+  .stat-card.hero-stat{
+    grid-row:span 2;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    padding:16px 10px;
+    background:linear-gradient(180deg,#FFFFFF 0%,#FBFCFD 100%);
+  }
+  .ring-wrap{ position:relative; width:84px; height:84px; }
+  .ring-wrap .ring-num{
+    position:absolute;
+    inset:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:17px;
+    font-weight:500;
+    color:var(--ink);
+  }
+  .stat-num{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:22px;
+    font-weight:500;
+    color:var(--ink);
+    line-height:1;
+  }
+  .stat-num.flag{ color:var(--red); }
+  .stat-label{
+    font-size:11.5px;
+    color:var(--text-2);
+    margin-top:5px;
+  }
+  .stat-card.warn-card{
+    background:var(--red-tint);
+    border-color:rgba(179,65,59,0.18);
+  }
+  .stat-card.warn-card .stat-label{ color:var(--red); opacity:0.85; }
+  .item.ok{ background:#F3FAF7; border-color:rgba(46,125,91,0.16); }
+  .item.ok::before{ background:var(--green); }
+  .item.late{ background:#FDF7EE; border-color:rgba(198,133,43,0.22); }
+  .item.late::before{ background:var(--amber); }
+  .item.missed{ background:#FBF0EF; border-color:rgba(179,65,59,0.22); }
+  .item.missed::before{ background:var(--red); }
+  .greeting .nav-label{ color:#5C7A8C; }
+  .hero-of{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:500;
+    font-size:22px;
+    color:#6E8AA0;
+  }
+  .section-title{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin:0 0 10px;
+  }
+  .section-title h2{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:14.5px;
+    font-weight:700;
+    color:var(--ink);
+    margin:0;
+  }
+  .section-title a{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px;
+    color:var(--teal);
+    text-decoration:none;
+    letter-spacing:0.02em;
+  }
+  .item-time{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px;
+    color:var(--text-3);
+  }
+  .avatar.warn{ background:var(--amber-tint); color:var(--amber); }
+  .avatar.alert{ background:var(--red-tint); color:var(--red); }
+
+/* ===== shifts ===== */
+.date-strip{
+    display:flex; gap:8px; padding:14px 20px 0; flex-shrink:0; overflow-x:auto;
+  }
+  .date-strip::-webkit-scrollbar{ display:none; }
+  .date-pill{
+    display:flex; flex-direction:column; align-items:center; gap:3px;
+    background:var(--card); border:1px solid var(--line); border-radius:13px;
+    padding:8px 12px; flex-shrink:0; min-width:44px;
+  }
+  .date-pill .dow{ font-family:'IBM Plex Mono', monospace; font-size:9px; color:var(--text-3); text-transform:uppercase; }
+  .date-pill .dnum{ font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:15px; color:var(--ink); }
+  .date-pill.selected{ background:var(--ink); border-color:var(--ink); }
+  .date-pill.selected .dow{ color:#9FB3C8; }
+  .date-pill.selected .dnum{ color:var(--paper); }
+  .date-pill .dot{ width:4px; height:4px; border-radius:50%; background:var(--teal); margin-top:1px; }
+  .group-label .n{ background:var(--grey-tint); color:var(--text-2); padding:1px 6px; border-radius:8px; font-size:9.5px; }
+  .chip.teal{ background:var(--teal-tint); color:var(--teal); }
+  .item.progress{ background:#F3FAF7; border-color:rgba(46,125,91,0.16); }
+  .item.progress::before{ background:var(--green); }
+  .item.upcoming::before{ background:var(--teal); }
+  .item.done{ opacity:0.75; }
+  .item.done::before{ background:#C7D0D8; }
+  .time-col{
+    display:flex; flex-direction:column; align-items:center; gap:2px; flex-shrink:0; width:46px;
+  }
+  .time-start{ font-family:'IBM Plex Mono', monospace; font-size:12.5px; font-weight:500; color:var(--ink); }
+  .time-end{ font-family:'IBM Plex Mono', monospace; font-size:9.5px; color:var(--text-3); }
+
+/* ===== alerts ===== */
+.alert-card{
+    position:relative; background:var(--card); border:1px solid var(--line); border-radius:16px;
+    padding:14px 14px 12px 18px; margin-bottom:12px; box-shadow:0 1px 3px rgba(18,33,58,0.05); overflow:hidden;
+  }
+  .alert-card::before{ content:""; position:absolute; left:0; top:0; bottom:0; width:4px; }
+  .alert-card.missed{ background:#FBF0EF; border-color:rgba(179,65,59,0.2); }
+  .alert-card.missed::before{ background:var(--red); }
+  .alert-card.late{ background:#FDF7EE; border-color:rgba(198,133,43,0.24); }
+  .alert-card.late::before{ background:var(--amber); }
+  .alert-top{ display:flex; align-items:center; gap:10px; margin-bottom:11px; }
+  .alert-name{ font-size:13.5px; font-weight:600; color:var(--ink); }
+  .alert-sub{ font-size:11.5px; color:var(--text-2); margin-top:1px; }
+  .alert-time{
+    margin-left:auto; font-family:'IBM Plex Mono', monospace; font-size:10.5px; color:var(--text-3); flex-shrink:0;
+  }
+  .alert-body{ display:flex; gap:12px; align-items:center; margin-bottom:12px; }
+  .mini-map{
+    position:relative; width:64px; height:64px; border-radius:12px; overflow:hidden; flex-shrink:0;
+    background:
+      linear-gradient(0deg, rgba(18,33,58,0.06) 1px, transparent 1px) 0 0/14px 14px,
+      linear-gradient(90deg, rgba(18,33,58,0.06) 1px, transparent 1px) 0 0/14px 14px,
+      #EAF0F2;
+  }
+  .mini-map .zone{
+    position:absolute; left:50%; top:50%; width:38px; height:38px; transform:translate(-50%,-50%);
+    border-radius:50%; border:1.5px dashed var(--teal); background:rgba(14,131,136,0.08);
+  }
+  .mini-map .pin{
+    position:absolute; left:68%; top:32%; transform:translate(-50%,-50%); color:var(--red);
+  }
+  .mini-map.nosignal{ display:flex; align-items:center; justify-content:center; }
+  .mini-map.nosignal svg{ color:var(--text-3); }
+  .alert-reason{ flex:1; min-width:0; }
+  .reason-label{
+    font-family:'IBM Plex Mono', monospace; font-size:9.5px; letter-spacing:0.05em; text-transform:uppercase;
+    margin-bottom:3px;
+  }
+  .reason-label.red{ color:var(--red); }
+  .reason-label.amber{ color:var(--amber); }
+  .reason-text{ font-size:12px; color:var(--ink); line-height:1.4; }
+  .reason-text b{ font-family:'IBM Plex Mono', monospace; font-weight:500; }
+  .alert-actions{ display:flex; gap:8px; }
+  .action-btn{
+    flex:1; text-align:center; padding:8px 6px; border-radius:10px; font-size:11.5px; font-weight:600;
+    display:flex; align-items:center; justify-content:center; gap:5px;
+  }
+  .action-btn.call{ background:var(--card); border:1px solid var(--line); color:var(--ink); }
+  .action-btn.resolve{ background:var(--ink); color:var(--paper); }
+.header.header-danger{
+    position:relative;
+    background: radial-gradient(circle at 80% 0%, rgba(179,65,59,0.22), transparent 55%), linear-gradient(160deg, var(--ink) 0%, var(--ink-2) 100%);
+    padding:10px 20px 16px; flex-shrink:0; border-radius:0 0 26px 26px;
+  }
+.live-chip.live-chip-danger{
+    display:inline-flex; align-items:center; gap:7px; background:rgba(179,65,59,0.20);
+    border:1px solid rgba(179,65,59,0.45); border-radius:20px; padding:6px 12px 6px 10px; margin-top:12px;
+  }
+.live-dot.live-dot-danger{ width:7px; height:7px; border-radius:50%; background:var(--red); animation:pulse-dot 1.8s ease-in-out infinite; }
+
+/* ===== more ===== */
+.profile-card{
+    flex-shrink:0; margin-top:44px; padding:14px 20px 18px;
+    display:flex; align-items:center; gap:13px;
+    background:var(--card); border-bottom:1px solid var(--line);
+  }
+  .profile-avatar{
+    width:52px; height:52px; border-radius:15px; background:var(--ink);
+    color:var(--paper); display:flex; align-items:center; justify-content:center;
+    font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:17px; flex-shrink:0;
+  }
+  .profile-text{ flex:1; min-width:0; }
+  .profile-name{ font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:15.5px; color:var(--ink); }
+  .profile-sub{ font-size:11.5px; color:var(--text-2); margin-top:2px; }
+  .profile-chev{ color:var(--text-3); flex-shrink:0; }
+  .section-label:first-child{ margin-top:0; }
+  .menu-list{
+    background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden;
+  }
+  .menu-item{
+    display:flex; align-items:center; gap:12px; padding:12px 14px;
+    border-bottom:1px solid var(--line);
+  }
+  .menu-item:last-child{ border-bottom:none; }
+  .menu-icon{
+    width:32px; height:32px; border-radius:9px; background:var(--teal-tint); color:var(--teal);
+    display:flex; align-items:center; justify-content:center; flex-shrink:0;
+  }
+  .menu-icon.danger{ background:#F8E9E7; color:var(--red); }
+  .menu-text{ flex:1; min-width:0; }
+  .menu-title{ font-size:13.5px; font-weight:600; color:var(--ink); }
+  .menu-sub{ font-size:11px; color:var(--text-2); margin-top:1px; }
+  .menu-chev{ color:var(--text-3); flex-shrink:0; }
+  .menu-badge{
+    font-family:'IBM Plex Mono', monospace; font-size:10px; color:var(--text-2);
+    background:#EEF1F3; padding:2px 7px; border-radius:8px; flex-shrink:0;
+  }
+  .menu-item.danger .menu-title{ color:var(--red); }
+  .app-version{
+    text-align:center; font-family:'IBM Plex Mono', monospace; font-size:10px;
+    color:var(--text-3); margin-top:22px; letter-spacing:0.04em;
+  }
+
+/* ===== clients ===== */
+.back-row{ display:flex; align-items:center; gap:8px; margin-bottom:10px; }
+  .back-btn{
+    width:26px; height:26px; display:flex; align-items:center; justify-content:center;
+    border-radius:8px; background:rgba(255,255,255,0.1); color:var(--paper); flex-shrink:0;
+  }
+  .item-worker{
+    display:flex; align-items:center; gap:5px; margin-top:6px;
+    font-size:11px; color:var(--text-2);
+  }
+  .item-worker svg{ color:var(--text-3); flex-shrink:0; }
+  .radius-chip{
+    display:flex; align-items:center; gap:4px;
+    font-family:'IBM Plex Mono', monospace; font-size:9.5px; color:var(--teal);
+    background:var(--teal-tint); padding:4px 8px; border-radius:9px;
+  }
+  .radius-chip svg{ flex-shrink:0; }
+  .chip-status{
+    font-family:'IBM Plex Mono', monospace; font-size:9px; letter-spacing:0.03em;
+    padding:2px 7px; border-radius:20px; background:var(--grey-tint); color:var(--grey);
+  }
+
+/* ===== forms (add worker / add client) ===== */
+.topbar{
+    flex-shrink:0;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:14px 20px 12px;
+    background:var(--card);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar h1{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:700;
+    font-size:16px;
+    color:var(--ink);
+    margin:0;
+  }
+  .photo-row{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    margin-bottom:22px;
+  }
+  .photo-circle{
+    width:64px; height:64px;
+    border-radius:50%;
+    background:var(--teal-tint);
+    border:1.5px dashed var(--teal);
+    display:flex; align-items:center; justify-content:center;
+    color:var(--teal);
+    flex-shrink:0;
+  }
+  .photo-text{
+    font-size:12px;
+    color:var(--text-2);
+    line-height:1.4;
+  }
+  .photo-text b{ color:var(--ink); font-family:'Space Grotesk', sans-serif; font-size:13px; display:block; margin-bottom:2px; }
+  .section-label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--text-3);
+    margin:0 0 10px;
+  }
+  .field{
+    margin-bottom:14px;
+  }
+  .field label{
+    display:block;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10px;
+    letter-spacing:0.05em;
+    text-transform:uppercase;
+    color:var(--text-2);
+    margin-bottom:6px;
+  }
+  .field input, .field select{
+    width:100%;
+    border:1px solid var(--line);
+    background:var(--card);
+    border-radius:12px;
+    padding:11px 13px;
+    font-family:'Inter', sans-serif;
+    font-size:13.5px;
+    color:var(--ink);
+    outline:none;
+  }
+  .field input:focus, .field select:focus{
+    border-color:var(--teal);
+    box-shadow:0 0 0 3px rgba(14,131,136,0.12);
+  }
+  .field input::placeholder{ color:var(--text-3); }
+  .role-row{
+    display:flex;
+    gap:8px;
+  }
+  .role-pill{
+    flex:1;
+    text-align:center;
+    padding:9px 6px;
+    border-radius:11px;
+    border:1px solid var(--line);
+    background:var(--card);
+    font-size:12px;
+    font-weight:500;
+    color:var(--text-2);
+  }
+  .role-pill.selected{
+    background:var(--ink);
+    border-color:var(--ink);
+    color:var(--paper);
+  }
+  .divider{
+    height:1px;
+    background:var(--line);
+    margin:22px 0;
+  }
+  .geo-card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:16px;
+  }
+  .geo-head{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    margin-bottom:4px;
+  }
+  .geo-head svg{ color:var(--teal); flex-shrink:0; }
+  .geo-head h3{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:700;
+    font-size:13.5px;
+    color:var(--ink);
+    margin:0;
+  }
+  .geo-desc{
+    font-size:11.5px;
+    color:var(--text-2);
+    line-height:1.5;
+    margin:4px 0 14px;
+  }
+  .geo-map{
+    position:relative;
+    width:100%;
+    height:120px;
+    border-radius:12px;
+    overflow:hidden;
+    margin-bottom:14px;
+    background:
+      linear-gradient(0deg, rgba(18,33,58,0.05) 1px, transparent 1px) 0 0/20px 20px,
+      linear-gradient(90deg, rgba(18,33,58,0.05) 1px, transparent 1px) 0 0/20px 20px,
+      #EAF0F2;
+  }
+  .geo-pin{
+    position:absolute;
+    left:50%; top:50%;
+    transform:translate(-50%,-50%);
+    color:var(--ink);
+    z-index:2;
+  }
+  .geo-ring{
+    position:absolute;
+    left:50%; top:50%;
+    width:90px; height:90px;
+    transform:translate(-50%,-50%);
+    border-radius:50%;
+    background:rgba(14,131,136,0.14);
+    border:1.5px dashed var(--teal);
+  }
+  .radius-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .radius-val{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:19px;
+    font-weight:500;
+    color:var(--ink);
+  }
+  .radius-slider{
+    -webkit-appearance:none;
+    width:100%;
+    height:4px;
+    border-radius:2px;
+    background:var(--line);
+    margin-top:12px;
+    outline:none;
+  }
+  .radius-slider::-webkit-slider-thumb{
+    -webkit-appearance:none;
+    width:18px; height:18px;
+    border-radius:50%;
+    background:var(--teal);
+    border:3px solid #fff;
+    box-shadow:0 1px 4px rgba(18,33,58,0.3);
+    cursor:pointer;
+  }
+  .radius-labels{
+    display:flex;
+    justify-content:space-between;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:9.5px;
+    color:var(--text-3);
+    margin-top:5px;
+  }
+  .footer-bar{
+    position:absolute;
+    bottom:0; left:0; right:0;
+    background:var(--card);
+    border-top:1px solid var(--line);
+    padding:14px 20px 20px;
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+  }
+  .btn-primary{
+    background:var(--ink);
+    color:var(--paper);
+    text-align:center;
+    padding:13px;
+    border-radius:13px;
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:700;
+    font-size:14px;
+  }
+  .btn-secondary{
+    text-align:center;
+    padding:4px;
+    font-size:12.5px;
+    color:var(--text-2);
+    font-weight:500;
+  }
+
+/* ===== assign shift ===== */
+.picker{
+    display:flex; align-items:center; gap:10px;
+    border:1px solid var(--line); background:var(--card); border-radius:12px; padding:9px 12px;
+  }
+  .picker .pavatar{
+    width:30px; height:30px; border-radius:9px; background:var(--teal-tint); color:var(--teal);
+    display:flex; align-items:center; justify-content:center; font-family:'Space Grotesk', sans-serif;
+    font-weight:700; font-size:11.5px; flex-shrink:0;
+  }
+  .picker .ptext{ flex:1; min-width:0; }
+  .picker .pname{ font-size:13px; font-weight:600; color:var(--ink); }
+  .picker .psub{ font-size:11px; color:var(--text-2); }
+  .picker .pchev{ color:var(--text-3); flex-shrink:0; }
+  .time-row{ display:flex; gap:10px; }
+  .time-row .field{ flex:1; }
+  .repeat-row{ display:flex; gap:8px; }
+  .repeat-pill{
+    flex:1; text-align:center; padding:9px 6px; border-radius:11px; border:1px solid var(--line);
+    background:var(--card); font-size:12px; font-weight:500; color:var(--text-2);
+  }
+  .repeat-pill.selected{ background:var(--ink); border-color:var(--ink); color:var(--paper); }
+  .inherit-card{
+    background:var(--teal-tint); border:1px solid rgba(14,131,136,0.25);
+    border-radius:14px; padding:13px 14px; display:flex; gap:10px; align-items:flex-start;
+  }
+  .inherit-card svg{ color:var(--teal); flex-shrink:0; margin-top:1px; }
+  .inherit-title{ font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:12.5px; color:var(--ink); margin-bottom:3px; }
+  .inherit-desc{ font-size:11.5px; color:var(--text-2); line-height:1.5; }
+  .inherit-desc b{ font-family:'IBM Plex Mono', monospace; color:var(--teal); font-weight:500; }
+  textarea{
+    width:100%; border:1px solid var(--line); background:var(--card); border-radius:12px;
+    padding:11px 13px; font-family:'Inter', sans-serif; font-size:13px; color:var(--ink);
+    outline:none; resize:none; height:64px;
+  }
+  textarea::placeholder{ color:var(--text-3); }
+
+/* ===== splash ===== */
+.mark-wrap{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:18px;
+  }
+  .wordmark{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:700;
+    font-size:22px;
+    color:var(--paper);
+    letter-spacing:-0.01em;
+    text-align:center;
+  }
+  .wordmark .plus{ color:var(--teal); }
+  .status-bar .dot-cluster{ display:flex; gap:4px; align-items:center; }
+  .pulse-track{
+    width:210px;
+    height:34px;
+  }
+  .pulse-path{
+    fill:none;
+    stroke:var(--teal);
+    stroke-width:2.5;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+    stroke-dasharray:260;
+    stroke-dashoffset:260;
+    animation: draw 2.2s ease-in-out infinite;
+  }
+  .status-text{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.04em;
+    color:#7C93A8;
+    animation: fade 2.2s ease-in-out infinite;
+  }
+  .footer{
+    position:relative;
+    z-index:1;
+    text-align:center;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:9.5px;
+    letter-spacing:0.06em;
+    color:#4E647A;
+    padding-top:8px;
+  }
+  .home-indicator{
+    position:relative;
+    z-index:1;
+    width:120px;
+    height:5px;
+    background:#F7F9FA;
+    opacity:0.6;
+    border-radius:3px;
+    margin:0 auto;
+  }
+@keyframes draw{
+    0%   { stroke-dashoffset:260; opacity:0.35; }
+    45%  { stroke-dashoffset:0;   opacity:1; }
+    70%  { stroke-dashoffset:0;   opacity:1; }
+    100% { stroke-dashoffset:-260; opacity:0.35; }
+  }
+@keyframes fade{
+    0%,100%{ opacity:0.55; }
+    50%{ opacity:1; }
+  }
+
+/* ===== screen management ===== */
+.screen{ position:absolute; inset:0; display:none; flex-direction:column; }
+.screen.active{ display:flex; }
+
+/* ===== per-screen scoped fixes (splash + light-topbar status bar color) ===== */
+#screen-splash{
+  padding:0;
+}
+
+#screen-worker-create .status-bar,
+#screen-shift-assign .status-bar,
+#screen-more .status-bar,
+#screen-client-create .status-bar{
+  color: var(--ink);
+}
+
+/* ===== login ===== */
+.brand-row{ display:flex; align-items:center; gap:9px; margin:14px 0 20px; }
+  .brand-row .wordmark-sm{
+    font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:13.5px; color:var(--paper);
+  }
+  .brand-row .wordmark-sm .plus{ color:var(--teal); }
+  .welcome-title{
+    font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:23px; color:var(--paper);
+    letter-spacing:-0.01em; margin-bottom:6px;
+  }
+  .welcome-sub{ font-size:12.5px; color:#9FB3C8; line-height:1.4; }
+  .pw-wrap{ position:relative; }
+  .pw-wrap input{ padding-right:40px; }
+  .pw-toggle{
+    position:absolute; right:11px; top:50%; transform:translateY(-50%);
+    color:var(--text-3); cursor:pointer;
+  }
+  .forgot-row{ display:flex; justify-content:flex-end; margin:-6px 0 20px; }
+  .forgot-link{
+    font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--teal); font-weight:500;
+  }
+  .divider-row{ display:flex; align-items:center; gap:10px; margin:6px 0 18px; }
+  .divider-row .line{ flex:1; height:1px; background:var(--line); }
+  .divider-row span{ font-family:'IBM Plex Mono', monospace; font-size:10px; color:var(--text-3); text-transform:uppercase; }
+  .icon-btn-row{ display:flex; gap:11px; justify-content:center; margin-bottom:20px; }
+  .icon-btn{
+    width:52px; height:52px; border-radius:15px;
+    border:1px solid var(--line); background:var(--card);
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 1px 2px rgba(18,33,58,0.04);
+  }
+  .bio-row{ display:flex; align-items:center; gap:12px; margin-bottom:22px; }
+  .bio-row .bio-line{ flex:1; height:1px; background:var(--line); }
+  .bio-row .bio-label{
+    font-family:'IBM Plex Mono', monospace; font-size:9.5px; letter-spacing:0.06em;
+    text-transform:uppercase; color:var(--text-3); white-space:nowrap;
+  }
+  .bio-btn{
+    width:46px; height:46px; border-radius:14px;
+    border:1px solid rgba(14,131,136,0.3); background:var(--teal-tint);
+    display:flex; align-items:center; justify-content:center; color:var(--teal);
+  }
+  .signup-row{
+    text-align:center; font-size:12.5px; color:var(--text-2);
+  }
+  .signup-row .link{ color:var(--teal); font-weight:600; }
+  .footer-note{
+    text-align:center; font-family:'IBM Plex Mono', monospace; font-size:9.5px;
+    color:var(--text-3); letter-spacing:0.04em; margin-top:auto; padding-top:14px;
+  }
+
+/* ===== settings: check-in defaults ===== */
+.stepper-card{
+    background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px; margin-bottom:14px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .stepper-text .t{ font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:13px; color:var(--ink); }
+  .stepper-text .d{ font-size:11px; color:var(--text-2); margin-top:2px; max-width:180px; line-height:1.4; }
+  .stepper{ display:flex; align-items:center; gap:10px; flex-shrink:0; }
+  .stepper button{
+    width:28px; height:28px; border-radius:9px; border:1px solid var(--line); background:var(--paper);
+    display:flex; align-items:center; justify-content:center; color:var(--ink);
+  }
+  .stepper .val{ font-family:'IBM Plex Mono', monospace; font-size:14px; font-weight:500; color:var(--ink); min-width:34px; text-align:center; }
+  .toggle-card{
+    background:var(--card); border:1px solid var(--line); border-radius:16px; overflow:hidden; margin-bottom:22px;
+  }
+  .toggle-row{
+    display:flex; align-items:center; justify-content:space-between; padding:14px; border-bottom:1px solid var(--line);
+  }
+  .toggle-row:last-child{ border-bottom:none; }
+  .toggle-text .t{ font-size:13px; font-weight:600; color:var(--ink); }
+  .toggle-text .d{ font-size:11px; color:var(--text-2); margin-top:2px; max-width:200px; line-height:1.4; }
+  .switch{
+    width:44px; height:26px; border-radius:14px; background:var(--line); position:relative; flex-shrink:0; margin-left:10px;
+  }
+  .switch.on{ background:var(--teal); }
+  .switch .knob{
+    position:absolute; top:2px; left:2px; width:22px; height:22px; border-radius:50%;
+    background:#fff; box-shadow:0 1px 3px rgba(0,0,0,0.2); transition:left 0.15s ease;
+  }
+  .switch.on .knob{ left:20px; }
+  .geo-note{
+    display:flex; gap:7px; align-items:flex-start; margin-top:12px; font-size:10.5px; color:var(--text-3); line-height:1.5;
+  }
+  .geo-note svg{ flex-shrink:0; margin-top:1px; }
+
+/* ===== settings: team & permissions ===== */
+.role-ref{
+    background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden;
+  }
+  .role-ref-row{
+    display:flex; align-items:flex-start; gap:10px; padding:11px 13px; border-bottom:1px solid var(--line);
+  }
+  .role-ref-row:last-child{ border-bottom:none; }
+  .role-dot{ width:8px; height:8px; border-radius:50%; margin-top:5px; flex-shrink:0; }
+  .role-ref-text .t{ font-size:12.5px; font-weight:600; color:var(--ink); }
+  .role-ref-text .d{ font-size:11px; color:var(--text-2); margin-top:1px; line-height:1.4; }
+  .invite-row{
+    display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;
+  }
+  .invite-btn{
+    display:flex; align-items:center; gap:5px;
+    font-family:'IBM Plex Mono', monospace; font-size:10.5px; color:var(--teal); font-weight:600;
+  }
+  .role-chip{
+    font-family:'IBM Plex Mono', monospace; font-size:9.5px; letter-spacing:0.03em;
+    padding:3px 8px; border-radius:20px; white-space:nowrap;
+  }
+  .role-chip.owner{ background:var(--teal-tint); color:var(--teal); }
+  .role-chip.admin{ background:var(--teal-tint); color:var(--teal); }
+  .role-chip.supervisor{ background:var(--amber-tint); color:var(--amber); }
+  .role-chip.viewer{ background:var(--grey-tint); color:var(--grey); }
+  .item-chev{ color:var(--text-3); flex-shrink:0; }
+  .pending-tag{
+    font-family:'IBM Plex Mono', monospace; font-size:9px; color:var(--text-3);
+    background:var(--grey-tint); padding:2px 6px; border-radius:6px; margin-left:6px;
+  }
+#screen-settings-team .item-meta{ display:flex; align-items:center; gap:8px; flex-shrink:0; }
+
+/* ===== settings: notifications ===== */
+.channel-row{ display:flex; gap:8px; margin-bottom:4px; }
+  .channel-pill{
+    flex:1; display:flex; flex-direction:column; align-items:center; gap:6px;
+    padding:12px 6px; border-radius:13px; border:1px solid var(--line); background:var(--card);
+  }
+  .channel-pill.selected{ border-color:var(--teal); background:var(--teal-tint); }
+  .channel-pill svg{ color:var(--text-3); }
+  .channel-pill.selected svg{ color:var(--teal); }
+  .channel-pill span{ font-size:11px; font-weight:600; color:var(--ink); }
+  .switch.on.critical{ background:var(--red); }
+  .lock-note{ font-size:10px; color:var(--text-3); margin-top:2px; }
+  .digest-card{
+    background:var(--card); border:1px solid var(--line); border-radius:16px; padding:14px; margin-top:14px;
+  }
+  .digest-row{ display:flex; align-items:center; justify-content:space-between; }
+  .digest-time{
+    font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--teal); font-weight:500;
+  }
+
+/* ===== settings: data & privacy ===== */
+.card{
+    background:var(--card); border:1px solid var(--line); border-radius:16px; padding:15px;
+  }
+  .card-row{ display:flex; align-items:center; justify-content:space-between; gap:10px; }
+  .card-title{ font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:13px; color:var(--ink); }
+  .card-desc{ font-size:11.5px; color:var(--text-2); line-height:1.5; margin-top:4px; }
+  .export-btn{
+    display:flex; align-items:center; justify-content:center; gap:7px;
+    border:1px solid var(--line); background:var(--paper); border-radius:12px;
+    padding:11px; font-size:12.5px; font-weight:600; color:var(--ink); margin-top:12px;
+  }
+  .export-btn svg{ color:var(--teal); }
+  .retention-row{ display:flex; align-items:center; justify-content:space-between; }
+  .retention-val{
+    font-family:'IBM Plex Mono', monospace; font-size:13px; color:var(--ink); font-weight:500;
+    display:flex; align-items:center; gap:4px;
+  }
+  .retention-val svg{ color:var(--text-3); }
+  .danger-card{
+    background:var(--red-tint); border:1px solid rgba(179,65,59,0.24); border-radius:16px; padding:15px;
+  }
+  .danger-card .card-title{ color:var(--red); }
+  .danger-card .card-desc{ color:var(--ink); opacity:0.75; }
+  .search-field{
+    display:flex; align-items:center; gap:8px; margin-top:12px;
+    background:var(--card); border:1px solid var(--line); border-radius:12px; padding:10px 12px;
+  }
+  .search-field input{
+    border:none; outline:none; background:transparent; font-family:'Inter', sans-serif;
+    font-size:13px; color:var(--ink); flex:1; min-width:0;
+  }
+  .search-field input::placeholder{ color:var(--text-3); }
+  .btn-danger{
+    background:var(--red); color:#fff; text-align:center; padding:11px; border-radius:12px;
+    font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:13px; margin-top:12px;
+  }
+  .danger-fine{ font-size:10.5px; color:var(--text-2); line-height:1.5; margin-top:10px; }
+  .legal-list{ background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden; }
+  .legal-row{
+    display:flex; align-items:center; justify-content:space-between; padding:13px 14px; border-bottom:1px solid var(--line);
+    font-size:12.5px; font-weight:600; color:var(--ink);
+  }
+  .legal-row:last-child{ border-bottom:none; }
+  .legal-row svg{ color:var(--text-3); }
+
+/* ===== settings: help & support ===== */
+.faq-list{ background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden; }
+  .faq-row{
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    padding:13px 14px; border-bottom:1px solid var(--line);
+  }
+  .faq-row:last-child{ border-bottom:none; }
+  .faq-q{ font-size:12.5px; font-weight:600; color:var(--ink); line-height:1.4; }
+  .faq-row svg{ color:var(--text-3); flex-shrink:0; }
+  .contact-grid{ display:flex; gap:8px; }
+  .contact-card{
+    flex:1; display:flex; flex-direction:column; align-items:center; gap:7px;
+    background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 8px;
+  }
+  .contact-card svg{ color:var(--teal); }
+  .contact-card .t{ font-size:11.5px; font-weight:600; color:var(--ink); }
+  .contact-card .d{ font-size:9.5px; color:var(--text-2); text-align:center; }
+  .report-card{
+    background:var(--card); border:1px solid var(--line); border-radius:16px; padding:15px;
+    display:flex; align-items:center; gap:12px;
+  }
+  .report-icon{
+    width:38px; height:38px; border-radius:11px; background:var(--teal-tint); color:var(--teal);
+    display:flex; align-items:center; justify-content:center; flex-shrink:0;
+  }
+  .report-text .t{ font-size:13px; font-weight:600; color:var(--ink); }
+  .report-text .d{ font-size:11px; color:var(--text-2); margin-top:1px; }
+  .report-chev{ margin-left:auto; color:var(--text-3); flex-shrink:0; }
+  .app-info{
+    text-align:center; margin-top:22px;
+  }
+  .app-info .v{
+    font-family:'IBM Plex Mono', monospace; font-size:10px; color:var(--text-3); letter-spacing:0.04em;
+  }
+
+/* ===== messages ===== */
+.header-row{ display:flex; align-items:center; gap:10px; margin-top:12px; }
+  .header-row h1{
+    font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:19px; color:var(--paper); margin:0;
+  }
+  .convo{
+    display:flex; align-items:center; gap:11px; padding:11px 13px; border-radius:14px;
+    background:var(--card); border:1px solid var(--line);
+  }
+  .convo.unread{ background:var(--teal-tint); border-color:rgba(14,131,136,0.2); }
+  .avatar .dot{
+    position:absolute; right:-2px; bottom:-2px; width:11px; height:11px; border-radius:50%;
+    background:#2E7D5B; border:2px solid var(--card);
+  }
+  .convo-body{ flex:1; min-width:0; }
+  .convo-top{ display:flex; justify-content:space-between; align-items:baseline; gap:6px; }
+  .convo-name{ font-size:13.5px; font-weight:600; color:var(--ink); }
+  .convo-time{ font-family:'IBM Plex Mono', monospace; font-size:10px; color:var(--text-3); flex-shrink:0; }
+  .convo-preview{
+    font-size:12px; color:var(--text-2); margin-top:2px;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  }
+  .convo.unread .convo-preview{ color:var(--ink); font-weight:500; }
+  .unread-badge{
+    background:var(--teal); color:#fff; font-family:'IBM Plex Mono', monospace; font-size:9.5px;
+    width:18px; height:18px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+    flex-shrink:0; margin-left:6px;
+  }
+.avatar{ background:var(--teal-tint); color:var(--teal); position:relative; }
+
+/* ===== chat thread ===== */
+.thread-avatar{
+    width:34px; height:34px; border-radius:10px; background:var(--teal-tint); color:var(--teal);
+    display:flex; align-items:center; justify-content:center; font-family:'Space Grotesk', sans-serif;
+    font-weight:700; font-size:12.5px; flex-shrink:0;
+  }
+  .thread-id{ flex:1; min-width:0; }
+  .thread-name{ font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:14px; color:var(--ink); }
+  .thread-status{ font-size:10.5px; color:var(--green); display:flex; align-items:center; gap:4px; margin-top:1px; }
+  .thread-status .dot{ width:6px; height:6px; border-radius:50%; background:var(--green); }
+  .thread-more{ color:var(--text-3); flex-shrink:0; }
+  .day-divider{
+    text-align:center; font-family:'IBM Plex Mono', monospace; font-size:10px; color:var(--text-3);
+    margin:10px 0; letter-spacing:0.04em; text-transform:uppercase;
+  }
+  .bubble-row{ display:flex; margin-bottom:4px; }
+  .bubble-row.mine{ justify-content:flex-end; }
+  .bubble{
+    max-width:76%; padding:9px 12px; border-radius:16px; font-size:13px; line-height:1.45;
+  }
+  .bubble-row.theirs .bubble{
+    background:var(--card); border:1px solid var(--line); color:var(--ink);
+    border-bottom-left-radius:5px;
+  }
+  .bubble-row.mine .bubble{
+    background:var(--ink); color:var(--paper);
+    border-bottom-right-radius:5px;
+  }
+  .bubble-time{
+    font-family:'IBM Plex Mono', monospace; font-size:9px; color:var(--text-3);
+    margin:3px 4px 8px; align-self:flex-end;
+  }
+  .bubble-row.mine .bubble-time{ text-align:right; }
+  .gps-bubble{
+    display:flex; align-items:center; gap:8px; background:var(--teal-tint); border:1px solid rgba(14,131,136,0.25);
+    border-radius:14px; padding:9px 12px; max-width:76%; margin-bottom:4px;
+  }
+  .gps-bubble svg{ color:var(--teal); flex-shrink:0; }
+  .gps-bubble span{ font-size:11.5px; color:var(--ink); line-height:1.4; }
+  .input-bar{
+    flex-shrink:0; display:flex; align-items:center; gap:8px;
+    padding:10px 14px 18px; background:var(--card); border-top:1px solid var(--line);
+  }
+  .input-attach{
+    width:34px; height:34px; border-radius:10px; display:flex; align-items:center; justify-content:center;
+    color:var(--text-3); flex-shrink:0;
+  }
+  .input-field{
+    flex:1; background:var(--paper); border:1px solid var(--line); border-radius:20px;
+    padding:9px 14px; font-family:'Inter', sans-serif; font-size:13px; color:var(--text-3);
+  }
+  .input-send{
+    width:34px; height:34px; border-radius:50%; background:var(--ink); color:var(--paper);
+    display:flex; align-items:center; justify-content:center; flex-shrink:0;
+  }
+
+/* ===== fix: back-btn on light topbar screens (forms, settings, chat) was inheriting the dark-header version and rendering invisible ===== */
+.topbar .back-btn{
+  width:30px; height:30px; border-radius:9px;
+  background:var(--paper); color:var(--ink);
+}
+
+/* ===== reports & compliance ===== */
+.range-row{ display:flex; gap:8px; margin-bottom:18px; }
+  .range-pill{
+    flex:1; text-align:center; padding:8px 6px; border-radius:11px; border:1px solid var(--line);
+    background:var(--card); font-size:11.5px; font-weight:600; color:var(--text-2);
+  }
+  .range-pill.selected{ background:var(--ink); border-color:var(--ink); color:var(--paper); }
+  .stat-row{ display:flex; gap:10px; }
+  .stat-box{
+    flex:1; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:13px 10px; text-align:center;
+  }
+  .stat-box .n{ font-family:'IBM Plex Mono', monospace; font-size:19px; font-weight:500; color:var(--ink); }
+  .stat-box .n.flag{ color:var(--red); }
+  .stat-box .l{ font-size:10px; color:var(--text-2); margin-top:3px; line-height:1.3; }
+  .report-list{ display:flex; flex-direction:column; gap:8px; }
+  .report-row{
+    display:flex; align-items:center; gap:12px; background:var(--card); border:1px solid var(--line);
+    border-radius:14px; padding:12px 13px;
+  }
+  .report-icon{
+    width:38px; height:38px; border-radius:11px; background:var(--teal-tint); color:var(--teal);
+    display:flex; align-items:center; justify-content:center; flex-shrink:0;
+  }
+  .report-text{ flex:1; min-width:0; }
+  .report-text .t{ font-size:12.5px; font-weight:600; color:var(--ink); }
+  .report-text .d{ font-size:10.5px; color:var(--text-2); margin-top:1px; }
+  .report-dl{ color:var(--text-3); flex-shrink:0; }
+
+/* ===== splash rebuild: updated to match the fixed standalone version exactly ===== */
+#screen-splash{
+  background: radial-gradient(circle at 50% 20%, rgba(14,131,136,0.16), transparent 55%), linear-gradient(180deg, var(--ink) 0%, var(--ink-2) 100%);
+  padding:0;
+}
+#screen-splash .status-bar{
+  position:relative; z-index:1; flex-shrink:0;
+  padding:14px 20px 0; color:#8DA0B5;
+}
+#screen-splash .status-bar .icons{ display:flex; gap:4px; align-items:center; }
+#screen-splash .content{
+  position:relative; z-index:1; overflow:visible; min-height:0;
+  display:flex; flex-direction:column;
+  align-items:center; justify-content:center; gap:22px;
+}
+#screen-splash .footer-block{
+  position:relative; z-index:1; flex-shrink:0;
+  display:flex; flex-direction:column; align-items:center; gap:12px;
+  padding:0 0 22px;
+}
+#screen-splash .footer-text{
+  text-align:center; font-family:'IBM Plex Mono', monospace; font-size:9.5px;
+  letter-spacing:0.06em; color:#4E647A;
+}
+#screen-splash .home-indicator{
+  width:120px; height:5px; background:#F7F9FA; opacity:0.6; border-radius:3px;
+}
+
+</style>
+</head>
+<body>
+
+<div style="text-align:center; margin-bottom:4px;">
+  <span class="label">Bountiful Support+ Admin — Compiled Prototype</span>
+  <div style="font-family:'IBM Plex Mono', monospace; font-size:10.5px; color:#8B98A6; margin-top:4px;">
+    Tap tabs, buttons, and menu rows to navigate
+  </div>
+</div>
+
+<div class="phone">
+<div class="screen active" id="screen-splash" onclick="showScreen('screen-login')">
+<div class="dynamic-island"></div>
+
+  <div class="status-bar">
+    <span>9:41</span>
+    <div class="icons">
+      <svg width="18" height="12" viewBox="0 0 18 12" fill="none"><path d="M1 10L1 8.5C1 8 1.4 7.6 1.9 7.6H2.1C2.6 7.6 3 8 3 8.5V10C3 10.6 2.6 11 2.1 11H1.9C1.4 11 1 10.6 1 10Z" fill="#8DA0B5"/><path d="M6 10L6 6.2C6 5.7 6.4 5.3 6.9 5.3H7.1C7.6 5.3 8 5.7 8 6.2V10C8 10.6 7.6 11 7.1 11H6.9C6.4 11 6 10.6 6 10Z" fill="#8DA0B5"/><path d="M11 10L11 3.9C11 3.4 11.4 3 11.9 3H12.1C12.6 3 13 3.4 13 3.9V10C13 10.6 12.6 11 12.1 11H11.9C11.4 11 11 10.6 11 10Z" fill="#8DA0B5"/><path d="M16 10L16 1.6C16 1 16.4 0.7 16.9 0.7H17.1C17.6 0.7 18 1 18 1.6V10C18 10.6 17.6 11 17.1 11H16.9C16.4 11 16 10.6 16 10Z" fill="#8DA0B5"/></svg>
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="none"><path d="M8 10.2C8.6 10.2 9.1 9.7 9.1 9.1C9.1 8.5 8.6 8 8 8C7.4 8 6.9 8.5 6.9 9.1C6.9 9.7 7.4 10.2 8 10.2Z" fill="#8DA0B5"/><path d="M4.8 6.8C5.7 5.9 6.8 5.4 8 5.4C9.2 5.4 10.3 5.9 11.2 6.8" stroke="#8DA0B5" stroke-width="1.3" stroke-linecap="round" fill="none"/><path d="M2 4.1C4.9 1.3 11.1 1.3 14 4.1" stroke="#8DA0B5" stroke-width="1.3" stroke-linecap="round" fill="none"/></svg>
+      <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x="0.75" y="0.75" width="20.5" height="10.5" rx="2.5" stroke="#8DA0B5" stroke-width="1"/><rect x="2.3" y="2.3" width="16" height="7.4" rx="1.3" fill="#8DA0B5"/><rect x="22.2" y="4" width="1.8" height="4" rx="0.9" fill="#8DA0B5"/></svg>
+    </div>
+  </div>
+
+  <div class="content">
+    <div class="mark-wrap">
+      <svg width="72" height="72" viewBox="0 0 100 100" style="color:#F7F9FA">
+        <clipPath id="ct"><rect x="35" y="12" width="42" height="36"/></clipPath>
+        <clipPath id="cb"><rect x="35" y="47" width="46" height="38"/></clipPath>
+        <rect x="30" y="17" width="10" height="66" rx="5" fill="currentColor"/>
+        <circle cx="35" cy="30" r="17" fill="none" stroke="currentColor" stroke-width="10" clip-path="url(#ct)"/>
+        <circle cx="35" cy="66" r="19" fill="none" stroke="currentColor" stroke-width="10" clip-path="url(#cb)"/>
+        <polyline points="30,49 45,49 50,37 56,61 61,49 79,49" fill="none" stroke="#0E8388" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div class="wordmark">Bountiful Support<span class="plus">+</span></div>
+    </div>
+
+    <svg class="pulse-track" viewBox="0 0 200 32">
+      <polyline class="pulse-path"
+        points="0,16 56,16 74,16 86,4 100,30 112,16 126,16 200,16"/>
+    </svg>
+
+    <span class="status-text">Verifying session…</span>
+  </div>
+
+  <div class="footer-block">
+    <span class="footer-text">SECURE ADMIN ACCESS</span>
+    <div class="home-indicator"></div>
+  </div>
+</div>
+
+<div class="screen" id="screen-login">
+<div class="dynamic-island"></div>
+
+  <div class="header">
+    <div class="status-bar">
+      <span>9:41</span>
+      <div style="display:flex; gap:6px; align-items:center;">
+        <svg width="18" height="12" viewBox="0 0 18 12" fill="none"><path d="M1 10L1 8.5C1 8 1.4 7.6 1.9 7.6H2.1C2.6 7.6 3 8 3 8.5V10C3 10.6 2.6 11 2.1 11H1.9C1.4 11 1 10.6 1 10Z" fill="#F7F9FA"/><path d="M6 10L6 6.2C6 5.7 6.4 5.3 6.9 5.3H7.1C7.6 5.3 8 5.7 8 6.2V10C8 10.6 7.6 11 7.1 11H6.9C6.4 11 6 10.6 6 10Z" fill="#F7F9FA"/><path d="M11 10L11 3.9C11 3.4 11.4 3 11.9 3H12.1C12.6 3 13 3.4 13 3.9V10C13 10.6 12.6 11 12.1 11H11.9C11.4 11 11 10.6 11 10Z" fill="#F7F9FA"/><path d="M16 10L16 1.6C16 1 16.4 0.7 16.9 0.7H17.1C17.6 0.7 18 1 18 1.6V10C18 10.6 17.6 11 17.1 11H16.9C16.4 11 16 10.6 16 10Z" fill="#F7F9FA"/></svg>
+        <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x="0.75" y="0.75" width="20.5" height="10.5" rx="2.5" stroke="#F7F9FA" stroke-width="1"/><rect x="2.3" y="2.3" width="16" height="7.4" rx="1.3" fill="#F7F9FA"/><rect x="22.2" y="4" width="1.8" height="4" rx="0.9" fill="#F7F9FA"/></svg>
+      </div>
+    </div>
+
+    <div class="brand-row">
+      <svg width="26" height="26" viewBox="0 0 100 100" style="color:#F7F9FA">
+        <clipPath id="lct"><rect x="35" y="12" width="42" height="36"/></clipPath>
+        <clipPath id="lcb"><rect x="35" y="47" width="46" height="38"/></clipPath>
+        <rect x="30" y="17" width="10" height="66" rx="5" fill="currentColor"/>
+        <circle cx="35" cy="30" r="17" fill="none" stroke="currentColor" stroke-width="10" clip-path="url(#lct)"/>
+        <circle cx="35" cy="66" r="19" fill="none" stroke="currentColor" stroke-width="10" clip-path="url(#lcb)"/>
+        <polyline points="30,49 45,49 50,37 56,61 61,49 79,49" fill="none" stroke="#0E8388" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="wordmark-sm">Bountiful Support<span class="plus">+</span></span>
+    </div>
+
+    <div class="welcome-title">Good to see you</div>
+    <div class="welcome-sub">Sign in to Bountiful Support+.</div>
+  </div>
+
+  <div class="content">
+
+    <div class="field">
+      <label>Email or account ID</label>
+      <input type="text" placeholder="you@example.com or ID-4821">
+    </div>
+
+    <div class="field pw-wrap">
+      <label>Password</label>
+      <input type="password" placeholder="Enter your password">
+      <svg class="pw-toggle" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-top:11px;"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+    </div>
+
+    <div class="forgot-row">
+      <span class="forgot-link">Forgot password?</span>
+    </div>
+
+    <div class="btn-primary" onclick="showScreen('screen-overview')">Sign in</div>
+
+    <div class="divider-row">
+      <div class="line"></div><span>Continue with</span><div class="line"></div>
+    </div>
+
+    <div class="icon-btn-row">
+      <div class="icon-btn" title="Continue with Google">
+        <svg width="20" height="20" viewBox="0 0 24 24">
+          <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4"/>
+          <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.99.66-2.25 1.06-3.71 1.06-2.86 0-5.28-1.93-6.14-4.52H2.18v2.84A11 11 0 0 0 12 23z" fill="#34A853"/>
+          <path d="M5.86 14.11a6.6 6.6 0 0 1 0-4.22V7.05H2.18a11 11 0 0 0 0 9.9l3.68-2.84z" fill="#FBBC05"/>
+          <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1a11 11 0 0 0-9.82 6.05l3.68 2.84c.86-2.59 3.28-4.51 6.14-4.51z" fill="#EA4335"/>
+        </svg>
+      </div>
+      <div class="icon-btn" title="Continue with Apple">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="#12213A">
+          <path d="M16.5 1c.15 1.1-.31 2.2-1 3-.72.85-1.9 1.5-3 1.42-.15-1.06.36-2.17 1.02-2.9C14.28 1.62 15.44 1.03 16.5 1zM20.6 17.24c-.5 1.16-.74 1.67-1.4 2.7-.9 1.42-2.18 3.19-3.76 3.2-1.4.02-1.76-.92-3.66-.9-1.9.01-2.3.92-3.7.9-1.58-.02-2.8-1.62-3.7-3.04-2.54-3.98-2.8-8.65-1.24-11.13C4.83 7.2 6.4 6.3 7.87 6.3c1.5 0 2.44.92 3.68.92 1.2 0 1.94-.92 3.68-.92 1.3 0 2.68.7 3.66 1.92-3.22 1.76-2.7 6.34.71 8.02z"/>
+        </svg>
+      </div>
+      <div class="icon-btn" title="Continue with Microsoft">
+        <svg width="18" height="18" viewBox="0 0 24 24">
+          <rect x="1" y="1" width="10" height="10" fill="#F35325"/>
+          <rect x="13" y="1" width="10" height="10" fill="#81BC06"/>
+          <rect x="1" y="13" width="10" height="10" fill="#05A6F0"/>
+          <rect x="13" y="13" width="10" height="10" fill="#FFBA08"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="bio-row">
+      <div class="bio-line"></div>
+      <span class="bio-label">Or use biometrics</span>
+      <div class="bio-line"></div>
+    </div>
+
+    <div class="icon-btn-row" style="margin-bottom:22px;">
+      <div class="bio-btn" title="Face ID">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 8V6a2 2 0 0 1 2-2h2"/><path d="M20 8V6a2 2 0 0 0-2-2h-2"/>
+          <path d="M4 16v2a2 2 0 0 0 2 2h2"/><path d="M20 16v2a2 2 0 0 1-2 2h-2"/>
+          <path d="M9 10v1.5"/><path d="M15 10v1.5"/>
+          <path d="M9.5 16c.8.6 1.7.9 2.5.9s1.7-.3 2.5-.9"/>
+          <path d="M12 9v3.5c0 .6-.4 1-1 1"/>
+        </svg>
+      </div>
+      <div class="bio-btn" title="Fingerprint">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3c-4.4 0-8 3.1-8 7v2c0 3.3 1.8 6.2 4.5 7.8"/>
+          <path d="M12 3c4.4 0 8 3.1 8 7v2c0 1.8-.5 3.5-1.4 5"/>
+          <path d="M12 7c-2.8 0-5 2-5 4.5v1.8c0 2 .9 3.9 2.3 5.2"/>
+          <path d="M12 7c2.8 0 5 2 5 4.5v1.5"/>
+          <path d="M9.5 12c0-1.4 1.1-2.5 2.5-2.5s2.5 1.1 2.5 2.5v1.2c0 2.6-1 5-2.7 6.8"/>
+          <path d="M12 12v1.2c0 1.4-.3 2.7-.9 3.9"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="signup-row">
+      Don't have access? Contact your organization's admin.
+    </div>
+
+    <div class="footer-note">SECURE SIGN-IN</div>
+  </div>
+</div>
+
+<div class="screen" id="screen-overview">
+<div class="dynamic-island"></div>
+
+  <div class="header">
+    <div class="status-bar">
+      <span>9:41</span>
+      <div style="display:flex; gap:6px; align-items:center;">
+        <svg width="18" height="12" viewBox="0 0 18 12" fill="none"><path d="M1 10L1 8.5C1 8 1.4 7.6 1.9 7.6H2.1C2.6 7.6 3 8 3 8.5V10C3 10.6 2.6 11 2.1 11H1.9C1.4 11 1 10.6 1 10Z" fill="#F7F9FA"/><path d="M6 10L6 6.2C6 5.7 6.4 5.3 6.9 5.3H7.1C7.6 5.3 8 5.7 8 6.2V10C8 10.6 7.6 11 7.1 11H6.9C6.4 11 6 10.6 6 10Z" fill="#F7F9FA"/><path d="M11 10L11 3.9C11 3.4 11.4 3 11.9 3H12.1C12.6 3 13 3.4 13 3.9V10C13 10.6 12.6 11 12.1 11H11.9C11.4 11 11 10.6 11 10Z" fill="#F7F9FA"/><path d="M16 10L16 1.6C16 1 16.4 0.7 16.9 0.7H17.1C17.6 0.7 18 1 18 1.6V10C18 10.6 17.6 11 17.1 11H16.9C16.4 11 16 10.6 16 10Z" fill="#F7F9FA"/></svg>
+        <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x="0.75" y="0.75" width="20.5" height="10.5" rx="2.5" stroke="#F7F9FA" stroke-width="1"/><rect x="2.3" y="2.3" width="16" height="7.4" rx="1.3" fill="#F7F9FA"/><rect x="22.2" y="4" width="1.8" height="4" rx="0.9" fill="#F7F9FA"/></svg>
+      </div>
+    </div>
+
+    <div class="greeting">
+      <span>Good morning, Ifeoma</span>
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span class="nav-label">Overview</span>
+        <div style="position:relative; color:#CFEAE9; cursor:pointer;" onclick="showScreen('screen-messages')">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-8.9 8.4 8.6 8.6 0 0 1-3.4-.7L3 21l1.8-5.6A8.4 8.4 0 0 1 21 11.5Z"/></svg>
+          <span style="position:absolute; top:-5px; right:-6px; width:13px; height:13px; border-radius:50%; background:#B3413B; border:1.5px solid #12213A;"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-row">
+      <span class="hero-num">38</span>
+      <span class="hero-of">/ 42</span>
+      <span class="hero-caption">verified<br>check-ins today</span>
+    </div>
+
+    <svg class="hero-wave" viewBox="0 0 300 42" preserveAspectRatio="none">
+      <path d="M0,21 L40,21 L48,21 L54,8 L60,34 L66,21 L100,21 L108,21 L114,12 L120,30 L126,21 L165,21 L173,21 L179,6 L185,36 L191,21 L230,21 L238,21 L244,10 L250,32 L256,21 L300,21"/>
+    </svg>
+
+    <div class="live-chip">
+      <div class="live-dot"></div>
+      <span>14 workers active now</span>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <div class="stat-grid">
+      <div class="stat-card hero-stat">
+        <div class="ring-wrap">
+          <svg width="84" height="84" viewBox="0 0 86 86">
+            <circle cx="43" cy="43" r="36" fill="none" stroke="#E3E8EC" stroke-width="8"/>
+            <circle cx="43" cy="43" r="36" fill="none" stroke="#0E8388" stroke-width="8"
+              stroke-linecap="round" stroke-dasharray="226.2" stroke-dashoffset="13.6"
+              transform="rotate(-90 43 43)"/>
+          </svg>
+          <span class="ring-num">94%</span>
+        </div>
+        <div class="stat-label" style="text-align:center;">Compliance rate</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">42</div>
+        <div class="stat-label">Shifts today</div>
+      </div>
+      <div class="stat-card warn-card">
+        <div class="stat-num flag">3</div>
+        <div class="stat-label">Flagged / late</div>
+      </div>
+    </div>
+
+    <div class="section-title">
+      <h2>Live now</h2>
+      <a href="#">View all</a>
+    </div>
+    <div class="list">
+      <div class="item ok">
+        <div class="avatar" style="background:var(--green-tint); color:var(--green);">AN</div>
+        <div class="item-body">
+          <div class="item-name">Adaeze Nwosu</div>
+          <div class="item-sub">Client: Mrs. Okorie · Umuahia Rd</div>
+        </div>
+        <div class="item-meta">
+          <span class="chip green">VERIFIED</span>
+          <span class="item-time">08:02</span>
+        </div>
+      </div>
+      <div class="item ok">
+        <div class="avatar" style="background:var(--green-tint); color:var(--green);">MB</div>
+        <div class="item-body">
+          <div class="item-name">Marcus Bello</div>
+          <div class="item-sub">Client: Chief Adanlawo · Ogbor Hill</div>
+        </div>
+        <div class="item-meta">
+          <span class="chip green">VERIFIED</span>
+          <span class="item-time">07:58</span>
+        </div>
+      </div>
+      <div class="item ok">
+        <div class="avatar" style="background:var(--green-tint); color:var(--green);">CU</div>
+        <div class="item-body">
+          <div class="item-name">Chiamaka Uche</div>
+          <div class="item-sub">Client: Mr. Eze · Aba Road</div>
+        </div>
+        <div class="item-meta">
+          <span class="chip green">VERIFIED</span>
+          <span class="item-time">08:10</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-title">
+      <h2>Needs attention</h2>
+      <a href="#">View all</a>
+    </div>
+    <div class="list">
+      <div class="item missed">
+        <div class="avatar alert">TK</div>
+        <div class="item-body">
+          <div class="item-name">Tobenna Kalu</div>
+          <div class="item-sub">No check-in · 22 min overdue</div>
+        </div>
+        <div class="item-meta">
+          <span class="chip red">MISSED</span>
+          <span class="item-time">07:45</span>
+        </div>
+      </div>
+      <div class="item late">
+        <div class="avatar warn">RJ</div>
+        <div class="item-body">
+          <div class="item-name">Rita Johnson</div>
+          <div class="item-sub">Checked in 14 min late</div>
+        </div>
+        <div class="item-meta">
+          <span class="chip amber">LATE</span>
+          <span class="item-time">08:14</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="tab-bar">
+    <div class="tab active" onclick="showScreen('screen-overview')">
+      <div class="icon-wrap"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg></div>
+      <span>Overview</span>
+    </div>
+    <div class="tab" onclick="showScreen('screen-workers')">
+      <div class="icon-wrap"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c0-3.6 2.9-6 5.5-6s5.5 2.4 5.5 6"/><circle cx="17" cy="8.5" r="2.4"/><path d="M15 14.2c2.2 0.3 4 2.3 4 5.3"/></svg></div>
+      <span>Workers</span>
+    </div>
+    <div class="tab" onclick="showScreen('screen-shifts')">
+      <div class="icon-wrap"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M3 9.5h18M8 3v3M16 3v3"/></svg></div>
+      <span>Shifts</span>
+    </div>
+    <div class="tab" onclick="showScreen('screen-alerts')">
+      <div class="icon-wrap">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 1 1 12 0c0 4.2 1.5 5.8 2 6.5H4c0.5-0.7 2-2.3 2-6.5Z"/><path d="M9.5 18.5a2.5 2.5 0 0 0 5 0"/></svg>
+        <span class="tab-badge">3</span>
+      </div>
+      <span>Alerts</span>
+    </div>
+    <div class="tab" onclick="showScreen('screen-more')">
+      <div class="icon-wrap"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg></div>
+      <span>More</span>
+    </div>
+  </div>
+</div>
+
+<div class="screen" id="screen-workers">
+<div class="dynamic-island"></div>
+
+  <div class="header">
+    <div class="status-bar">
+      <span>9:41</span>
+      <div style="display:flex; gap:6px; align-items:center;">
+        <svg width="18" height="12" viewBox="0 0 18 12" fill="none"><path d="M1 10L1 8.5C1 8 1.4 7.6 1.9 7.6H2.1C2.6 7.6 3 8 3 8.5V10C3 10.6 2.6 11 2.1 11H1.9C1.4 11 1 10.6 1 10Z" fill="#F7F9FA"/><path d="M6 10L6 6.2C6 5.7 6.4 5.3 6.9 5.3H7.1C7.6 5.3 8 5.7 8 6.2V10C8 10.6 7.6 11 7.1 11H6.9C6.4 11 6 10.6 6 10Z" fill="#F7F9FA"/><path d="M11 10L11 3.9C11 3.4 11.4 3 11.9 3H12.1C12.6 3 13 3.4 13 3.9V10C13 10.6 12.6 11 12.1 11H11.9C11.4 11 11 10.6 11 10Z" fill="#F7F9FA"/><path d="M16 10L16 1.6C16 1 16.4 0.7 16.9 0.7H17.1C17.6 0.7 18 1 18 1.6V10C18 10.6 17.6 11 17.1 11H16.9C16.4 11 16 10.6 16 10Z" fill="#F7F9FA"/></svg>
+        <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x="0.75" y="0.75" width="20.5" height="10.5" rx="2.5" stroke="#F7F9FA" stroke-width="1"/><rect x="2.3" y="2.3" width="16" height="7.4" rx="1.3" fill="#F7F9FA"/><rect x="22.2" y="4" width="1.8" height="4" rx="0.9" fill="#F7F9FA"/></svg>
+      </div>
+    </div>
+
+    <div class="greeting">
+      <span>Roster</span>
+      <span>24 total</span>
+    </div>
+
+    <div class="hero-row">
+      <span class="hero-num">9</span>
+      <span class="hero-caption">workers<br>on shift right now</span>
+    </div>
+
+    <div class="live-chip">
+      <div class="live-dot"></div>
+      <span>Updated 30 sec ago</span>
+    </div>
+  </div>
+
+  <div class="search-bar">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#8B98A6" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input type="text" placeholder="Search workers, clients, ID…">
+  </div>
+
+  <div class="filter-row">
+    <span class="filter-chip active">ALL <span class="count">24</span></span>
+    <span class="filter-chip">ON SHIFT <span class="count">9</span></span>
+    <span class="filter-chip">OFF SHIFT <span class="count">13</span></span>
+    <span class="filter-chip">FLAGGED <span class="count">2</span></span>
+  </div>
+
+  <div class="content">
+
+    <div class="group-label">On shift · 9</div>
+    <div class="list">
+      <div class="item on-shift">
+        <div class="avatar" style="background:var(--green-tint); color:var(--green);">AN</div>
+        <div class="item-body">
+          <div class="item-name">Adaeze Nwosu</div>
+          <div class="item-sub">Mrs. Okorie · Umuahia Rd</div>
+        </div>
+        <div class="item-meta">
+          <span class="chip green">ON SHIFT</span>
+          <button type="button" class="gps-btn ok">
+            <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.6 7-11.6A7 7 0 0 0 5 9.4C5 14.4 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.2"/></svg>
+            <span>8m</span>
+            <svg class="chev" width="7" height="7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+          <span class="item-score">98% compliant</span>
+        </div>
+      </div>
+      <div class="item on-shift">
+        <div class="avatar" style="background:var(--green-tint); color:var(--green);">MB</div>
+        <div class="item-body">
+          <div class="item-name">Marcus Bello</div>
+          <div class="item-sub">Chief Adanlawo · Ogbor Hill</div>
+        </div>
+        <div class="item-meta">
+          <span class="chip green">ON SHIFT</span>
+          <button type="button" class="gps-btn ok">
+            <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.6 7-11.6A7 7 0 0 0 5 9.4C5 14.4 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.2"/></svg>
+            <span>3m</span>
+            <svg class="chev" width="7" height="7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+          <span class="item-score">100% compliant</span>
+        </div>
+      </div>
+      <div class="item on-shift">
+        <div class="avatar" style="background:var(--green-tint); color:var(--green);">CU</div>
+        <div class="item-body">
+          <div class="item-name">Chiamaka Uche</div>
+          <div class="item-sub">Mr. Eze · Aba Road</div>
+        </div>
+        <div class="item-meta">
+          <span class="chip green">ON SHIFT</span>
+          <button type="button" class="gps-btn ok">
+            <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.6 7-11.6A7 7 0 0 0 5 9.4C5 14.4 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.2"/></svg>
+            <span>14m</span>
+            <svg class="chev" width="7" height="7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+          <span class="item-score">96% compliant</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="group-label">Flagged · 2</div>
+    <div class="list">
+      <div class="item flagged">
+        <div class="avatar" style="background:var(--red-tint); color:var(--red);">TK</div>
+        <div class="item-body">
+          <div class="item-name">Tobenna Kalu</div>
+          <div class="item-sub">No check-in · 22 min overdue</div>
+        </div>
+        <div class="item-meta">
+          <span class="chip red">MISSED</span>
+          <button type="button" class="gps-btn bad">
+            <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.6 7-11.6A7 7 0 0 0 5 9.4C5 14.4 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.2"/></svg>
+            <span>No signal</span>
+            <svg class="chev" width="7" height="7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+          <span class="item-score">81% compliant</span>
+        </div>
+      </div>
+      <div class="item flagged">
+        <div class="avatar" style="background:var(--red-tint); color:var(--red);">RJ</div>
+        <div class="item-body">
+          <div class="item-name">Rita Johnson</div>
+          <div class="item-sub">Checked in 14 min late</div>
+        </div>
+        <div class="item-meta">
+          <span class="chip red">LATE</span>
+          <button type="button" class="gps-btn bad">
+            <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.6 7-11.6A7 7 0 0 0 5 9.4C5 14.4 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.2"/></svg>
+            <span>190m out</span>
+            <svg class="chev" width="7" height="7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+          <span class="item-score">88% compliant</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="group-label">Off shift · 13</div>
+    <div class="list">
+      <div class="item off-shift">
+        <div class="avatar" style="background:var(--grey-tint); color:var(--grey);">OJ</div>
+        <div class="item-body">
+          <div class="item-name">Ogechi Jibunor</div>
+          <div class="item-sub">Next shift · Tomorrow 8:00 AM</div>
+        </div>
+        <div class="item-meta">
+          <span class="chip grey">OFF</span>
+          <span class="item-score">93% compliant</span>
+        </div>
+      </div>
+      <div class="item off-shift">
+        <div class="avatar" style="background:var(--grey-tint); color:var(--grey);">SD</div>
+        <div class="item-body">
+          <div class="item-name">Segun Dada</div>
+          <div class="item-sub">Next shift · Today 2:00 PM</div>
+        </div>
+        <div class="item-meta">
+          <span class="chip grey">OFF</span>
+          <span class="item-score">91% compliant</span>
+        </div>
+      </div>
+      <div class="item off-shift">
+        <div class="avatar" style="background:var(--grey-tint); color:var(--grey);">FA</div>
+        <div class="item-body">
+          <div class="item-name">Faith Amadi</div>
+          <div class="item-sub">Next shift · Today 4:00 PM</div>
+        </div>
+        <div class="item-meta">
+          <span class="chip grey">OFF</span>
+          <span class="item-score">97% compliant</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="fab" onclick="showScreen('screen-worker-create')">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+  </div>
+
+  <div class="tab-bar">
+    <div class="tab" onclick="showScreen('screen-overview')">
+      <div class="icon-wrap"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg></div>
+      <span>Overview</span>
+    </div>
+    <div class="tab active" onclick="showScreen('screen-workers')">
+      <div class="icon-wrap"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c0-3.6 2.9-6 5.5-6s5.5 2.4 5.5 6"/><circle cx="17" cy="8.5" r="2.4"/><path d="M15 14.2c2.2 0.3 4 2.3 4 5.3"/></svg></div>
+      <span>Workers</span>
+    </div>
+    <div class="tab" onclick="showScreen('screen-shifts')">
+      <div class="icon-wrap"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M3 9.5h18M8 3v3M16 3v3"/></svg></div>
+      <span>Shifts</span>
+    </div>
+    <div class="tab" onclick="showScreen('screen-alerts')">
+      <div class="icon-wrap">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 1 1 12 0c0 4.2 1.5 5.8 2 6.5H4c0.5-0.7 2-2.3 2-6.5Z"/><path d="M9.5 18.5a2.5 2.5 0 0 0 5 0"/></svg>
+        <span class="tab-badge">3</span>
+      </div>
+      <span>Alerts</span>
+    </div>
+    <div class="tab" onclick="showScreen('screen-more')">
+      <div class="icon-wrap"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg></div>
+      <span>More</span>
+    </div>
+  </div>
+</div>
+
+<div class="screen" id="screen-worker-create">
+<div class="dynamic-island"></div>
+
+  <div class="topbar">
+    <div class="status-bar" style="position:absolute; top:-32px; left:0; right:0;">
+      <span>9:41</span>
+      <div style="display:flex; gap:6px; align-items:center;">
+        <svg width="18" height="12" viewBox="0 0 18 12" fill="none"><path d="M1 10L1 8.5C1 8 1.4 7.6 1.9 7.6H2.1C2.6 7.6 3 8 3 8.5V10C3 10.6 2.6 11 2.1 11H1.9C1.4 11 1 10.6 1 10Z" fill="#12213A"/><path d="M6 10L6 6.2C6 5.7 6.4 5.3 6.9 5.3H7.1C7.6 5.3 8 5.7 8 6.2V10C8 10.6 7.6 11 7.1 11H6.9C6.4 11 6 10.6 6 10Z" fill="#12213A"/><path d="M11 10L11 3.9C11 3.4 11.4 3 11.9 3H12.1C12.6 3 13 3.4 13 3.9V10C13 10.6 12.6 11 12.1 11H11.9C11.4 11 11 10.6 11 10Z" fill="#12213A"/><path d="M16 10L16 1.6C16 1 16.4 0.7 16.9 0.7H17.1C17.6 0.7 18 1 18 1.6V10C18 10.6 17.6 11 17.1 11H16.9C16.4 11 16 10.6 16 10Z" fill="#12213A"/></svg>
+        <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x="0.75" y="0.75" width="20.5" height="10.5" rx="2.5" stroke="#12213A" stroke-width="1"/><rect x="2.3" y="2.3" width="16" height="7.4" rx="1.3" fill="#12213A"/><rect x="22.2" y="4" width="1.8" height="4" rx="0.9" fill="#12213A"/></svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="topbar" style="margin-top:20px; border-top:none;">
+    <div class="back-btn" onclick="showScreen('screen-workers')">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+    </div>
+    <h1>Add worker</h1>
+  </div>
+
+  <div class="content">
+
+    <div class="photo-row">
+      <div class="photo-circle">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h3l2-2h6l2 2h3v13H4z"/><circle cx="12" cy="13.5" r="3.5"/></svg>
+      </div>
+      <div class="photo-text">
+        <b>Add photo</b>
+        Used for ID verification during check-in
+      </div>
+    </div>
+
+    <div class="section-label">Basic information</div>
+    <div class="field">
+      <label>Full name</label>
+      <input type="text" placeholder="e.g. Ngozi Umeh">
+    </div>
+    <div class="field">
+      <label>Phone number</label>
+      <input type="text" placeholder="+234 8__ ___ ____">
+    </div>
+    <div class="field">
+      <label>Email address</label>
+      <input type="text" placeholder="name@example.com">
+    </div>
+
+    <div class="field">
+      <label>Role</label>
+      <div class="role-row">
+        <div class="role-pill selected">Care Worker</div>
+        <div class="role-pill">Nurse</div>
+        <div class="role-pill">Supervisor</div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="section-label">Assignment</div>
+    <div class="field">
+      <label>Assigned client</label>
+      <input type="text" placeholder="Search clients…">
+    </div>
+    <div class="field">
+      <label>Start date</label>
+      <input type="text" placeholder="Select a date">
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="section-label">Check-in verification</div>
+    <div class="geo-card">
+      <div class="geo-head">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.6 7-11.6A7 7 0 0 0 5 9.4C5 14.4 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.2"/></svg>
+        <h3>Geofence radius</h3>
+      </div>
+      <p class="geo-desc">Check-ins only count as verified when the worker's GPS location falls inside this radius of the client's address.</p>
+
+      <div class="geo-map">
+        <div class="geo-ring"></div>
+        <div class="geo-pin">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s7-6.6 7-11.6A7 7 0 0 0 5 9.4C5 14.4 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.6" fill="#F7F9FA"/></svg>
+        </div>
+      </div>
+
+      <div class="radius-row">
+        <span style="font-size:11.5px; color:var(--text-2);">Radius</span>
+        <span class="radius-val">50 m</span>
+      </div>
+      <input type="range" class="radius-slider" min="20" max="200" value="50">
+      <div class="radius-labels">
+        <span>20m</span>
+        <span>200m</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-bar">
+    <div class="btn-primary" onclick="showScreen('screen-workers')">Create worker profile</div>
+    <div class="btn-secondary" onclick="showScreen('screen-workers')">Cancel</div>
+  </div>
+</div>
+
+<div class="screen" id="screen-shifts">
+<div class="dynamic-island"></div>
+
+  <div class="header">
+    <div class="status-bar">
+      <span>9:41</span>
+      <div style="display:flex; gap:6px; align-items:center;">
+        <svg width="18" height="12" viewBox="0 0 18 12" fill="none"><path d="M1 10L1 8.5C1 8 1.4 7.6 1.9 7.6H2.1C2.6 7.6 3 8 3 8.5V10C3 10.6 2.6 11 2.1 11H1.9C1.4 11 1 10.6 1 10Z" fill="#F7F9FA"/><path d="M6 10L6 6.2C6 5.7 6.4 5.3 6.9 5.3H7.1C7.6 5.3 8 5.7 8 6.2V10C8 10.6 7.6 11 7.1 11H6.9C6.4 11 6 10.6 6 10Z" fill="#F7F9FA"/><path d="M11 10L11 3.9C11 3.4 11.4 3 11.9 3H12.1C12.6 3 13 3.4 13 3.9V10C13 10.6 12.6 11 12.1 11H11.9C11.4 11 11 10.6 11 10Z" fill="#F7F9FA"/><path d="M16 10L16 1.6C16 1 16.4 0.7 16.9 0.7H17.1C17.6 0.7 18 1 18 1.6V10C18 10.6 17.6 11 17.1 11H16.9C16.4 11 16 10.6 16 10Z" fill="#F7F9FA"/></svg>
+        <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x="0.75" y="0.75" width="20.5" height="10.5" rx="2.5" stroke="#F7F9FA" stroke-width="1"/><rect x="2.3" y="2.3" width="16" height="7.4" rx="1.3" fill="#F7F9FA"/><rect x="22.2" y="4" width="1.8" height="4" rx="0.9" fill="#F7F9FA"/></svg>
+      </div>
+    </div>
+
+    <div class="greeting">
+      <span>Schedule</span>
+      <span>Jul 26 — Jul 30</span>
+    </div>
+
+    <div class="hero-row">
+      <span class="hero-num">12</span>
+      <span class="hero-caption">shifts scheduled<br>today</span>
+    </div>
+
+    <div class="live-chip">
+      <div class="live-dot"></div>
+      <span>3 in progress now</span>
+    </div>
+  </div>
+
+  <div class="date-strip">
+    <div class="date-pill"><span class="dow">Fri</span><span class="dnum">24</span></div>
+    <div class="date-pill"><span class="dow">Sat</span><span class="dnum">25</span></div>
+    <div class="date-pill selected"><span class="dow">Sun</span><span class="dnum">26</span><span class="dot"></span></div>
+    <div class="date-pill"><span class="dow">Mon</span><span class="dnum">27</span></div>
+    <div class="date-pill"><span class="dow">Tue</span><span class="dnum">28</span></div>
+    <div class="date-pill"><span class="dow">Wed</span><span class="dnum">29</span></div>
+    <div class="date-pill"><span class="dow">Thu</span><span class="dnum">30</span></div>
+  </div>
+
+  <div class="content">
+
+    <div class="group-label">In progress <span class="n">3</span></div>
+    <div class="list">
+      <div class="item progress">
+        <div class="time-col"><span class="time-start">08:00</span><span class="time-end">16:00</span></div>
+        <div class="avatar" style="background:var(--green-tint); color:var(--green);">AN</div>
+        <div class="item-body">
+          <div class="item-name">Adaeze Nwosu</div>
+          <div class="item-sub">Mrs. Okorie · Umuahia Rd</div>
+        </div>
+        <div class="item-meta"><span class="chip green">ACTIVE</span></div>
+      </div>
+      <div class="item progress">
+        <div class="time-col"><span class="time-start">07:30</span><span class="time-end">15:30</span></div>
+        <div class="avatar" style="background:var(--green-tint); color:var(--green);">MB</div>
+        <div class="item-body">
+          <div class="item-name">Marcus Bello</div>
+          <div class="item-sub">Chief Adanlawo · Ogbor Hill</div>
+        </div>
+        <div class="item-meta"><span class="chip green">ACTIVE</span></div>
+      </div>
+    </div>
+
+    <div class="group-label">Upcoming <span class="n">5</span></div>
+    <div class="list">
+      <div class="item upcoming">
+        <div class="time-col"><span class="time-start">14:00</span><span class="time-end">20:00</span></div>
+        <div class="avatar" style="background:var(--teal-tint); color:var(--teal);">SD</div>
+        <div class="item-body">
+          <div class="item-name">Segun Dada</div>
+          <div class="item-sub">Mrs. Chukwu · Faulks Rd</div>
+        </div>
+        <div class="item-meta"><span class="chip teal">SCHEDULED</span></div>
+      </div>
+      <div class="item upcoming">
+        <div class="time-col"><span class="time-start">16:00</span><span class="time-end">22:00</span></div>
+        <div class="avatar" style="background:var(--teal-tint); color:var(--teal);">FA</div>
+        <div class="item-body">
+          <div class="item-name">Faith Amadi</div>
+          <div class="item-sub">Mr. Nnamdi · Ihie Rd</div>
+        </div>
+        <div class="item-meta"><span class="chip teal">SCHEDULED</span></div>
+      </div>
+    </div>
+
+    <div class="group-label">Missed <span class="n">1</span></div>
+    <div class="list">
+      <div class="item missed">
+        <div class="time-col"><span class="time-start">07:00</span><span class="time-end">—</span></div>
+        <div class="avatar" style="background:var(--red-tint); color:var(--red);">TK</div>
+        <div class="item-body">
+          <div class="item-name">Tobenna Kalu</div>
+          <div class="item-sub">Mrs. Amadi · Faulks Rd</div>
+        </div>
+        <div class="item-meta"><span class="chip red">NO CHECK-IN</span></div>
+      </div>
+    </div>
+
+    <div class="group-label">Completed <span class="n">3</span></div>
+    <div class="list">
+      <div class="item done">
+        <div class="time-col"><span class="time-start">06:00</span><span class="time-end">08:00</span></div>
+        <div class="avatar" style="background:var(--grey-tint); color:var(--grey);">CU</div>
+        <div class="item-body">
+          <div class="item-name">Chiamaka Uche</div>
+          <div class="item-sub">Mr. Eze · Aba Road</div>
+        </div>
+        <div class="item-meta"><span class="chip grey">DONE</span></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="fab" onclick="showScreen('screen-shift-assign')">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+  </div>
+
+  <div class="tab-bar">
+    <div class="tab" onclick="showScreen('screen-overview')">
+      <div class="icon-wrap"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg></div>
+      <span>Overview</span>
+    </div>
+    <div class="tab" onclick="showScreen('screen-workers')">
+      <div class="icon-wrap"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c0-3.6 2.9-6 5.5-6s5.5 2.4 5.5 6"/><circle cx="17" cy="8.5" r="2.4"/><path d="M15 14.2c2.2 0.3 4 2.3 4 5.3"/></svg></div>
+      <span>Workers</span>
+    </div>
+    <div class="tab active" onclick="showScreen('screen-shifts')">
+      <div class="icon-wrap"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M3 9.5h18M8 3v3M16 3v3"/></svg></div>
+      <span>Shifts</span>
+    </div>
+    <div class="tab" onclick="showScreen('screen-alerts')">
+      <div class="icon-wrap">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 1 1 12 0c0 4.2 1.5 5.8 2 6.5H4c0.5-0.7 2-2.3 2-6.5Z"/><path d="M9.5 18.5a2.5 2.5 0 0 0 5 0"/></svg>
+        <span class="tab-badge">3</span>
+      </div>
+      <span>Alerts</span>
+    </div>
+    <div class="tab" onclick="showScreen('screen-more')">
+      <div class="icon-wrap"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg></div>
+      <span>More</span>
+    </div>
+  </div>
+</div>
+
+<div class="screen" id="screen-shift-assign">
+<div class="dynamic-island"></div>
+  <div class="status-bar" style="position:absolute; top:16px; left:0; right:0; padding:0 22px;">
+    <span>9:41</span>
+    <div style="display:flex; gap:6px; align-items:center;">
+      <svg width="18" height="12" viewBox="0 0 18 12" fill="none"><path d="M1 10L1 8.5C1 8 1.4 7.6 1.9 7.6H2.1C2.6 7.6 3 8 3 8.5V10C3 10.6 2.6 11 2.1 11H1.9C1.4 11 1 10.6 1 10Z" fill="#12213A"/><path d="M6 10L6 6.2C6 5.7 6.4 5.3 6.9 5.3H7.1C7.6 5.3 8 5.7 8 6.2V10C8 10.6 7.6 11 7.1 11H6.9C6.4 11 6 10.6 6 10Z" fill="#12213A"/><path d="M11 10L11 3.9C11 3.4 11.4 3 11.9 3H12.1C12.6 3 13 3.4 13 3.9V10C13 10.6 12.6 11 12.1 11H11.9C11.4 11 11 10.6 11 10Z" fill="#12213A"/><path d="M16 10L16 1.6C16 1 16.4 0.7 16.9 0.7H17.1C17.6 0.7 18 1 18 1.6V10C18 10.6 17.6 11 17.1 11H16.9C16.4 11 16 10.6 16 10Z" fill="#12213A"/></svg>
+      <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x="0.75" y="0.75" width="20.5" height="10.5" rx="2.5" stroke="#12213A" stroke-width="1"/><rect x="2.3" y="2.3" width="16" height="7.4" rx="1.3" fill="#12213A"/><rect x="22.2" y="4" width="1.8" height="4" rx="0.9" fill="#12213A"/></svg>
+    </div>
+  </div>
+
+  <div class="topbar">
+    <div class="back-btn" onclick="showScreen('screen-shifts')">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+    </div>
+    <h1>Assign shift</h1>
+  </div>
+
+  <div class="content">
+
+    <div class="section-label">Worker</div>
+    <div class="field">
+      <div class="picker">
+        <div class="pavatar">SD</div>
+        <div class="ptext">
+          <div class="pname">Segun Dada</div>
+          <div class="psub">Care Worker · 91% compliant</div>
+        </div>
+        <svg class="pchev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+      </div>
+    </div>
+
+    <div class="section-label">Client</div>
+    <div class="field">
+      <div class="picker">
+        <div class="pavatar" style="background:#EEF1F3; color:#5C6B7A;">MC</div>
+        <div class="ptext">
+          <div class="pname">Mrs. Chukwu</div>
+          <div class="psub">14 Faulks Road, Aba</div>
+        </div>
+        <svg class="pchev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+      </div>
+    </div>
+
+    <div class="section-label" style="margin-top:18px;">Date &amp; time</div>
+    <div class="field">
+      <label>Date</label>
+      <input type="text" value="Sun, Jul 26 2026">
+    </div>
+    <div class="time-row">
+      <div class="field">
+        <label>Start time</label>
+        <input type="text" value="14:00">
+      </div>
+      <div class="field">
+        <label>End time</label>
+        <input type="text" value="20:00">
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Repeat</label>
+      <div class="repeat-row">
+        <div class="repeat-pill selected">One-time</div>
+        <div class="repeat-pill">Weekly</div>
+        <div class="repeat-pill">Daily</div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="section-label">Check-in verification</div>
+    <div class="inherit-card">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.6 7-11.6A7 7 0 0 0 5 9.4C5 14.4 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.2"/></svg>
+      <div>
+        <div class="inherit-title">Geofence inherited from client</div>
+        <div class="inherit-desc">Segun must check in within <b>50m</b> of Mrs. Chukwu's registered address for this shift to count as verified.</div>
+      </div>
+    </div>
+
+    <div class="section-label" style="margin-top:18px;">Notes</div>
+    <textarea placeholder="Anything the worker should know before this shift…"></textarea>
+
+  </div>
+
+  <div class="footer-bar">
+    <div class="btn-primary" onclick="showScreen('screen-shifts')">Assign shift</div>
+    <div class="btn-secondary" onclick="showScreen('screen-shifts')">Cancel</div>
+  </div>
+</div>
+
+<div class="screen" id="screen-alerts">
+<div class="dynamic-island"></div>
+
+  <div class="header header-danger">
+    <div class="status-bar">
+      <span>9:41</span>
+      <div style="display:flex; gap:6px; align-items:center;">
+        <svg width="18" height="12" viewBox="0 0 18 12" fill="none"><path d="M1 10L1 8.5C1 8 1.4 7.6 1.9 7.6H2.1C2.6 7.6 3 8 3 8.5V10C3 10.6 2.6 11 2.1 11H1.9C1.4 11 1 10.6 1 10Z" fill="#F7F9FA"/><path d="M6 10L6 6.2C6 5.7 6.4 5.3 6.9 5.3H7.1C7.6 5.3 8 5.7 8 6.2V10C8 10.6 7.6 11 7.1 11H6.9C6.4 11 6 10.6 6 10Z" fill="#F7F9FA"/><path d="M11 10L11 3.9C11 3.4 11.4 3 11.9 3H12.1C12.6 3 13 3.4 13 3.9V10C13 10.6 12.6 11 12.1 11H11.9C11.4 11 11 10.6 11 10Z" fill="#F7F9FA"/><path d="M16 10L16 1.6C16 1 16.4 0.7 16.9 0.7H17.1C17.6 0.7 18 1 18 1.6V10C18 10.6 17.6 11 17.1 11H16.9C16.4 11 16 10.6 16 10Z" fill="#F7F9FA"/></svg>
+        <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x="0.75" y="0.75" width="20.5" height="10.5" rx="2.5" stroke="#F7F9FA" stroke-width="1"/><rect x="2.3" y="2.3" width="16" height="7.4" rx="1.3" fill="#F7F9FA"/><rect x="22.2" y="4" width="1.8" height="4" rx="0.9" fill="#F7F9FA"/></svg>
+      </div>
+    </div>
+
+    <div class="greeting">
+      <span>Attention needed</span>
+      <span>Today</span>
+    </div>
+
+    <div class="hero-row">
+      <span class="hero-num">3</span>
+      <span class="hero-caption">unresolved<br>alerts</span>
+    </div>
+
+    <div class="live-chip live-chip-danger">
+      <div class="live-dot live-dot-danger"></div>
+      <span>Last flagged 12 min ago</span>
+    </div>
+  </div>
+
+  <div class="filter-row">
+    <span class="filter-chip active">ALL <span class="count">3</span></span>
+    <span class="filter-chip">MISSED <span class="count">1</span></span>
+    <span class="filter-chip">LATE <span class="count">1</span></span>
+    <span class="filter-chip">OUT OF RANGE <span class="count">1</span></span>
+  </div>
+
+  <div class="content">
+
+    <div class="alert-card missed">
+      <div class="alert-top">
+        <div class="avatar" style="background:var(--red-tint); color:var(--red);">TK</div>
+        <div>
+          <div class="alert-name">Tobenna Kalu</div>
+          <div class="alert-sub">Mrs. Amadi · Faulks Rd</div>
+        </div>
+        <span class="alert-time">07:45</span>
+      </div>
+      <div class="alert-body">
+        <div class="mini-map nosignal">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.6 7-11.6A7 7 0 0 0 5 9.4C5 14.4 12 21 12 21Z"/><path d="M4 4l16 16"/></svg>
+        </div>
+        <div class="alert-reason">
+          <div class="reason-label red">No check-in</div>
+          <div class="reason-text">No GPS signal received. Shift started <b>07:00</b>, now <b>22 min</b> overdue.</div>
+        </div>
+      </div>
+      <div class="alert-actions">
+        <div class="action-btn call">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.4-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.8 2Z"/></svg>
+          Call
+        </div>
+        <div class="action-btn resolve">Mark resolved</div>
+      </div>
+    </div>
+
+    <div class="alert-card late">
+      <div class="alert-top">
+        <div class="avatar" style="background:var(--amber-tint); color:var(--amber);">RJ</div>
+        <div>
+          <div class="alert-name">Rita Johnson</div>
+          <div class="alert-sub">Mr. Okoro · Ariaria Rd</div>
+        </div>
+        <span class="alert-time">08:14</span>
+      </div>
+      <div class="alert-body">
+        <div class="mini-map">
+          <div class="zone"></div>
+          <div class="pin">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s7-6.6 7-11.6A7 7 0 0 0 5 9.4C5 14.4 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.6" fill="#F7F9FA"/></svg>
+          </div>
+        </div>
+        <div class="alert-reason">
+          <div class="reason-label amber">Out of range</div>
+          <div class="reason-text">Checked in <b>190m</b> outside the 50m geofence, <b>14 min</b> after shift start.</div>
+        </div>
+      </div>
+      <div class="alert-actions">
+        <div class="action-btn call">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.4-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.8 2Z"/></svg>
+          Call
+        </div>
+        <div class="action-btn resolve">Mark resolved</div>
+      </div>
+    </div>
+
+    <div class="alert-card missed">
+      <div class="alert-top">
+        <div class="avatar" style="background:var(--red-tint); color:var(--red);">EO</div>
+        <div>
+          <div class="alert-name">Emeka Obi</div>
+          <div class="alert-sub">Mr. Anosike · School Rd</div>
+        </div>
+        <span class="alert-time">06:30</span>
+      </div>
+      <div class="alert-body">
+        <div class="mini-map nosignal">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.6 7-11.6A7 7 0 0 0 5 9.4C5 14.4 12 21 12 21Z"/><path d="M4 4l16 16"/></svg>
+        </div>
+        <div class="alert-reason">
+          <div class="reason-label red">No check-in</div>
+          <div class="reason-text">No GPS signal received. Shift started <b>06:30</b>, now <b>3h 11m</b> overdue.</div>
+        </div>
+      </div>
+      <div class="alert-actions">
+        <div class="action-btn call">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.4-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.8 2Z"/></svg>
+          Call
+        </div>
+        <div class="action-btn resolve">Mark resolved</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="tab-bar">
+    <div class="tab" onclick="showScreen('screen-overview')">
+      <div class="icon-wrap"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg></div>
+      <span>Overview</span>
+    </div>
+    <div class="tab" onclick="showScreen('screen-workers')">
+      <div class="icon-wrap"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c0-3.6 2.9-6 5.5-6s5.5 2.4 5.5 6"/><circle cx="17" cy="8.5" r="2.4"/><path d="M15 14.2c2.2 0.3 4 2.3 4 5.3"/></svg></div>
+      <span>Workers</span>
+    </div>
+    <div class="tab" onclick="showScreen('screen-shifts')">
+      <div class="icon-wrap"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M3 9.5h18M8 3v3M16 3v3"/></svg></div>
+      <span>Shifts</span>
+    </div>
+    <div class="tab active" onclick="showScreen('screen-alerts')">
+      <div class="icon-wrap">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 1 1 12 0c0 4.2 1.5 5.8 2 6.5H4c0.5-0.7 2-2.3 2-6.5Z"/><path d="M9.5 18.5a2.5 2.5 0 0 0 5 0"/></svg>
+      </div>
+      <span>Alerts</span>
+    </div>
+    <div class="tab" onclick="showScreen('screen-more')">
+      <div class="icon-wrap"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg></div>
+      <span>More</span>
+    </div>
+  </div>
+</div>
+
+<div class="screen" id="screen-more">
+<div class="dynamic-island"></div>
+  <div class="status-bar" style="position:absolute; top:16px; left:0; right:0; padding:0 22px;">
+    <span>9:41</span>
+    <div style="display:flex; gap:6px; align-items:center;">
+      <svg width="18" height="12" viewBox="0 0 18 12" fill="none"><path d="M1 10L1 8.5C1 8 1.4 7.6 1.9 7.6H2.1C2.6 7.6 3 8 3 8.5V10C3 10.6 2.6 11 2.1 11H1.9C1.4 11 1 10.6 1 10Z" fill="#12213A"/><path d="M6 10L6 6.2C6 5.7 6.4 5.3 6.9 5.3H7.1C7.6 5.3 8 5.7 8 6.2V10C8 10.6 7.6 11 7.1 11H6.9C6.4 11 6 10.6 6 10Z" fill="#12213A"/><path d="M11 10L11 3.9C11 3.4 11.4 3 11.9 3H12.1C12.6 3 13 3.4 13 3.9V10C13 10.6 12.6 11 12.1 11H11.9C11.4 11 11 10.6 11 10Z" fill="#12213A"/><path d="M16 10L16 1.6C16 1 16.4 0.7 16.9 0.7H17.1C17.6 0.7 18 1 18 1.6V10C18 10.6 17.6 11 17.1 11H16.9C16.4 11 16 10.6 16 10Z" fill="#12213A"/></svg>
+      <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x="0.75" y="0.75" width="20.5" height="10.5" rx="2.5" stroke="#12213A" stroke-width="1"/><rect x="2.3" y="2.3" width="16" height="7.4" rx="1.3" fill="#12213A"/><rect x="22.2" y="4" width="1.8" height="4" rx="0.9" fill="#12213A"/></svg>
+    </div>
+  </div>
+
+  <div class="profile-card">
+    <div class="profile-avatar">IO</div>
+    <div class="profile-text">
+      <div class="profile-name">Ifeoma Okonkwo</div>
+      <div class="profile-sub">Admin · Bountiful Support+</div>
+    </div>
+    <svg class="profile-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+  </div>
+
+  <div class="content">
+
+    <div class="section-label">Manage</div>
+    <div class="menu-list">
+      <div class="menu-item" onclick="showScreen('screen-clients')" style="cursor:pointer;">
+        <div class="menu-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V8l9-5 9 5v13"/><path d="M9 21V12h6v9"/></svg>
+        </div>
+        <div class="menu-text">
+          <div class="menu-title">Clients</div>
+          <div class="menu-sub">Registered addresses &amp; care details</div>
+        </div>
+        <span class="menu-badge">42</span>
+        <svg class="menu-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+      </div>
+      <div class="menu-item" onclick="showScreen('screen-reports')" style="cursor:pointer;">
+        <div class="menu-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5a2 2 0 0 1 2-2h8l6 6v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/><path d="M14 3v6h6"/></svg>
+        </div>
+        <div class="menu-text">
+          <div class="menu-title">Reports &amp; compliance</div>
+          <div class="menu-sub">Export shift and audit records</div>
+        </div>
+        <svg class="menu-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+      </div>
+    </div>
+
+    <div class="section-label">Settings</div>
+    <div class="menu-list">
+      <div class="menu-item" onclick="showScreen('screen-settings-checkin')" style="cursor:pointer;">
+        <div class="menu-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.6 7-11.6A7 7 0 0 0 5 9.4C5 14.4 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.2"/></svg>
+        </div>
+        <div class="menu-text">
+          <div class="menu-title">Check-in defaults</div>
+          <div class="menu-sub">Default geofence radius: 50m</div>
+        </div>
+        <svg class="menu-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+      </div>
+      <div class="menu-item" onclick="showScreen('screen-settings-notifications')" style="cursor:pointer;">
+        <div class="menu-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 1 1 12 0c0 4.2 1.5 5.8 2 6.5H4c0.5-0.7 2-2.3 2-6.5Z"/><path d="M9.5 18.5a2.5 2.5 0 0 0 5 0"/></svg>
+        </div>
+        <div class="menu-text">
+          <div class="menu-title">Notifications</div>
+          <div class="menu-sub">Alerts, reminders, daily digest</div>
+        </div>
+        <svg class="menu-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+      </div>
+      <div class="menu-item" onclick="showScreen('screen-settings-team')" style="cursor:pointer;">
+        <div class="menu-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c0-3.6 2.9-6 5.5-6s5.5 2.4 5.5 6"/><circle cx="17" cy="8.5" r="2.4"/><path d="M15 14.2c2.2 0.3 4 2.3 4 5.3"/></svg>
+        </div>
+        <div class="menu-text">
+          <div class="menu-title">Team &amp; permissions</div>
+          <div class="menu-sub">Manage admin access levels</div>
+        </div>
+        <svg class="menu-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+      </div>
+      <div class="menu-item" onclick="showScreen('screen-settings-privacy')" style="cursor:pointer;">
+        <div class="menu-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+        </div>
+        <div class="menu-text">
+          <div class="menu-title">Data &amp; privacy</div>
+          <div class="menu-sub">Export or erase records (GDPR)</div>
+        </div>
+        <svg class="menu-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+      </div>
+      <div class="menu-item" onclick="showScreen('screen-settings-help')" style="cursor:pointer;">
+        <div class="menu-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 0 1 5 0c0 1.7-2.5 2-2.5 4"/><circle cx="12" cy="17" r="0.6" fill="currentColor" stroke="none"/></svg>
+        </div>
+        <div class="menu-text">
+          <div class="menu-title">Help &amp; support</div>
+          <div class="menu-sub">FAQs, contact the Recall team</div>
+        </div>
+        <svg class="menu-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+      </div>
+    </div>
+
+    <div class="section-label">Account</div>
+    <div class="menu-list">
+      <div class="menu-item danger">
+        <div class="menu-icon danger">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
+        </div>
+        <div class="menu-text">
+          <div class="menu-title">Log out</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="app-version">Bountiful Support+ Admin · v1.0.0</div>
+
+  </div>
+
+  <div class="tab-bar">
+    <div class="tab" onclick="showScreen('screen-overview')">
+      <div class="icon-wrap"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg></div>
+      <span>Overview</span>
+    </div>
+    <div class="tab" onclick="showScreen('screen-workers')">
+      <div class="icon-wrap"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c0-3.6 2.9-6 5.5-6s5.5 2.4 5.5 6"/><circle cx="17" cy="8.5" r="2.4"/><path d="M15 14.2c2.2 0.3 4 2.3 4 5.3"/></svg></div>
+      <span>Workers</span>
+    </div>
+    <div class="tab" onclick="showScreen('screen-shifts')">
+      <div class="icon-wrap"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M3 9.5h18M8 3v3M16 3v3"/></svg></div>
+      <span>Shifts</span>
+    </div>
+    <div class="tab" onclick="showScreen('screen-alerts')">
+      <div class="icon-wrap">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 1 1 12 0c0 4.2 1.5 5.8 2 6.5H4c0.5-0.7 2-2.3 2-6.5Z"/><path d="M9.5 18.5a2.5 2.5 0 0 0 5 0"/></svg>
+        <span class="tab-badge">3</span>
+      </div>
+      <span>Alerts</span>
+    </div>
+    <div class="tab active" onclick="showScreen('screen-more')">
+      <div class="icon-wrap"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg></div>
+      <span>More</span>
+    </div>
+  </div>
+</div>
+
+<div class="screen" id="screen-clients">
+<div class="dynamic-island"></div>
+
+  <div class="header">
+    <div class="status-bar">
+      <span>9:41</span>
+      <div style="display:flex; gap:6px; align-items:center;">
+        <svg width="18" height="12" viewBox="0 0 18 12" fill="none"><path d="M1 10L1 8.5C1 8 1.4 7.6 1.9 7.6H2.1C2.6 7.6 3 8 3 8.5V10C3 10.6 2.6 11 2.1 11H1.9C1.4 11 1 10.6 1 10Z" fill="#F7F9FA"/><path d="M6 10L6 6.2C6 5.7 6.4 5.3 6.9 5.3H7.1C7.6 5.3 8 5.7 8 6.2V10C8 10.6 7.6 11 7.1 11H6.9C6.4 11 6 10.6 6 10Z" fill="#F7F9FA"/><path d="M11 10L11 3.9C11 3.4 11.4 3 11.9 3H12.1C12.6 3 13 3.4 13 3.9V10C13 10.6 12.6 11 12.1 11H11.9C11.4 11 11 10.6 11 10Z" fill="#F7F9FA"/><path d="M16 10L16 1.6C16 1 16.4 0.7 16.9 0.7H17.1C17.6 0.7 18 1 18 1.6V10C18 10.6 17.6 11 17.1 11H16.9C16.4 11 16 10.6 16 10Z" fill="#F7F9FA"/></svg>
+        <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x="0.75" y="0.75" width="20.5" height="10.5" rx="2.5" stroke="#F7F9FA" stroke-width="1"/><rect x="2.3" y="2.3" width="16" height="7.4" rx="1.3" fill="#F7F9FA"/><rect x="22.2" y="4" width="1.8" height="4" rx="0.9" fill="#F7F9FA"/></svg>
+      </div>
+    </div>
+
+    <div class="back-row">
+      <div class="back-btn" onclick="showScreen('screen-more')">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      </div>
+      <span>MORE</span>
+    </div>
+
+    <div class="hero-row">
+      <span class="hero-num">42</span>
+      <span class="hero-caption">registered<br>clients</span>
+    </div>
+  </div>
+
+  <div class="search-bar">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#8B98A6" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input type="text" placeholder="Search clients or address…">
+  </div>
+
+  <div class="filter-row">
+    <span class="filter-chip active">ALL <span class="count">42</span></span>
+    <span class="filter-chip">ACTIVE <span class="count">38</span></span>
+    <span class="filter-chip">INACTIVE <span class="count">4</span></span>
+  </div>
+
+  <div class="content">
+    <div class="list">
+
+      <div class="item">
+        <div class="avatar">MO</div>
+        <div class="item-body">
+          <div class="item-name">Mrs. Okorie</div>
+          <div class="item-sub">14 Umuahia Road, Aba</div>
+          <div class="item-worker">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c0-3.6 2.9-6 5.5-6s5.5 2.4 5.5 6"/></svg>
+            <span>Adaeze Nwosu</span>
+          </div>
+        </div>
+        <div class="item-meta">
+          <span class="chip-status">ACTIVE</span>
+          <div class="radius-chip">
+            <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.6 7-11.6A7 7 0 0 0 5 9.4C5 14.4 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.2"/></svg>
+            <span>50m</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="avatar">CA</div>
+        <div class="item-body">
+          <div class="item-name">Chief Adanlawo</div>
+          <div class="item-sub">7 Ogbor Hill, Aba</div>
+          <div class="item-worker">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c0-3.6 2.9-6 5.5-6s5.5 2.4 5.5 6"/></svg>
+            <span>Marcus Bello</span>
+          </div>
+        </div>
+        <div class="item-meta">
+          <span class="chip-status">ACTIVE</span>
+          <div class="radius-chip">
+            <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.6 7-11.6A7 7 0 0 0 5 9.4C5 14.4 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.2"/></svg>
+            <span>75m</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="avatar">ME</div>
+        <div class="item-body">
+          <div class="item-name">Mr. Eze</div>
+          <div class="item-sub">22 Aba Road, Aba</div>
+          <div class="item-worker">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c0-3.6 2.9-6 5.5-6s5.5 2.4 5.5 6"/></svg>
+            <span>Chiamaka Uche</span>
+          </div>
+        </div>
+        <div class="item-meta">
+          <span class="chip-status">ACTIVE</span>
+          <div class="radius-chip">
+            <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.6 7-11.6A7 7 0 0 0 5 9.4C5 14.4 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.2"/></svg>
+            <span>50m</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="item" style="opacity:0.6;">
+        <div class="avatar" style="background:var(--grey-tint); color:var(--grey);">MC</div>
+        <div class="item-body">
+          <div class="item-name">Mrs. Chukwu</div>
+          <div class="item-sub">14 Faulks Road, Aba</div>
+          <div class="item-worker">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c0-3.6 2.9-6 5.5-6s5.5 2.4 5.5 6"/></svg>
+            <span>Segun Dada</span>
+          </div>
+        </div>
+        <div class="item-meta">
+          <span class="chip-status">INACTIVE</span>
+          <div class="radius-chip" style="background:var(--grey-tint); color:var(--grey);">
+            <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.6 7-11.6A7 7 0 0 0 5 9.4C5 14.4 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.2"/></svg>
+            <span>50m</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="fab" onclick="showScreen('screen-client-create')">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+  </div>
+</div>
+
+<div class="screen" id="screen-client-create">
+<div class="dynamic-island"></div>
+
+  <div class="topbar">
+    <div class="status-bar" style="position:absolute; top:-32px; left:0; right:0;">
+      <span>9:41</span>
+      <div style="display:flex; gap:6px; align-items:center;">
+        <svg width="18" height="12" viewBox="0 0 18 12" fill="none"><path d="M1 10L1 8.5C1 8 1.4 7.6 1.9 7.6H2.1C2.6 7.6 3 8 3 8.5V10C3 10.6 2.6 11 2.1 11H1.9C1.4 11 1 10.6 1 10Z" fill="#12213A"/><path d="M6 10L6 6.2C6 5.7 6.4 5.3 6.9 5.3H7.1C7.6 5.3 8 5.7 8 6.2V10C8 10.6 7.6 11 7.1 11H6.9C6.4 11 6 10.6 6 10Z" fill="#12213A"/><path d="M11 10L11 3.9C11 3.4 11.4 3 11.9 3H12.1C12.6 3 13 3.4 13 3.9V10C13 10.6 12.6 11 12.1 11H11.9C11.4 11 11 10.6 11 10Z" fill="#12213A"/><path d="M16 10L16 1.6C16 1 16.4 0.7 16.9 0.7H17.1C17.6 0.7 18 1 18 1.6V10C18 10.6 17.6 11 17.1 11H16.9C16.4 11 16 10.6 16 10Z" fill="#12213A"/></svg>
+        <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x="0.75" y="0.75" width="20.5" height="10.5" rx="2.5" stroke="#12213A" stroke-width="1"/><rect x="2.3" y="2.3" width="16" height="7.4" rx="1.3" fill="#12213A"/><rect x="22.2" y="4" width="1.8" height="4" rx="0.9" fill="#12213A"/></svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="topbar" style="margin-top:20px; border-top:none;">
+    <div class="back-btn" onclick="showScreen('screen-clients')">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+    </div>
+    <h1>Add client</h1>
+  </div>
+
+  <div class="content">
+
+    <div class="photo-row">
+      <div class="photo-circle">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h3l2-2h6l2 2h3v13H4z"/><circle cx="12" cy="13.5" r="3.5"/></svg>
+      </div>
+      <div class="photo-text">
+        <b>Add photo</b>
+        Helps workers confirm they have the right client
+      </div>
+    </div>
+
+    <div class="section-label">Basic information</div>
+    <div class="field">
+      <label>Full name</label>
+      <input type="text" placeholder="e.g. Mrs. Okorie">
+    </div>
+    <div class="field">
+      <label>Phone number</label>
+      <input type="text" placeholder="+234 8__ ___ ____">
+    </div>
+    <div class="field">
+      <label>Address</label>
+      <input type="text" placeholder="e.g. 14 Umuahia Road, Aba">
+    </div>
+
+    <div class="field">
+      <label>Care type</label>
+      <div class="role-row">
+        <div class="role-pill selected">Companionship</div>
+        <div class="role-pill">Personal care</div>
+        <div class="role-pill">Nursing</div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="section-label">Emergency contact</div>
+    <div class="field">
+      <label>Contact name</label>
+      <input type="text" placeholder="e.g. Chidi Okorie (son)">
+    </div>
+    <div class="field">
+      <label>Contact phone</label>
+      <input type="text" placeholder="+234 8__ ___ ____">
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="section-label">Assignment</div>
+    <div class="field">
+      <label>Primary worker</label>
+      <input type="text" placeholder="Search workers…">
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="section-label">Check-in verification</div>
+    <div class="geo-card">
+      <div class="geo-head">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.6 7-11.6A7 7 0 0 0 5 9.4C5 14.4 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.2"/></svg>
+        <h3>Geofence radius</h3>
+      </div>
+      <p class="geo-desc">Centered on the address above. Any worker assigned to this client must be within this radius to check in as verified.</p>
+
+      <div class="geo-map">
+        <div class="geo-ring"></div>
+        <div class="geo-pin">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s7-6.6 7-11.6A7 7 0 0 0 5 9.4C5 14.4 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.6" fill="#F7F9FA"/></svg>
+        </div>
+      </div>
+
+      <div class="radius-row">
+        <span style="font-size:11.5px; color:var(--text-2);">Radius</span>
+        <span class="radius-val">50 m</span>
+      </div>
+      <input type="range" class="radius-slider" min="20" max="200" value="50">
+      <div class="radius-labels">
+        <span>20m</span>
+        <span>200m</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-bar">
+    <div class="btn-primary" onclick="showScreen('screen-clients')">Create client profile</div>
+    <div class="btn-secondary" onclick="showScreen('screen-clients')">Cancel</div>
+  </div>
+</div>
+
+<div class="screen" id="screen-settings-checkin">
+<div class="dynamic-island"></div>
+  <div class="status-bar" style="position:absolute; top:16px; left:0; right:0; padding:0 22px;">
+    <span>9:41</span>
+    <div style="display:flex; gap:6px; align-items:center;">
+      <svg width="18" height="12" viewBox="0 0 18 12" fill="none"><path d="M1 10L1 8.5C1 8 1.4 7.6 1.9 7.6H2.1C2.6 7.6 3 8 3 8.5V10C3 10.6 2.6 11 2.1 11H1.9C1.4 11 1 10.6 1 10Z" fill="#12213A"/><path d="M6 10L6 6.2C6 5.7 6.4 5.3 6.9 5.3H7.1C7.6 5.3 8 5.7 8 6.2V10C8 10.6 7.6 11 7.1 11H6.9C6.4 11 6 10.6 6 10Z" fill="#12213A"/><path d="M11 10L11 3.9C11 3.4 11.4 3 11.9 3H12.1C12.6 3 13 3.4 13 3.9V10C13 10.6 12.6 11 12.1 11H11.9C11.4 11 11 10.6 11 10Z" fill="#12213A"/><path d="M16 10L16 1.6C16 1 16.4 0.7 16.9 0.7H17.1C17.6 0.7 18 1 18 1.6V10C18 10.6 17.6 11 17.1 11H16.9C16.4 11 16 10.6 16 10Z" fill="#12213A"/></svg>
+      <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x="0.75" y="0.75" width="20.5" height="10.5" rx="2.5" stroke="#12213A" stroke-width="1"/><rect x="2.3" y="2.3" width="16" height="7.4" rx="1.3" fill="#12213A"/><rect x="22.2" y="4" width="1.8" height="4" rx="0.9" fill="#12213A"/></svg>
+    </div>
+  </div>
+
+  <div class="topbar">
+    <div class="back-btn" onclick="showScreen('screen-more')">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+    </div>
+    <h1>Check-in defaults</h1>
+  </div>
+
+  <div class="content">
+
+    <div class="section-label">Default geofence</div>
+    <div class="geo-card">
+      <div class="geo-head">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.6 7-11.6A7 7 0 0 0 5 9.4C5 14.4 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.2"/></svg>
+        <h3>Radius</h3>
+      </div>
+      <p class="geo-desc">Applied automatically to every new client. Can still be adjusted per client on their profile.</p>
+
+      <div class="geo-map">
+        <div class="geo-ring"></div>
+        <div class="geo-pin">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s7-6.6 7-11.6A7 7 0 0 0 5 9.4C5 14.4 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.6" fill="#F7F9FA"/></svg>
+        </div>
+      </div>
+
+      <div class="radius-row">
+        <span style="font-size:11.5px; color:var(--text-2);">Radius</span>
+        <span class="radius-val">50 m</span>
+      </div>
+      <input type="range" class="radius-slider" min="20" max="200" value="50">
+      <div class="radius-labels"><span>20m</span><span>200m</span></div>
+
+      <div class="geo-note">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v.01M12 11v5"/></svg>
+        <span>Tighter radii improve accuracy but may reject valid check-ins in areas with weak GPS signal.</span>
+      </div>
+    </div>
+
+    <div class="section-label">Timing</div>
+    <div class="stepper-card">
+      <div class="stepper-text">
+        <div class="t">Grace period</div>
+        <div class="d">Minutes after shift start before a check-in is marked late</div>
+      </div>
+      <div class="stepper">
+        <button>−</button>
+        <span class="val">10<span style="font-size:10px;color:var(--text-3);"> min</span></span>
+        <button>+</button>
+      </div>
+    </div>
+    <div class="stepper-card" style="margin-bottom:22px;">
+      <div class="stepper-text">
+        <div class="t">Overdue threshold</div>
+        <div class="d">Minutes with no check-in before a shift is flagged missed</div>
+      </div>
+      <div class="stepper">
+        <button>−</button>
+        <span class="val">20<span style="font-size:10px;color:var(--text-3);"> min</span></span>
+        <button>+</button>
+      </div>
+    </div>
+
+    <div class="section-label">Check-in rules</div>
+    <div class="toggle-card">
+      <div class="toggle-row">
+        <div class="toggle-text">
+          <div class="t">Auto-flag missed check-ins</div>
+          <div class="d">Send an alert automatically once the overdue threshold is reached</div>
+        </div>
+        <div class="switch on"><div class="knob"></div></div>
+      </div>
+      <div class="toggle-row">
+        <div class="toggle-text">
+          <div class="t">Require photo at check-in</div>
+          <div class="d">Worker must take a photo alongside GPS verification</div>
+        </div>
+        <div class="switch"><div class="knob"></div></div>
+      </div>
+      <div class="toggle-row">
+        <div class="toggle-text">
+          <div class="t">Allow manual override</div>
+          <div class="d">Supervisors can mark a check-in verified without GPS match</div>
+        </div>
+        <div class="switch on"><div class="knob"></div></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-bar">
+    <div class="btn-primary">Save changes</div>
+  </div>
+</div>
+
+<div class="screen" id="screen-settings-team">
+<div class="dynamic-island"></div>
+  <div class="status-bar" style="position:absolute; top:16px; left:0; right:0; padding:0 22px;">
+    <span>9:41</span>
+    <div style="display:flex; gap:6px; align-items:center;">
+      <svg width="18" height="12" viewBox="0 0 18 12" fill="none"><path d="M1 10L1 8.5C1 8 1.4 7.6 1.9 7.6H2.1C2.6 7.6 3 8 3 8.5V10C3 10.6 2.6 11 2.1 11H1.9C1.4 11 1 10.6 1 10Z" fill="#12213A"/><path d="M6 10L6 6.2C6 5.7 6.4 5.3 6.9 5.3H7.1C7.6 5.3 8 5.7 8 6.2V10C8 10.6 7.6 11 7.1 11H6.9C6.4 11 6 10.6 6 10Z" fill="#12213A"/><path d="M11 10L11 3.9C11 3.4 11.4 3 11.9 3H12.1C12.6 3 13 3.4 13 3.9V10C13 10.6 12.6 11 12.1 11H11.9C11.4 11 11 10.6 11 10Z" fill="#12213A"/><path d="M16 10L16 1.6C16 1 16.4 0.7 16.9 0.7H17.1C17.6 0.7 18 1 18 1.6V10C18 10.6 17.6 11 17.1 11H16.9C16.4 11 16 10.6 16 10Z" fill="#12213A"/></svg>
+      <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x="0.75" y="0.75" width="20.5" height="10.5" rx="2.5" stroke="#12213A" stroke-width="1"/><rect x="2.3" y="2.3" width="16" height="7.4" rx="1.3" fill="#12213A"/><rect x="22.2" y="4" width="1.8" height="4" rx="0.9" fill="#12213A"/></svg>
+    </div>
+  </div>
+
+  <div class="topbar">
+    <div class="back-btn" onclick="showScreen('screen-more')">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+    </div>
+    <h1>Team &amp; permissions</h1>
+  </div>
+
+  <div class="content">
+
+    <div class="section-label">Role tiers</div>
+    <div class="role-ref">
+      <div class="role-ref-row">
+        <div class="role-dot" style="background:var(--teal);"></div>
+        <div class="role-ref-text">
+          <div class="t">Owner</div>
+          <div class="d">Full access, including billing and removing other admins</div>
+        </div>
+      </div>
+      <div class="role-ref-row">
+        <div class="role-dot" style="background:var(--teal);"></div>
+        <div class="role-ref-text">
+          <div class="t">Admin</div>
+          <div class="d">Manage workers, clients, shifts, and check-in overrides</div>
+        </div>
+      </div>
+      <div class="role-ref-row">
+        <div class="role-dot" style="background:var(--amber);"></div>
+        <div class="role-ref-text">
+          <div class="t">Supervisor</div>
+          <div class="d">Manage shifts and resolve alerts, cannot edit org-wide settings</div>
+        </div>
+      </div>
+      <div class="role-ref-row">
+        <div class="role-dot" style="background:var(--grey);"></div>
+        <div class="role-ref-text">
+          <div class="t">Viewer</div>
+          <div class="d">Read-only access to dashboards and reports</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="invite-row">
+      <div class="section-label" style="margin:0;">Team members · 4</div>
+      <div class="invite-btn">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+        INVITE
+      </div>
+    </div>
+
+    <div class="list">
+      <div class="item">
+        <div class="avatar">IO</div>
+        <div class="item-body">
+          <div class="item-name">Ifeoma Okonkwo</div>
+          <div class="item-sub">ifeoma@bountifulsupport.care</div>
+        </div>
+        <div class="item-meta">
+          <span class="role-chip owner">OWNER</span>
+          <svg class="item-chev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+        </div>
+      </div>
+      <div class="item">
+        <div class="avatar">CE</div>
+        <div class="item-body">
+          <div class="item-name">Chidi Emeka</div>
+          <div class="item-sub">chidi@bountifulsupport.care</div>
+        </div>
+        <div class="item-meta">
+          <span class="role-chip admin">ADMIN</span>
+          <svg class="item-chev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+        </div>
+      </div>
+      <div class="item">
+        <div class="avatar">NA</div>
+        <div class="item-body">
+          <div class="item-name">Ngozi Amadi</div>
+          <div class="item-sub">ngozi@bountifulsupport.care</div>
+        </div>
+        <div class="item-meta">
+          <span class="role-chip supervisor">SUPERVISOR</span>
+          <svg class="item-chev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+        </div>
+      </div>
+      <div class="item">
+        <div class="avatar" style="background:var(--grey-tint); color:var(--grey);">OA</div>
+        <div class="item-body">
+          <div class="item-name">Obinna Ade
+            <span class="pending-tag">PENDING</span>
+          </div>
+          <div class="item-sub">obinna@bountifulsupport.care</div>
+        </div>
+        <div class="item-meta">
+          <span class="role-chip viewer">VIEWER</span>
+          <svg class="item-chev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="screen" id="screen-settings-notifications">
+<div class="dynamic-island"></div>
+  <div class="status-bar" style="position:absolute; top:16px; left:0; right:0; padding:0 22px;">
+    <span>9:41</span>
+    <div style="display:flex; gap:6px; align-items:center;">
+      <svg width="18" height="12" viewBox="0 0 18 12" fill="none"><path d="M1 10L1 8.5C1 8 1.4 7.6 1.9 7.6H2.1C2.6 7.6 3 8 3 8.5V10C3 10.6 2.6 11 2.1 11H1.9C1.4 11 1 10.6 1 10Z" fill="#12213A"/><path d="M6 10L6 6.2C6 5.7 6.4 5.3 6.9 5.3H7.1C7.6 5.3 8 5.7 8 6.2V10C8 10.6 7.6 11 7.1 11H6.9C6.4 11 6 10.6 6 10Z" fill="#12213A"/><path d="M11 10L11 3.9C11 3.4 11.4 3 11.9 3H12.1C12.6 3 13 3.4 13 3.9V10C13 10.6 12.6 11 12.1 11H11.9C11.4 11 11 10.6 11 10Z" fill="#12213A"/><path d="M16 10L16 1.6C16 1 16.4 0.7 16.9 0.7H17.1C17.6 0.7 18 1 18 1.6V10C18 10.6 17.6 11 17.1 11H16.9C16.4 11 16 10.6 16 10Z" fill="#12213A"/></svg>
+      <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x="0.75" y="0.75" width="20.5" height="10.5" rx="2.5" stroke="#12213A" stroke-width="1"/><rect x="2.3" y="2.3" width="16" height="7.4" rx="1.3" fill="#12213A"/><rect x="22.2" y="4" width="1.8" height="4" rx="0.9" fill="#12213A"/></svg>
+    </div>
+  </div>
+
+  <div class="topbar">
+    <div class="back-btn" onclick="showScreen('screen-more')">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+    </div>
+    <h1>Notifications</h1>
+  </div>
+
+  <div class="content">
+
+    <div class="section-label">Delivery channels</div>
+    <div class="channel-row">
+      <div class="channel-pill selected">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 1 1 12 0c0 4.2 1.5 5.8 2 6.5H4c0.5-0.7 2-2.3 2-6.5Z"/><path d="M9.5 18.5a2.5 2.5 0 0 0 5 0"/></svg>
+        <span>Push</span>
+      </div>
+      <div class="channel-pill selected">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14z" style="display:none"/><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+        <span>Email</span>
+      </div>
+      <div class="channel-pill">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.4-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.8 2Z"/></svg>
+        <span>SMS</span>
+      </div>
+    </div>
+
+    <div class="section-label">Alerts</div>
+    <div class="toggle-card">
+      <div class="toggle-row">
+        <div class="toggle-text">
+          <div class="t">Missed check-in</div>
+          <div class="d">A worker hasn't checked in past the overdue threshold</div>
+        </div>
+        <div class="switch on critical"><div class="knob"></div></div>
+      </div>
+      <div class="toggle-row">
+        <div class="toggle-text">
+          <div class="t">Out-of-range check-in</div>
+          <div class="d">A check-in lands outside the client's geofence</div>
+        </div>
+        <div class="switch on"><div class="knob"></div></div>
+      </div>
+      <div class="toggle-row">
+        <div class="toggle-text">
+          <div class="t">Late check-in</div>
+          <div class="d">A worker checks in after the grace period</div>
+        </div>
+        <div class="switch on"><div class="knob"></div></div>
+      </div>
+    </div>
+    <div class="lock-note">Missed check-in alerts can't be turned off — they're tied to compliance reporting.</div>
+
+    <div class="section-label">Team &amp; scheduling</div>
+    <div class="toggle-card">
+      <div class="toggle-row">
+        <div class="toggle-text">
+          <div class="t">Shift assigned</div>
+          <div class="d">Notify when a new shift is assigned to a worker</div>
+        </div>
+        <div class="switch on"><div class="knob"></div></div>
+      </div>
+      <div class="toggle-row">
+        <div class="toggle-text">
+          <div class="t">Team invite accepted</div>
+          <div class="d">A pending team member activates their account</div>
+        </div>
+        <div class="switch"><div class="knob"></div></div>
+      </div>
+    </div>
+
+    <div class="section-label">Daily digest</div>
+    <div class="digest-card">
+      <div class="digest-row">
+        <div class="toggle-text">
+          <div class="t">Summary email</div>
+          <div class="d">Shifts, alerts, and compliance recap</div>
+        </div>
+        <div class="switch on"><div class="knob"></div></div>
+      </div>
+      <div class="digest-row" style="margin-top:12px; padding-top:12px; border-top:1px solid var(--line);">
+        <span style="font-size:11.5px; color:var(--text-2);">Sent daily at</span>
+        <span class="digest-time">6:00 PM</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="screen" id="screen-settings-privacy">
+<div class="dynamic-island"></div>
+  <div class="status-bar" style="position:absolute; top:16px; left:0; right:0; padding:0 22px;">
+    <span>9:41</span>
+    <div style="display:flex; gap:6px; align-items:center;">
+      <svg width="18" height="12" viewBox="0 0 18 12" fill="none"><path d="M1 10L1 8.5C1 8 1.4 7.6 1.9 7.6H2.1C2.6 7.6 3 8 3 8.5V10C3 10.6 2.6 11 2.1 11H1.9C1.4 11 1 10.6 1 10Z" fill="#12213A"/><path d="M6 10L6 6.2C6 5.7 6.4 5.3 6.9 5.3H7.1C7.6 5.3 8 5.7 8 6.2V10C8 10.6 7.6 11 7.1 11H6.9C6.4 11 6 10.6 6 10Z" fill="#12213A"/><path d="M11 10L11 3.9C11 3.4 11.4 3 11.9 3H12.1C12.6 3 13 3.4 13 3.9V10C13 10.6 12.6 11 12.1 11H11.9C11.4 11 11 10.6 11 10Z" fill="#12213A"/><path d="M16 10L16 1.6C16 1 16.4 0.7 16.9 0.7H17.1C17.6 0.7 18 1 18 1.6V10C18 10.6 17.6 11 17.1 11H16.9C16.4 11 16 10.6 16 10Z" fill="#12213A"/></svg>
+      <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x="0.75" y="0.75" width="20.5" height="10.5" rx="2.5" stroke="#12213A" stroke-width="1"/><rect x="2.3" y="2.3" width="16" height="7.4" rx="1.3" fill="#12213A"/><rect x="22.2" y="4" width="1.8" height="4" rx="0.9" fill="#12213A"/></svg>
+    </div>
+  </div>
+
+  <div class="topbar">
+    <div class="back-btn" onclick="showScreen('screen-more')">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+    </div>
+    <h1>Data &amp; privacy</h1>
+  </div>
+
+  <div class="content">
+
+    <div class="section-label">Export</div>
+    <div class="card">
+      <div class="card-title">Download your records</div>
+      <div class="card-desc">Shifts, check-ins, and compliance logs for your organization, as CSV or PDF.</div>
+      <div class="export-btn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+        Export all data
+      </div>
+    </div>
+
+    <div class="section-label">Retention</div>
+    <div class="card">
+      <div class="card-row">
+        <div>
+          <div class="card-title">Inactive client records</div>
+          <div class="card-desc">How long to keep data after a client's care ends</div>
+        </div>
+      </div>
+      <div class="retention-row" style="margin-top:12px;">
+        <span style="font-size:11.5px; color:var(--text-2);">Retention period</span>
+        <div class="retention-val">
+          24 months
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6" style="transform:rotate(90deg); transform-origin:center;"/></svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-label">Right to erasure</div>
+    <div class="danger-card">
+      <div class="card-title">Request data erasure</div>
+      <div class="card-desc">Permanently delete a client or worker's personal data, as required under GDPR.</div>
+      <div class="search-field">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8B98A6" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input type="text" placeholder="Search by name or client ID…">
+      </div>
+      <div class="btn-danger">Request erasure</div>
+      <div class="danger-fine">This action is permanent and cannot be undone. Erasure may take up to 30 days to complete across all connected systems. Records required for legal or financial compliance may be retained separately.</div>
+    </div>
+
+    <div class="section-label">Legal</div>
+    <div class="legal-list">
+      <div class="legal-row">
+        Privacy policy
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+      </div>
+      <div class="legal-row">
+        Terms of service
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+      </div>
+      <div class="legal-row">
+        Data processing agreement
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="screen" id="screen-settings-help">
+<div class="dynamic-island"></div>
+  <div class="status-bar" style="position:absolute; top:16px; left:0; right:0; padding:0 22px;">
+    <span>9:41</span>
+    <div style="display:flex; gap:6px; align-items:center;">
+      <svg width="18" height="12" viewBox="0 0 18 12" fill="none"><path d="M1 10L1 8.5C1 8 1.4 7.6 1.9 7.6H2.1C2.6 7.6 3 8 3 8.5V10C3 10.6 2.6 11 2.1 11H1.9C1.4 11 1 10.6 1 10Z" fill="#12213A"/><path d="M6 10L6 6.2C6 5.7 6.4 5.3 6.9 5.3H7.1C7.6 5.3 8 5.7 8 6.2V10C8 10.6 7.6 11 7.1 11H6.9C6.4 11 6 10.6 6 10Z" fill="#12213A"/><path d="M11 10L11 3.9C11 3.4 11.4 3 11.9 3H12.1C12.6 3 13 3.4 13 3.9V10C13 10.6 12.6 11 12.1 11H11.9C11.4 11 11 10.6 11 10Z" fill="#12213A"/><path d="M16 10L16 1.6C16 1 16.4 0.7 16.9 0.7H17.1C17.6 0.7 18 1 18 1.6V10C18 10.6 17.6 11 17.1 11H16.9C16.4 11 16 10.6 16 10Z" fill="#12213A"/></svg>
+      <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x="0.75" y="0.75" width="20.5" height="10.5" rx="2.5" stroke="#12213A" stroke-width="1"/><rect x="2.3" y="2.3" width="16" height="7.4" rx="1.3" fill="#12213A"/><rect x="22.2" y="4" width="1.8" height="4" rx="0.9" fill="#12213A"/></svg>
+    </div>
+  </div>
+
+  <div class="topbar">
+    <div class="back-btn" onclick="showScreen('screen-more')">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+    </div>
+    <h1>Help &amp; support</h1>
+  </div>
+
+  <div class="content">
+
+    <div class="search-field">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#8B98A6" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input type="text" placeholder="Search help articles…">
+    </div>
+
+    <div class="section-label">Frequently asked</div>
+    <div class="faq-list">
+      <div class="faq-row">
+        <span class="faq-q">Why was a check-in marked as missed?</span>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+      </div>
+      <div class="faq-row">
+        <span class="faq-q">How do I change a client's geofence radius?</span>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+      </div>
+      <div class="faq-row">
+        <span class="faq-q">How do I resend a worker's account ID?</span>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+      </div>
+      <div class="faq-row">
+        <span class="faq-q">What happens when I remove a team member?</span>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+      </div>
+    </div>
+
+    <div class="section-label">Contact us</div>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.4-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.8 2Z"/></svg>
+        <div class="t">Call us</div>
+        <div class="d">Mon–Fri, 8am–6pm</div>
+      </div>
+      <div class="contact-card">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+        <div class="t">Email</div>
+        <div class="d">Reply within 24h</div>
+      </div>
+      <div class="contact-card">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-8.9 8.4 8.6 8.6 0 0 1-3.4-.7L3 21l1.8-5.6A8.4 8.4 0 0 1 21 11.5Z"/></svg>
+        <div class="t">Live chat</div>
+        <div class="d">Usually replies fast</div>
+      </div>
+    </div>
+
+    <div class="section-label">Feedback</div>
+    <div class="report-card">
+      <div class="report-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.7a2 2 0 0 1 3.4 0l8.3 14A2 2 0 0 1 20.3 21H3.7a2 2 0 0 1-1.7-3.3l8.3-14Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+      </div>
+      <div class="report-text">
+        <div class="t">Report a problem</div>
+        <div class="d">Something not working right? Let us know.</div>
+      </div>
+      <svg class="report-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+    </div>
+
+    <div class="app-info">
+      <span class="v">Bountiful Support+ Admin · v1.0.0</span>
+    </div>
+
+  </div>
+</div>
+
+<div class="screen" id="screen-messages">
+<div class="dynamic-island"></div>
+
+  <div class="header">
+    <div class="status-bar">
+      <span>9:41</span>
+      <div style="display:flex; gap:6px; align-items:center;">
+        <svg width="18" height="12" viewBox="0 0 18 12" fill="none"><path d="M1 10L1 8.5C1 8 1.4 7.6 1.9 7.6H2.1C2.6 7.6 3 8 3 8.5V10C3 10.6 2.6 11 2.1 11H1.9C1.4 11 1 10.6 1 10Z" fill="#F7F9FA"/><path d="M6 10L6 6.2C6 5.7 6.4 5.3 6.9 5.3H7.1C7.6 5.3 8 5.7 8 6.2V10C8 10.6 7.6 11 7.1 11H6.9C6.4 11 6 10.6 6 10Z" fill="#F7F9FA"/><path d="M11 10L11 3.9C11 3.4 11.4 3 11.9 3H12.1C12.6 3 13 3.4 13 3.9V10C13 10.6 12.6 11 12.1 11H11.9C11.4 11 11 10.6 11 10Z" fill="#F7F9FA"/><path d="M16 10L16 1.6C16 1 16.4 0.7 16.9 0.7H17.1C17.6 0.7 18 1 18 1.6V10C18 10.6 17.6 11 17.1 11H16.9C16.4 11 16 10.6 16 10Z" fill="#F7F9FA"/></svg>
+        <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x="0.75" y="0.75" width="20.5" height="10.5" rx="2.5" stroke="#F7F9FA" stroke-width="1"/><rect x="2.3" y="2.3" width="16" height="7.4" rx="1.3" fill="#F7F9FA"/><rect x="22.2" y="4" width="1.8" height="4" rx="0.9" fill="#F7F9FA"/></svg>
+      </div>
+    </div>
+    <div class="header-row">
+      <div class="back-btn" onclick="showScreen('screen-overview')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      </div>
+      <h1>Messages</h1>
+    </div>
+  </div>
+
+  <div class="search-bar">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#8B98A6" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input type="text" placeholder="Search workers…">
+  </div>
+
+  <div class="content">
+    <div class="list">
+
+      <div class="convo unread" onclick="showScreen('screen-chat-thread')" style="cursor:pointer;">
+        <div class="avatar">TK<div class="dot"></div></div>
+        <div class="convo-body">
+          <div class="convo-top">
+            <span class="convo-name">Tobenna Kalu</span>
+            <span class="convo-time">08:02</span>
+          </div>
+          <div class="convo-preview">I couldn't get a GPS signal at the address, trying again now</div>
+        </div>
+        <div class="unread-badge">2</div>
+      </div>
+
+      <div class="convo unread">
+        <div class="avatar">RJ<div class="dot"></div></div>
+        <div class="convo-body">
+          <div class="convo-top">
+            <span class="convo-name">Rita Johnson</span>
+            <span class="convo-time">07:48</span>
+          </div>
+          <div class="convo-preview">Running about 15 min behind, traffic on Faulks Road</div>
+        </div>
+        <div class="unread-badge">1</div>
+      </div>
+
+      <div class="convo">
+        <div class="avatar">AN<div class="dot"></div></div>
+        <div class="convo-body">
+          <div class="convo-top">
+            <span class="convo-name">Adaeze Nwosu</span>
+            <span class="convo-time">Yesterday</span>
+          </div>
+          <div class="convo-preview">You: Thanks for the update, safe travels</div>
+        </div>
+      </div>
+
+      <div class="convo">
+        <div class="avatar">MB<div class="dot" style="background:#8B98A6;"></div></div>
+        <div class="convo-body">
+          <div class="convo-top">
+            <span class="convo-name">Marcus Bello</span>
+            <span class="convo-time">Yesterday</span>
+          </div>
+          <div class="convo-preview">Mrs. Adanlawo asked if I could come 30 min earlier tomorrow</div>
+        </div>
+      </div>
+
+      <div class="convo">
+        <div class="avatar">CU<div class="dot" style="background:#8B98A6;"></div></div>
+        <div class="convo-body">
+          <div class="convo-top">
+            <span class="convo-name">Chiamaka Uche</span>
+            <span class="convo-time">Mon</span>
+          </div>
+          <div class="convo-preview">You: Great, see you at the training on Thursday</div>
+        </div>
+      </div>
+
+      <div class="convo">
+        <div class="avatar">SD<div class="dot" style="background:#8B98A6;"></div></div>
+        <div class="convo-body">
+          <div class="convo-top">
+            <span class="convo-name">Segun Dada</span>
+            <span class="convo-time">Mon</span>
+          </div>
+          <div class="convo-preview">Understood, I'll update the care notes after the visit</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="screen" id="screen-chat-thread">
+<div class="dynamic-island"></div>
+  <div class="status-bar" style="position:absolute; top:16px; left:0; right:0; padding:0 22px;">
+    <span>9:41</span>
+    <div style="display:flex; gap:6px; align-items:center;">
+      <svg width="18" height="12" viewBox="0 0 18 12" fill="none"><path d="M1 10L1 8.5C1 8 1.4 7.6 1.9 7.6H2.1C2.6 7.6 3 8 3 8.5V10C3 10.6 2.6 11 2.1 11H1.9C1.4 11 1 10.6 1 10Z" fill="#12213A"/><path d="M6 10L6 6.2C6 5.7 6.4 5.3 6.9 5.3H7.1C7.6 5.3 8 5.7 8 6.2V10C8 10.6 7.6 11 7.1 11H6.9C6.4 11 6 10.6 6 10Z" fill="#12213A"/><path d="M11 10L11 3.9C11 3.4 11.4 3 11.9 3H12.1C12.6 3 13 3.4 13 3.9V10C13 10.6 12.6 11 12.1 11H11.9C11.4 11 11 10.6 11 10Z" fill="#12213A"/><path d="M16 10L16 1.6C16 1 16.4 0.7 16.9 0.7H17.1C17.6 0.7 18 1 18 1.6V10C18 10.6 17.6 11 17.1 11H16.9C16.4 11 16 10.6 16 10Z" fill="#12213A"/></svg>
+      <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x="0.75" y="0.75" width="20.5" height="10.5" rx="2.5" stroke="#12213A" stroke-width="1"/><rect x="2.3" y="2.3" width="16" height="7.4" rx="1.3" fill="#12213A"/><rect x="22.2" y="4" width="1.8" height="4" rx="0.9" fill="#12213A"/></svg>
+    </div>
+  </div>
+
+  <div class="topbar">
+    <div class="back-btn" onclick="showScreen('screen-messages')">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+    </div>
+    <div class="thread-avatar">TK</div>
+    <div class="thread-id">
+      <div class="thread-name">Tobenna Kalu</div>
+      <div class="thread-status"><span class="dot"></span>On shift · Mrs. Amadi</div>
+    </div>
+    <svg class="thread-more" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg>
+  </div>
+
+  <div class="content">
+
+    <div class="day-divider">Today</div>
+
+    <div class="bubble-row theirs">
+      <div class="bubble">Good morning, I'm outside Mrs. Amadi's address now</div>
+    </div>
+    <div class="bubble-time" style="align-self:flex-start; margin-left:4px;">07:42</div>
+
+    <div class="bubble-row theirs">
+      <div class="bubble">I couldn't get a GPS signal to check in, trying again now</div>
+    </div>
+    <div class="bubble-time" style="align-self:flex-start; margin-left:4px;">08:01</div>
+
+    <div class="bubble-row mine">
+      <div class="bubble">Thanks for letting me know. Try stepping closer to the front gate, signal's usually weaker near the compound wall there</div>
+    </div>
+    <div class="bubble-time">08:03</div>
+
+    <div class="gps-bubble" style="align-self:flex-start;">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.6 7-11.6A7 7 0 0 0 5 9.4C5 14.4 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.2"/></svg>
+      <span>Check-in verified · 12m from geofence</span>
+    </div>
+    <div class="bubble-time" style="align-self:flex-start; margin-left:4px;">08:06</div>
+
+    <div class="bubble-row theirs">
+      <div class="bubble">Got it, all checked in now. Thank you!</div>
+    </div>
+    <div class="bubble-time" style="align-self:flex-start; margin-left:4px;">08:06</div>
+
+  </div>
+
+  <div class="input-bar">
+    <div class="input-attach">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.4 11.1 12.7 19.8a4.5 4.5 0 0 1-6.4-6.4l9-9a3 3 0 0 1 4.2 4.2l-9 9a1.5 1.5 0 0 1-2.1-2.1l8.1-8.1"/></svg>
+    </div>
+    <div class="input-field">Message Tobenna…</div>
+    <div class="input-send">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/></svg>
+    </div>
+  </div>
+</div>
+
+<div class="screen" id="screen-reports">
+<div class="dynamic-island"></div>
+  <div class="status-bar" style="position:absolute; top:16px; left:0; right:0; padding:0 22px;">
+    <span>9:41</span>
+    <div style="display:flex; gap:6px; align-items:center;">
+      <svg width="18" height="12" viewBox="0 0 18 12" fill="none"><path d="M1 10L1 8.5C1 8 1.4 7.6 1.9 7.6H2.1C2.6 7.6 3 8 3 8.5V10C3 10.6 2.6 11 2.1 11H1.9C1.4 11 1 10.6 1 10Z" fill="#12213A"/><path d="M6 10L6 6.2C6 5.7 6.4 5.3 6.9 5.3H7.1C7.6 5.3 8 5.7 8 6.2V10C8 10.6 7.6 11 7.1 11H6.9C6.4 11 6 10.6 6 10Z" fill="#12213A"/><path d="M11 10L11 3.9C11 3.4 11.4 3 11.9 3H12.1C12.6 3 13 3.4 13 3.9V10C13 10.6 12.6 11 12.1 11H11.9C11.4 11 11 10.6 11 10Z" fill="#12213A"/><path d="M16 10L16 1.6C16 1 16.4 0.7 16.9 0.7H17.1C17.6 0.7 18 1 18 1.6V10C18 10.6 17.6 11 17.1 11H16.9C16.4 11 16 10.6 16 10Z" fill="#12213A"/></svg>
+      <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x="0.75" y="0.75" width="20.5" height="10.5" rx="2.5" stroke="#12213A" stroke-width="1"/><rect x="2.3" y="2.3" width="16" height="7.4" rx="1.3" fill="#12213A"/><rect x="22.2" y="4" width="1.8" height="4" rx="0.9" fill="#12213A"/></svg>
+    </div>
+  </div>
+
+  <div class="topbar">
+    <div class="back-btn" onclick="showScreen('screen-more')">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+    </div>
+    <h1>Reports &amp; compliance</h1>
+  </div>
+
+  <div class="content">
+
+    <div class="range-row">
+      <div class="range-pill">This week</div>
+      <div class="range-pill selected">This month</div>
+      <div class="range-pill">Custom</div>
+    </div>
+
+    <div class="section-label">Compliance overview · Jul 2026</div>
+    <div class="stat-row">
+      <div class="stat-box">
+        <div class="n">94%</div>
+        <div class="l">Verified<br>check-ins</div>
+      </div>
+      <div class="stat-box">
+        <div class="n">612</div>
+        <div class="l">Total<br>shifts</div>
+      </div>
+      <div class="stat-box">
+        <div class="n flag">17</div>
+        <div class="l">Flagged<br>incidents</div>
+      </div>
+    </div>
+
+    <div class="section-label">Available reports</div>
+    <div class="report-list">
+      <div class="report-row">
+        <div class="report-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5a2 2 0 0 1 2-2h8l6 6v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/><path d="M14 3v6h6"/></svg>
+        </div>
+        <div class="report-text">
+          <div class="t">Monthly compliance summary</div>
+          <div class="d">Verified vs. flagged check-ins, by worker</div>
+        </div>
+        <svg class="report-dl" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+      </div>
+      <div class="report-row">
+        <div class="report-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M3 9.5h18M8 3v3M16 3v3"/></svg>
+        </div>
+        <div class="report-text">
+          <div class="t">Shift &amp; attendance log</div>
+          <div class="d">Full shift history with check-in timestamps</div>
+        </div>
+        <svg class="report-dl" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+      </div>
+      <div class="report-row">
+        <div class="report-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 1 1 12 0c0 4.2 1.5 5.8 2 6.5H4c0.5-0.7 2-2.3 2-6.5Z"/><path d="M9.5 18.5a2.5 2.5 0 0 0 5 0"/></svg>
+        </div>
+        <div class="report-text">
+          <div class="t">Incident &amp; alert log</div>
+          <div class="d">Missed, late, and out-of-range check-ins</div>
+        </div>
+        <svg class="report-dl" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+      </div>
+      <div class="report-row">
+        <div class="report-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V8l9-5 9 5v13"/><path d="M9 21V12h6v9"/></svg>
+        </div>
+        <div class="report-text">
+          <div class="t">Client visit history</div>
+          <div class="d">Per-client care visit records</div>
+        </div>
+        <svg class="report-dl" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+      </div>
+    </div>
+
+  </div>
+</div>
+</div>
+
+<script>
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(function(s) { s.classList.remove('active'); });
+  var target = document.getElementById(id);
+  if (target) target.classList.add('active');
+}
+
+setTimeout(function() {
+  var splash = document.getElementById('screen-splash');
+  if (splash && splash.classList.contains('active')) {
+    showScreen('screen-login');
+  }
+}, 2600);
+</script>
+
+</body>
+</html>
