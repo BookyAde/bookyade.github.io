@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Wayfare — UI/UX Prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0B0A08;
+    --paper: #FFFDF7;
+    --yellow: #FFC72C;
+    --line: rgba(11,10,8,0.14);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: #EDEAE0;
+    font-family: 'Inter', sans-serif;
+    color: var(--ink);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 64px 20px;
+  }
+  .shell { width: 100%; max-width: 720px; text-align: center; }
+  .eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.55;
+    margin-bottom: 10px;
+  }
+  h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: clamp(28px, 4vw, 38px);
+    letter-spacing: -0.01em;
+    margin: 0 0 12px;
+  }
+  .lede {
+    font-size: 14.5px;
+    line-height: 1.6;
+    opacity: 0.7;
+    max-width: 520px;
+    margin: 0 auto 44px;
+  }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 18px;
+    text-align: left;
+  }
+  .card {
+    background: var(--paper);
+    border: 1.5px solid var(--line);
+    border-radius: 20px;
+    padding: 26px 24px;
+    text-decoration: none;
+    color: var(--ink);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(11,10,8,0.12);
+  }
+  .card .tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: var(--yellow);
+    color: var(--ink);
+    display: inline-block;
+    padding: 4px 9px;
+    border-radius: 999px;
+    width: fit-content;
+  }
+  .card h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    margin: 4px 0 0;
+  }
+  .card p {
+    font-size: 13px;
+    line-height: 1.55;
+    opacity: 0.65;
+    margin: 0;
+  }
+  .card .open {
+    margin-top: 6px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11.5px;
+    font-weight: 600;
+    opacity: 0.8;
+  }
+  .foot {
+    margin-top: 40px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    opacity: 0.45;
+    line-height: 1.6;
+  }
+  .foot a { color: var(--ink); }
+</style>
+</head>
+<body>
+  <div class="shell">
+    <div class="eyebrow">UI/UX Prototype</div>
+    <h1>Ride-hailing app, interactive walkthrough</h1>
+    <p class="lede">Two live React prototypes for a ride-hailing product concept — a full onboarding flow (signup, verification, role selection, security setup) and a rider dashboard (home, activity, wallet, account). Both run live in the browser, phone-frame included.</p>
+
+    <div class="cards">
+      <a class="card" href="onboarding.html">
+        <span class="tag">Flow 01</span>
+        <h2>Onboarding</h2>
+        <p>Phone or email signup, mandatory phone verification, role selection, address entry, notification &amp; location primers, passcode + biometric setup.</p>
+        <span class="open">Open prototype →</span>
+      </a>
+      <a class="card" href="dashboard.html">
+        <span class="tag">Flow 02</span>
+        <h2>Dashboard</h2>
+        <p>Home, activity, wallet, and account tabs sharing one wallet state — ride history, ratings, fund-wallet flow, and account settings.</p>
+        <span class="open">Open prototype →</span>
+      </a>
+    </div>
+
+    <p class="foot">Runs live React in the browser (no build step) — best viewed on desktop.<br>
+    <a href="../index.html">← Back to portfolio</a></p>
+  </div>
+</body>
+</html>

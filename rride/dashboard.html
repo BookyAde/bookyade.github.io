@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wayfare — Dashboard Prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@18.3.1",
+    "react-dom/client": "https://esm.sh/react-dom@18.3.1/client",
+    "lucide-react": "https://esm.sh/lucide-react@0.460.0?external=react"
+  }
+}
+</script>
+<style>
+  html, body { margin: 0; background: #EDEAE0; }
+  #status { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #0B0A08; opacity: 0.6; text-align: center; padding: 40px 20px; }
+  #status.error { opacity: 1; color: #C63D2F; }
+  a.back-link { position: fixed; top: 16px; left: 16px; z-index: 999; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; color: #0B0A08; opacity: 0.55; text-decoration: none; background: #FFFDF7; border: 1.5px solid rgba(11,10,8,0.15); border-radius: 999px; padding: 6px 12px; }
+  a.back-link:hover { opacity: 1; }
+</style>
+</head>
+<body>
+<a class="back-link" href="./">← Back</a>
+<div id="root"><div id="status">Loading prototype…</div></div>
+<script src="https://unpkg.com/@babel/standalone@7.25.6/babel.min.js"></script>
+<script type="module">
+  const statusEl = document.getElementById('status');
+  try {
+    const res = await fetch('./RoyalRideDashboard.jsx');
+    if (!res.ok) throw new Error('Could not load component source (' + res.status + ')');
+    const src = await res.text();
+    const { code } = Babel.transform(src, { presets: ['react'], filename: 'RoyalRideDashboard.jsx' });
+    const blob = new Blob([code], { type: 'text/javascript' });
+    const url = URL.createObjectURL(blob);
+    const [{ default: RoyalRideDashboard }, React, { createRoot }] = await Promise.all([
+      import(url),
+      import('react'),
+      import('react-dom/client'),
+    ]);
+    const root = createRoot(document.getElementById('root'));
+    root.render(React.createElement(RoyalRideDashboard));
+  } catch (err) {
+    console.error(err);
+    statusEl.className = 'error';
+    statusEl.textContent = 'Failed to load prototype: ' + err.message + ' (this page needs to be served over http(s), not opened directly from disk)';
+  }
+</script>
+</body>
+</html>
