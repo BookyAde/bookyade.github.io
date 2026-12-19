@@ -248,7 +248,7 @@ export const projects: Project[] = [
     summary:
       'A ride-hailing platform for keke and car rides in Aba, Abia State. As technical lead for the Royal Ride firm, I designed and built all of it on my own: the rider and driver mobile app, the backend API, the staff admin panel and the company website.',
     context: [
-      'Royal Ride lets riders book a keke or a car, see the fare before booking, and pay from a prepaid wallet. Drivers apply with photo documents and are approved by staff before they can go online. Safety is built in, with SOS alerts, trusted contacts and trip-sharing links.',
+      'Royal Ride lets riders book a keke or a car, see a fare worked out from the real road route before booking, and pay from a prepaid wallet. Drivers apply with photo documents and are approved by staff before they can go online. Safety is built in, with SOS alerts, trusted contacts and trip-sharing links.',
       'I am the technical lead for the firm, and I built every part myself: the product design, a FastAPI backend of about 25,000 lines of Python with 54 database migrations, a React Native app of about 16,600 lines, a staff admin panel, the public website, and a backend test suite of about 1,470 tests.',
       'The screens below come from the live website, the current app as shown on that website, and the admin panel running on a local demo database. Every name and figure in the admin screens is generated demo data, not real riders or real revenue.',
     ],
@@ -258,6 +258,10 @@ export const projects: Project[] = [
         'Rider and driver app (React Native, Expo): phone sign-up with one-time codes, a 4-digit passcode and biometric unlock, Mapbox maps and place search, booking with an up-front fare, live ride tracking, ratings, SOS, trusted contacts, trip sharing and push notifications.',
         'Driver side of the app: vehicle registration with live photos and documents, going online with live location, nearby requests for the same vehicle type, and accepting, starting and completing rides.',
         'Backend (FastAPI, PostgreSQL): server-set fares from road distance, so a rider pays exactly the quoted price; a wallet funded only through signed Paystack webhooks; the fare held at booking and charged at the end; driver earnings and platform commission.',
+        'Maps and live location: Mapbox maps in the app, live GPS from riders and drivers, and nearby ride requests found by distance (Haversine with a bounding-box pre-filter), only for approved drivers with a fresh location and the right vehicle type.',
+        'GIS and location data: 17 service zones built from Abia State’s official local government boundaries (OCHA administrative boundary data), used to check the service area and to report pickups and destinations by zone.',
+        'Place search for Aba: Mapbox has no points of interest there, so I added 83 hand-placed local landmarks with aliases and typo-tolerant search (PostgreSQL trigram matching), tried before Mapbox search.',
+        'Fares from real roads: Mapbox Directions road distance, with a straight-line fallback if Mapbox is unreachable, and fare guards that reject trips outside the service area, trips that are too long, and implausible routes.',
         'Account security: short-lived access tokens with rotating refresh tokens and reuse detection, server-side weak-passcode checks, rate limits and log redaction.',
         'Staff admin panel: driver application review, in-person registration with camera capture, rides with cancel and reassign, live SOS on a map, flagged ratings, a complaints inbox, financial oversight, analytics, staff roles and an audit log of every staff action.',
         'Pricing management: per-vehicle prices with a live preview of what trips would cost, a required reason, passcode and emailed code for every change, and version history.',
@@ -265,7 +269,8 @@ export const projects: Project[] = [
       ],
     },
     capabilities: [
-      'Fares are set by the server and locked in the quote, so the client never names its own price',
+      'Fares are set by the server from real road distance and locked in the quote, so the client never names its own price',
+      'Destination search knows local Aba landmarks that Mapbox does not',
       'Only Paystack’s signed webhook can credit a wallet',
       'Drivers must be approved by staff, and approval is checked at every driving action',
       'Every staff action is recorded in an audit log',
@@ -280,7 +285,8 @@ export const projects: Project[] = [
         ] },
         { label: 'Money, maps and documents', steps: [
           { name: 'Paystack', detail: 'Wallet top-ups, credited only by the signed webhook' },
-          { name: 'Mapbox', detail: 'Road distance for server-side fares' },
+          { name: 'Mapbox', detail: 'Maps and search in the app, road distance for fares' },
+          { name: 'Location data', detail: '17 Abia service zones and 83 Aba landmarks in PostgreSQL' },
           { name: 'Cloudflare R2', detail: 'Driver documents, uploaded and viewed through short-lived links' },
         ] },
         { label: 'Staff and the public', steps: [
@@ -290,7 +296,7 @@ export const projects: Project[] = [
       ],
       note: 'Simplified from the project’s own code and documentation.',
     },
-    stack: ['React Native', 'Expo', 'NativeWind', 'Python', 'FastAPI', 'PostgreSQL', 'SQLAlchemy', 'Alembic', 'Paystack', 'Mapbox', 'Cloudflare R2', 'htmx', 'Alpine.js', 'Chart.js', 'Astro'],
+    stack: ['React Native', 'Expo', 'NativeWind', 'Python', 'FastAPI', 'PostgreSQL', 'SQLAlchemy', 'Alembic', 'Mapbox', 'Leaflet', 'Paystack', 'Cloudflare R2', 'htmx', 'Alpine.js', 'Chart.js', 'Astro'],
     note: 'Website screenshot taken from the live site on 19 December 2026. App screens are as published on royalride.tech. Admin screens use generated demo data; some phone numbers and plates are covered even so.',
     links: [{ label: 'Visit royalride.tech', href: 'https://royalride.tech/' }],
     shots: [

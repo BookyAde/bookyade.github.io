@@ -105,7 +105,10 @@ export const serviceGroups: ServiceGroup[] = [
       },
     ],
     deliverables: ['Maps and analysed datasets', 'Reusable scripts or notebooks', 'A written summary of methods and results'],
-    evidence: [{ label: 'Shoreline-change research', href: '/research/', what: 'co-authored study of the Bonny coastline, Rivers State' }],
+    evidence: [
+      { label: 'Shoreline-change research', href: '/research/', what: 'co-authored study of the Bonny coastline, Rivers State' },
+      { label: 'RoyalRide', href: '/projects/royalride/', what: 'service zones from Abia State boundaries, landmark search and road-distance fares' },
+    ],
     cta: { label: 'Discuss a research project', href: mailto('Research collaboration enquiry') },
   },
   {
