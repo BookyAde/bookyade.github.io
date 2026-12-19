@@ -5,6 +5,8 @@ import Pathways from '../components/Pathways.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { site } from '../data/site';
 import { featured, projects } from '../data/projects';
+import { Image } from 'astro:assets';
+import portrait from '../assets/profile/alabi-winner-ojichukwu.jpg';
 
 const jsonLd = [
   {
@@ -16,6 +18,7 @@ const jsonLd = [
     url: site.url,
     email: `mailto:${site.email}`,
     sameAs: [site.github, site.linkedin],
+    image: new URL(portrait.src, site.url).href,
     knowsAbout: ['Software engineering', 'Business systems', 'Data engineering', 'Geospatial analysis', 'Marine science'],
   },
   { '@context': 'https://schema.org', '@type': 'WebSite', name: `${site.name} (${site.brand})`, url: site.url },
@@ -35,6 +38,7 @@ const others = projects.filter((p) => !p.featured);
         </div>
       </div>
       <aside class="hero-panel" aria-label="At a glance">
+        <Image class="hero-photo" src={portrait} alt={`Portrait of ${site.name}`} widths={[240, 360, 480]} sizes="(min-width: 64rem) 9rem, 7rem" format="webp" quality={85} loading="eager" />
         <dl>
           <div><dt>Now</dt><dd>Software Developer at Gurugeeks, and CTO of OMSP</dd></div>
           <div><dt>Builds</dt><dd>Software products, business systems and data-driven solutions</dd></div>
@@ -138,6 +142,8 @@ const others = projects.filter((p) => !p.featured);
   .hero h1 { max-width: 15ch; margin-bottom: 0.45em; }
   .hero .lede { margin-bottom: 2rem; }
   .hero-panel { border-left: 2px solid var(--violet); padding-left: var(--space-3); }
+  .hero-photo { width: 7rem; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 8px; margin-bottom: 1.4rem; background: var(--surface-2); }
+  @media (min-width: 64rem) { .hero-photo { width: 9rem; } }
   .hero-panel dl { margin: 0; display: grid; gap: 1.1rem; }
   .hero-panel dt { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
   .hero-panel dd { margin: 0.15rem 0 0; color: var(--ink-2); }

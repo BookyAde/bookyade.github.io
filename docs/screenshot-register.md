@@ -17,6 +17,10 @@ Every image used on the redesigned site is a capture of a real interface. Origin
 | royalride/ride-prototype-wallet.png | RoyalRide rider app prototype, wallet | Captured from `rride/dashboard.html` | None needed |
 | royalride/ride-prototype-choose-role.png | RoyalRide rider app prototype, onboarding role choice | Captured from `rride/onboarding.html` | None needed |
 
+## Portrait
+
+`src/assets/profile/alabi-winner-ojichukwu.jpg` is the owner-supplied professional photo (sent 2026-12-19), cropped to 4:5 for layout. It is a real photograph, not a generated portrait.
+
 ## Not used
 
 | Source | Reason |

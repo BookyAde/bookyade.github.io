@@ -3,6 +3,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { experience, skills } from '../data/experience';
 import { site } from '../data/site';
+import { Image } from 'astro:assets';
+import portrait from '../assets/profile/alabi-winner-ojichukwu.jpg';
 ---
 <BaseLayout title="About" description="Background, experience and technical capabilities of Alabi Winner Ojichukwu (BOOKYADE), software engineer and technology solutions developer.">
   <header class="page-head">
@@ -22,6 +24,7 @@ import { site } from '../data/site';
         <p>My focus is practical engineering: understanding the problem, choosing a sensible architecture, building it properly and keeping it maintainable. I am steadily growing into broader technical leadership through the products and systems I am responsible for.</p>
       </div>
       <aside class="about-side" aria-label="Summary">
+        <Image class="about-photo" src={portrait} alt={`Portrait of ${site.name}`} widths={[320, 480, 640]} sizes="(min-width: 64rem) 20rem, 90vw" format="webp" quality={85} loading="eager" />
         <dl>
           <div><dt>Name</dt><dd>{site.name}</dd></div>
           <div><dt>Professional identity</dt><dd>{site.brand}</dd></div>
@@ -91,6 +94,7 @@ import { site } from '../data/site';
   .about-grid { display: grid; gap: var(--space-5); grid-template-columns: 1fr; }
   @media (min-width: 64rem) { .about-grid { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); } }
   .about-side { border-top: 2px solid var(--ink); padding-top: var(--space-2); align-self: start; }
+  .about-photo { width: 100%; max-width: 20rem; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius); margin-bottom: var(--space-3); }
   .about-side dl { margin: 0; display: grid; gap: 1rem; }
   .about-side dt { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
   .about-side dd { margin: 0.2rem 0 0; }
