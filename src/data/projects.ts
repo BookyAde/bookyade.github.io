@@ -325,7 +325,7 @@ export const projects: Project[] = [
         alt: 'Royal Ride admin Register a person form at the vehicle and documents step, with plate number, NIN, ID document type and photo uploads, and a summary panel',
         caption: 'Registering a driver in person, step 4 of 5.' },
     ],
-    featured: false,
+    featured: true,
   },
   {
     slug: 'care-operations-platform',

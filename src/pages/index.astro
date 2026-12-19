@@ -27,7 +27,9 @@ const jsonLd = [
   { '@context': 'https://schema.org', '@type': 'WebSite', name: `${site.name} (${site.brand})`, url: site.url },
 ];
 const others = projects.filter((p) => !p.featured);
-const [ks, omsp, ss] = featured;
+const bySlug = (slug: string) => featured.find((p) => p.slug === slug)!;
+const [ks, omsp, ss, rr] = ['keystone-os', 'omsp', 'sentinelstream', 'royalride'].map(bySlug);
+const workOrder = [rr, ks, omsp, ss];
 const facts = [
   { k: 'Now', v: 'Software Developer, Gurugeeks' },
   { k: 'Leadership', v: 'CTO, OMSP' },
@@ -97,7 +99,7 @@ const facts = [
         <p>Every screen is a real interface. Client names, staff details and internal addresses are withheld.</p>
       </div>
       <div class="work">
-        {[ks, omsp, ss].map((p, i) => (
+        {workOrder.map((p, i) => (
           <article class:list={['proj', 'rv', { 'proj--flip': i % 2 === 1 }]}>
             <a class="proj-media" href={`/projects/${p.slug}/`} tabindex="-1" aria-hidden="true"><Frame shot={p.shots[0]} label={p.name} /></a>
             <div class="proj-body">
