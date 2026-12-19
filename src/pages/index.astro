@@ -5,6 +5,7 @@ import Pathways from '../components/Pathways.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { site } from '../data/site';
 import { featured, projects } from '../data/projects';
+import { serviceGroups } from '../data/services';
 import { Image } from 'astro:assets';
 import portrait from '../assets/profile/alabi-winner-ojichukwu.jpg';
 
@@ -51,26 +52,25 @@ const others = projects.filter((p) => !p.featured);
 
   <section class="section section--surface" aria-labelledby="what-heading">
     <div class="wrap">
-      <div class="split">
+      <div class="section-intro">
         <div>
           <p class="eyebrow">What I do</p>
-          <h2 id="what-heading">Practical engineering across products, operations and data</h2>
+          <h2 id="what-heading">Technology built around real problems</h2>
         </div>
-        <div class="what-grid">
-          <div>
-            <h3>Software products</h3>
-            <p>Desktop, web and mobile-first applications taken from first design decisions to working releases.</p>
-          </div>
-          <div>
-            <h3>Business systems</h3>
-            <p>Operational platforms for point of sale, bookings, accounting, membership and administration.</p>
-          </div>
-          <div>
-            <h3>Data and research</h3>
-            <p>Data pipelines, event processing and geospatial analysis grounded in a scientific background.</p>
-          </div>
-        </div>
+        <p class="muted">I develop digital products, engineer business systems and create data-driven solutions for organisations, businesses, founders and research teams.</p>
       </div>
+      <ol class="what-grid list-plain">
+        {serviceGroups.map((g, i) => (
+          <li>
+            <a href={`/services/#${g.id}`}>
+              <span class="what-num">{String(i + 1).padStart(2, '0')}</span>
+              <span class="what-name">{g.name}</span>
+              <span class="what-short">{g.short}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+      <a class="btn what-all" href="/services/">See all services</a>
     </div>
   </section>
 
@@ -150,9 +150,14 @@ const others = projects.filter((p) => !p.featured);
   .split { display: grid; gap: var(--space-4); grid-template-columns: 1fr; }
   @media (min-width: 64rem) { .split { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); } }
   .split h2 { max-width: 16ch; }
-  .what-grid { display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); }
-  .what-grid h3 { padding-top: 1rem; border-top: 2px solid var(--ink); }
-  .what-grid p { color: var(--ink-2); margin: 0; }
+  .what-grid { display: grid; gap: 0; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.5rem), 1fr)); border-top: 2px solid var(--ink); }
+  .what-grid li { margin: 0; border-bottom: 1px solid var(--line); }
+  .what-grid a { display: grid; gap: 0.3rem; padding: 1.1rem 1rem 1.2rem 0; text-decoration: none; color: var(--ink); height: 100%; }
+  .what-grid a:hover .what-name { color: var(--violet); }
+  .what-num { font-family: var(--mono); font-size: 0.75rem; color: var(--violet); }
+  .what-name { font-family: var(--serif); font-weight: 600; font-size: var(--step-1); line-height: 1.25; }
+  .what-short { font-size: var(--step--1); color: var(--ink-2); }
+  .what-all { margin-top: var(--space-3); }
   .section-intro { display: grid; gap: var(--space-2) var(--space-4); grid-template-columns: 1fr; margin-bottom: var(--space-4); align-items: end; }
   @media (min-width: 64rem) { .section-intro { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); } }
   .section-intro h2 { margin: 0; max-width: 18ch; }

@@ -3,55 +3,70 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Pathways from '../components/Pathways.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { mailto } from '../data/site';
-const services = [
-  { name: 'Business and operations systems', text: 'Platforms that run day-to-day operations, such as point of sale, bookings, stock, attendance and accounting, designed around how your teams actually work.', example: 'Keystone OS', href: '/projects/keystone-os/' },
-  { name: 'Web platforms and administration', text: 'Public websites joined to the administrative tools behind them: forms, submissions, events, communications and certificates.', example: 'OMSP Institutional Platform', href: '/projects/omsp/' },
-  { name: 'Backend services and data workflows', text: 'APIs, background processing and data pipelines that are built to handle failures, including retries, dead-letter handling and replay.', example: 'SentinelStream', href: '/projects/sentinelstream/' },
-  { name: 'Product development partnership', text: 'Working alongside founders on interface prototypes, architecture and implementation for a product taking shape.', example: 'RoyalRide', href: '/projects/royalride/' },
-  { name: 'Technical research support', text: 'Geospatial and scientific data analysis, and research software, for academic and institutional projects.', example: 'Shoreline-change research', href: '/research/' },
-];
-const steps = [
-  { t: 'Understand', d: 'We agree the problem, who it affects and what a good result looks like.' },
-  { t: 'Shape', d: 'I propose a scope and architecture that fit your constraints and budget.' },
-  { t: 'Build', d: 'I build in working increments that you can see and try as the work progresses.' },
-  { t: 'Hand over', d: 'You receive documented, maintainable software and a clear view of what comes next.' },
-];
+import { serviceGroups, engagementModels } from '../data/services';
 ---
-<BaseLayout title="Services" description="Software engineering, business systems, backend and data services, product partnership and technical research support from Alabi Winner Ojichukwu (BOOKYADE).">
+<BaseLayout title="Services" description="Websites, web applications, business systems, backend and data engineering, GIS and research technology, automation and engineering support from Alabi Winner Ojichukwu (BOOKYADE).">
   <header class="page-head">
     <div class="wrap">
-      <p class="eyebrow">Services</p>
-      <h1>Engineering support for real organisational problems</h1>
-      <p class="lede">I take on focused engagements where software, data or research capability makes a measurable difference to how an organisation works.</p>
+      <p class="eyebrow">What I do</p>
+      <h1>Technology built around real problems</h1>
+      <p class="lede">I develop digital products, engineer business systems and create data-driven solutions for organisations, businesses, founders and research teams.</p>
+      <nav class="svc-jump" aria-label="Service groups">
+        <ol class="list-plain">
+          {serviceGroups.map((g, i) => (
+            <li><a href={`#${g.id}`}><span class="jump-num">{String(i + 1).padStart(2, '0')}</span><span class="jump-name">{g.name}</span><span class="jump-short">{g.short}</span></a></li>
+          ))}
+        </ol>
+      </nav>
     </div>
   </header>
 
-  <section class="section section--tight">
-    <div class="wrap">
-      <ol class="svc list-plain">
-        {services.map((s, i) => (
-          <li class="svc-item">
-            <span class="svc-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-            <div>
-              <h2>{s.name}</h2>
-              <p>{s.text}</p>
-              <p class="svc-ex">Example: <a href={s.href}>{s.example}</a></p>
+  {serviceGroups.map((g, i) => (
+    <section class:list={['section', 'svc-group', { 'section--surface': i % 2 === 1 }]} id={g.id} aria-labelledby={`${g.id}-h`}>
+      <div class="wrap">
+        <div class="group-head">
+          <p class="eyebrow">Service group {String(i + 1).padStart(2, '0')}</p>
+          <h2 id={`${g.id}-h`}>{g.name}</h2>
+          <p class="lede">{g.intro}</p>
+        </div>
+        <div class="cats">
+          {g.categories.map((c) => (
+            <div class="cat">
+              <p class="cat-num">{c.num}</p>
+              <h3>{c.name}</h3>
+              <p class="cat-sum">{c.summary}</p>
+              <ul class="check-list cat-list">{c.items.map((it) => <li>{it}</li>)}</ul>
+              {c.note && <p class="cat-note">{c.note}</p>}
             </div>
-          </li>
-        ))}
-      </ol>
-    </div>
-  </section>
+          ))}
+        </div>
+        <div class="group-foot">
+          <div>
+            <h3 class="foot-h">What you receive</h3>
+            <ul class="check-list">{g.deliverables.map((d) => <li>{d}</li>)}</ul>
+          </div>
+          <div>
+            <h3 class="foot-h">Related work</h3>
+            <ul class="list-plain evidence">
+              {g.evidence.map((e) => <li><a href={e.href}>{e.label}</a><span class="muted">: {e.what}</span></li>)}
+            </ul>
+          </div>
+          <div class="foot-cta">
+            <a class="btn btn--primary" href={g.cta.href}>{g.cta.label}</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  ))}
 
-  <section class="section section--surface" aria-labelledby="process-heading">
+  <section class="section section--night" aria-labelledby="models-heading">
     <div class="wrap">
-      <p class="eyebrow">Approach</p>
-      <h2 id="process-heading">How an engagement runs</h2>
-      <ol class="steps list-plain">
-        {steps.map((s, i) => (
-          <li><span class="step-num" aria-hidden="true">{i + 1}</span><h3>{s.t}</h3><p>{s.d}</p></li>
-        ))}
-      </ol>
+      <p class="eyebrow">How we can work together</p>
+      <h2 id="models-heading">A whole product, or a defined part of one</h2>
+      <p>I take on complete projects, and I also work inside established teams on a specific part: frontend, backend, database, APIs or integrations.</p>
+      <ul class="models list-plain">
+        {engagementModels.map((m) => <li><h3>{m.name}</h3><p>{m.text}</p></li>)}
+      </ul>
     </div>
   </section>
 
@@ -60,7 +75,7 @@ const steps = [
       <p class="eyebrow">Who I work with</p>
       <h2 id="who-heading">Pick the route that fits you</h2>
       <Pathways />
-      <p class="muted small svc-foot">Not sure which applies? <a href={mailto('General enquiry')}>Send a general enquiry</a>.</p>
+      <p class="muted small svc-foot">The service lists describe what I offer. The <a href="/projects/">project pages</a> show what I have delivered. Not sure where your project fits? <a href={mailto('General enquiry')}>Send a general enquiry</a>.</p>
     </div>
   </section>
 
@@ -68,17 +83,34 @@ const steps = [
 </BaseLayout>
 
 <style>
-  .svc { border-top: 1px solid var(--line); }
-  .svc-item { display: grid; grid-template-columns: 3rem 1fr; gap: var(--space-2); padding-block: var(--space-4); border-bottom: 1px solid var(--line); margin: 0; }
-  @media (min-width: 48rem) { .svc-item { grid-template-columns: 6rem 1fr; } }
-  .svc-num { font-family: var(--mono); color: var(--violet); padding-top: 0.5rem; }
-  .svc-item h2 { font-size: var(--step-2); margin-bottom: 0.4em; }
-  .svc-item p { max-width: 44rem; color: var(--ink-2); }
-  .svc-ex { font-size: var(--step--1); color: var(--muted) !important; margin: 0; }
-  .steps { display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); margin-top: var(--space-4); }
-  .steps li { margin: 0; padding-top: 1rem; border-top: 2px solid var(--ink); }
-  .step-num { font-family: var(--mono); font-size: 0.8rem; color: var(--violet); }
-  .steps h3 { margin: 0.4rem 0 0.3rem; }
-  .steps p { color: var(--ink-2); margin: 0; }
+  .svc-jump { margin-top: var(--space-4); }
+  .svc-jump ol { display: grid; gap: 0; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); border-top: 1px solid var(--line); }
+  .svc-jump li { margin: 0; border-bottom: 1px solid var(--line); }
+  .svc-jump a { display: grid; gap: 0.2rem; padding: 1rem 1rem 1rem 0; text-decoration: none; color: var(--ink); height: 100%; }
+  .svc-jump a:hover .jump-name { color: var(--violet); }
+  .jump-num { font-family: var(--mono); font-size: 0.75rem; color: var(--violet); }
+  .jump-name { font-family: var(--serif); font-weight: 600; font-size: 1.12rem; line-height: 1.25; }
+  .jump-short { font-size: var(--step--1); color: var(--muted); }
+  .group-head { max-width: 46rem; margin-bottom: var(--space-4); }
+  .group-head h2 { margin-bottom: 0.4em; }
+  .cats { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
+  .cat { border-top: 2px solid var(--ink); padding-top: 1rem; }
+  .cat-num { font-family: var(--mono); font-size: 0.78rem; color: var(--violet); margin-bottom: 0.4rem; }
+  .cat h3 { font-size: var(--step-2); margin-bottom: 0.35em; }
+  .cat-sum { color: var(--ink-2); }
+  .cat-list { columns: 1; }
+  @media (min-width: 48rem) { .cats:has(> .cat:only-child) .cat-list { columns: 2; column-gap: var(--space-4); } }
+  .cat-list li { color: var(--ink-2); break-inside: avoid; }
+  .cat-note { margin-top: 1rem; padding: var(--space-2); background: var(--violet-soft); border-radius: 8px; font-size: var(--step--1); color: var(--ink-2); }
+  .group-foot { display: grid; gap: var(--space-3) var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); margin-top: var(--space-4); padding-top: var(--space-3); border-top: 1px solid var(--line); align-items: start; }
+  .foot-h { font-family: var(--mono); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.8rem; }
+  .group-foot .check-list li { color: var(--ink-2); }
+  .evidence li { margin-bottom: 0.6rem; }
+  .evidence a { font-weight: 600; }
+  .foot-cta { align-self: end; }
+  .models { display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); margin-top: var(--space-4); }
+  .models li { margin: 0; padding-top: 1rem; border-top: 1px solid #3a3746; }
+  .models h3 { font-size: var(--step-1); margin-bottom: 0.3rem; }
+  .models p { margin: 0; }
   .svc-foot { margin-top: var(--space-3); }
 </style>
