@@ -1,25 +1,27 @@
 ---
 import { mailto } from '../data/site';
+import Circuit from './Circuit.astro';
 interface Props { heading?: string; text?: string }
-const { heading = 'Have a problem worth solving?', text = 'Tell me what you are working on, whether it is a project, a role or a research collaboration.' } = Astro.props;
+const { heading = 'Have a system to build or a problem to solve?', text = 'Tell me what you are working on, whether it is a project, a role or a research collaboration.' } = Astro.props;
 ---
 <section class="section section--night cta" aria-labelledby="cta-heading">
-  <div class="wrap cta-inner">
-    <div>
-      <p class="eyebrow">Work together</p>
-      <h2 id="cta-heading">{heading}</h2>
-      <p>{text}</p>
-    </div>
+  <div class="cta-bg" aria-hidden="true"><Circuit /></div>
+  <div class="wrap cta-inner rv">
+    <p class="eyebrow">Start a conversation</p>
+    <h2 id="cta-heading">{heading}</h2>
+    <p>{text}</p>
     <div class="btn-row">
-      <a class="btn btn--primary" href={mailto('Enquiry from your portfolio')}>Email me</a>
+      <a class="btn btn--primary" href={mailto('Enquiry from your portfolio')}>Email me <span class="arr" aria-hidden="true">→</span></a>
       <a class="btn" href="/contact/">See enquiry options</a>
     </div>
   </div>
 </section>
 
 <style>
-  .cta-inner { display: grid; gap: var(--space-4); align-items: end; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); }
-  .cta h2 { max-width: 20ch; }
-  .cta .btn-row { justify-content: flex-start; }
-  @media (min-width: 60rem) { .cta .btn-row { justify-content: flex-end; } }
+  .cta { position: relative; overflow: hidden; text-align: center; }
+  .cta-bg { position: absolute; inset: 0; opacity: .7; mask-image: radial-gradient(ellipse 60% 70% at 50% 50%, #000 20%, transparent 75%); -webkit-mask-image: radial-gradient(ellipse 60% 70% at 50% 50%, #000 20%, transparent 75%); }
+  .cta-inner { position: relative; max-width: 46rem; }
+  .cta h2 { margin-inline: auto; max-width: 20ch; }
+  .cta p:not(.eyebrow) { margin-bottom: 2rem; }
+  .cta .btn-row { justify-content: center; }
 </style>

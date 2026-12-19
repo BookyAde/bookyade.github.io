@@ -1,6 +1,8 @@
 ---
+import Circuit from '../../components/Circuit.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Screenshot from '../../components/Screenshot.astro';
+import Architecture from '../../components/Architecture.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import { projects, type Project } from '../../data/projects';
 import { site } from '../../data/site';
@@ -27,6 +29,7 @@ const jsonLd = {
 <BaseLayout title={project.name} description={project.summary} jsonLd={jsonLd} type="article">
   <article>
     <header class="page-head case-head">
+    <div class="page-head-bg" aria-hidden="true"><Circuit /></div>
       <div class="wrap">
         <p class="crumb"><a href="/projects/">Projects</a> <span aria-hidden="true">/</span> <span>{project.name}</span></p>
         <p class="eyebrow">{project.kicker}</p>
@@ -77,6 +80,16 @@ const jsonLd = {
       </div>
     </section>
 
+    {project.architecture && (
+      <section class="section section--tight arch-sec" aria-labelledby="arch-heading">
+        <div class="wrap">
+          <p class="eyebrow">Architecture</p>
+          <h2 id="arch-heading">{project.architecture.heading}</h2>
+          <Architecture arch={project.architecture} />
+        </div>
+      </section>
+    )}
+
     {!mobileShots && project.shots.length > 1 && (
       <section class="section section--surface section--tight" aria-label="More screens">
         <div class="wrap more-shots">
@@ -94,6 +107,8 @@ const jsonLd = {
 </BaseLayout>
 
 <style>
+  .arch-sec { border-top: 1px solid var(--line); }
+  .arch-sec h2 { margin-bottom: var(--space-4); }
   .case-head h1 { max-width: none; }
   .crumb { font-size: var(--step--1); color: var(--muted); margin-bottom: var(--space-3); }
   .crumb a { color: var(--muted); }

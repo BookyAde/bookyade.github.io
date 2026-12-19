@@ -35,6 +35,15 @@ export interface Project {
   links?: { label: string; href: string }[];
   shots: Shot[];
   featured: boolean;
+  /** Only for structure stated in the project's own source and description. */
+  architecture?: Architecture;
+}
+
+export interface ArchStep { name: string; detail: string }
+export interface Architecture {
+  heading: string;
+  rows: { label: string; steps: ArchStep[] }[];
+  note: string;
 }
 
 export const projects: Project[] = [
@@ -67,6 +76,23 @@ export const projects: Project[] = [
       'Accounting entries follow double-entry rules',
       'Access is controlled by staff role',
     ],
+    architecture: {
+      heading: 'How the system fits together',
+      rows: [
+        { label: 'On site, over the local network', steps: [
+          { name: 'Desktop terminals', detail: 'Electron and React clients at front desk, outlets and back office' },
+          { name: 'Local network', detail: 'Real-time updates over WebSockets' },
+          { name: 'Host application', detail: 'Local Express server' },
+          { name: 'Database', detail: 'SQLite with Drizzle ORM, more than forty tables' },
+        ] },
+        { label: 'Online, when a connection is available', steps: [
+          { name: 'Cloud backup', detail: 'Copies of the data to cloud storage' },
+          { name: 'Licence check-in', detail: 'Supabase edge functions' },
+          { name: 'Licence dashboard', detail: 'Next.js accounts and licence management' },
+        ] },
+      ],
+      note: 'Simplified from the components described above. Daily operations run on the local network; the online services handle backup and licensing.',
+    },
     stack: ['Electron', 'React', 'Node.js', 'Express.js', 'SQLite', 'Drizzle ORM', 'WebSockets', 'Next.js', 'Supabase'],
     note: 'Screenshots were taken in test mode. The client organisation’s name, staff names and network addresses have been withheld.',
     shots: [
@@ -167,6 +193,24 @@ export const projects: Project[] = [
       'Queue and dead-letter depth are visible at a glance',
       'Each workspace sends events with its own API key',
     ],
+    architecture: {
+      heading: 'How an event moves through the system',
+      rows: [
+        { label: 'Normal path', steps: [
+          { name: 'Application', detail: 'Sends events, for example page views from the OMSP website' },
+          { name: 'Ingestion API', detail: 'FastAPI, with workspace-scoped API keys' },
+          { name: 'Store', detail: 'Events saved in PostgreSQL' },
+          { name: 'Queue', detail: 'Redis, feeding a background worker' },
+          { name: 'Worker', detail: 'Processes each event' },
+        ] },
+        { label: 'When processing fails', steps: [
+          { name: 'Retry', detail: 'Tried again with backoff' },
+          { name: 'Dead-letter queue', detail: 'Events that keep failing are kept, not lost' },
+          { name: 'Replay', detail: 'An operator sends them back to the queue once the cause is fixed' },
+        ] },
+      ],
+      note: 'Simplified from the components described above. The operator dashboard shows each stage, including queue and dead-letter depth.',
+    },
     stack: ['Python', 'FastAPI', 'PostgreSQL', 'Redis', 'JavaScript'],
     note: 'SentinelStream runs locally and is not deployed as a public or cloud service.',
     shots: [

@@ -1,4 +1,4 @@
-// Motion helpers for the /lab/ prototypes: scroll reveals and the pause switch.
+// Site motion helpers: scroll reveals and the pause switch.
 const root = document.documentElement;
 
 function syncToggles() {
@@ -30,7 +30,7 @@ if ('IntersectionObserver' in window) {
   items.forEach((el) => el.classList.add('in'));
 }
 
-// Tabbed showcases (direction B): switch on click or arrow keys, never automatically.
+// Tabbed showcases: switch on click or arrow keys, never automatically.
 document.querySelectorAll<HTMLElement>('[data-tabs]').forEach((box) => {
   const tabs = Array.from(box.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
   const panels = Array.from(box.querySelectorAll<HTMLElement>('[role="tabpanel"]'));

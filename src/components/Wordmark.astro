@@ -3,7 +3,7 @@
 // self-hosted display font (see src/data/wordmark.ts). The outline is traced,
 // filled, underlined by a short signal line, held, then cleared, on a loop.
 // With reduced motion, or when the visitor pauses animation, it is shown still.
-import { wordmarks, type WordmarkFont } from '../../data/wordmark';
+import { wordmarks, type WordmarkFont } from '../data/wordmark';
 interface Props { font: WordmarkFont; class?: string; label?: string; decorative?: boolean }
 const { font, class: cls = '', label = 'BOOKYADE', decorative = false } = Astro.props;
 const wm = wordmarks[font];

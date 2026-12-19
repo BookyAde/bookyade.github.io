@@ -1,4 +1,5 @@
 ---
+import Circuit from '../components/Circuit.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { mailto, site } from '../data/site';
 const routes = [
@@ -9,6 +10,7 @@ const routes = [
 ---
 <BaseLayout title="Contact" description="Contact Alabi Winner Ojichukwu (BOOKYADE) about project engagements, employment opportunities or research collaboration.">
   <header class="page-head">
+    <div class="page-head-bg" aria-hidden="true"><Circuit /></div>
     <div class="wrap">
       <p class="eyebrow">Contact</p>
       <h1>Start a conversation</h1>

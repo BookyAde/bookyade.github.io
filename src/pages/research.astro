@@ -1,4 +1,5 @@
 ---
+import Circuit from '../components/Circuit.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { mailto, site } from '../data/site';
@@ -22,6 +23,7 @@ const interests = [
 ---
 <BaseLayout title="Research" description="Marine science background, research interests and the co-authored shoreline-change publication of Alabi Winner Ojichukwu." jsonLd={jsonLd}>
   <header class="page-head">
+    <div class="page-head-bg" aria-hidden="true"><Circuit /></div>
     <div class="wrap">
       <p class="eyebrow">Research</p>
       <h1>Where marine science meets data and software</h1>

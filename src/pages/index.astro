@@ -1,11 +1,13 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ProjectCard from '../components/ProjectCard.astro';
+import Frame from '../components/Frame.astro';
+import Circuit from '../components/Circuit.astro';
 import Pathways from '../components/Pathways.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { site } from '../data/site';
 import { featured, projects } from '../data/projects';
 import { serviceGroups } from '../data/services';
+import { skills } from '../data/experience';
 import { Image } from 'astro:assets';
 import portrait from '../assets/profile/alabi-winner-ojichukwu.jpg';
 
@@ -25,110 +27,155 @@ const jsonLd = [
   { '@context': 'https://schema.org', '@type': 'WebSite', name: `${site.name} (${site.brand})`, url: site.url },
 ];
 const others = projects.filter((p) => !p.featured);
+const [ks, omsp, ss] = featured;
+const facts = [
+  { k: 'Now', v: 'Software Developer, Gurugeeks' },
+  { k: 'Leadership', v: 'CTO, OMSP' },
+  { k: 'Research', v: 'Published co-author, JEAR 2025' },
+  { k: 'Education', v: 'B.Tech Marine Science and Technology, FUTA' },
+];
 ---
 <BaseLayout jsonLd={jsonLd} type="profile">
-  <section class="hero">
+  <section class="hero on-night">
+    <div class="hero-bg" aria-hidden="true"><Circuit /></div>
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow">{site.name} · {site.title}</p>
-        <h1>{site.headline}</h1>
-        <p class="lede">{site.intro}</p>
-        <div class="btn-row">
-          <a class="btn btn--primary" href="/projects/">View selected work</a>
-          <a class="btn" href="/contact/">Start an enquiry</a>
+        <p class="eyebrow rv">{site.brand} <span aria-hidden="true">/</span> Software engineering</p>
+        <p class="role rv" style="--d:.06s">{site.title}</p>
+        <h1 class="rv" style="--d:.12s">Engineering technology. <span>Solving problems.</span> Creating value.</h1>
+        <p class="lede rv" style="--d:.18s">{site.intro}</p>
+        <div class="btn-row rv" style="--d:.24s">
+          <a class="btn btn--primary" href="/projects/">Explore my work <span class="arr arr--up" aria-hidden="true">↗</span></a>
+          <a class="btn" href="/contact/">Discuss a project</a>
         </div>
       </div>
-      <aside class="hero-panel" aria-label="At a glance">
-        <Image class="hero-photo" src={portrait} alt={`Portrait of ${site.name}`} widths={[240, 360, 480]} sizes="(min-width: 64rem) 9rem, 7rem" format="webp" quality={85} loading="eager" />
-        <dl>
-          <div><dt>Now</dt><dd>Software Developer at Gurugeeks, and CTO of OMSP</dd></div>
-          <div><dt>Builds</dt><dd>Software products, business systems and data-driven solutions</dd></div>
-          <div><dt>Background</dt><dd>Marine science and technology, with published shoreline-change research</dd></div>
-          <div><dt>Open to</dt><dd>Project engagements, software and data roles, and research collaboration</dd></div>
-        </dl>
-      </aside>
+      <div class="hero-visual">
+        <div class="hv-main rv" style="--d:.15s"><Frame shot={ks.shots[0]} label="Keystone OS" eager sizes="(min-width: 64rem) 36rem, 90vw" /></div>
+        <div class="hv-side rv" style="--d:.3s"><Frame shot={ss.shots[0]} label="SentinelStream" eager sizes="(min-width: 64rem) 20rem, 55vw" /></div>
+        <figure class="hv-photo rv" style="--d:.42s">
+          <Image src={portrait} alt={`Portrait of ${site.name}`} widths={[200, 320, 400]} sizes="(min-width: 64rem) 10rem, 7.5rem" format="webp" quality={85} loading="eager" />
+          <figcaption><strong>{site.name}</strong><span>Software Engineer</span></figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 
-  <section class="section section--surface" aria-labelledby="what-heading">
+  <section class="facts" aria-label="At a glance">
+    <dl class="wrap facts-row">
+      {facts.map((f, i) => <div class="rv" style={`--d:${i * 0.06}s`}><dt>{f.k}</dt><dd>{f.v}</dd></div>)}
+    </dl>
+  </section>
+
+  <section class="section" aria-labelledby="what-heading">
     <div class="wrap">
-      <div class="section-intro">
-        <div>
-          <p class="eyebrow">What I do</p>
-          <h2 id="what-heading">Technology built around real problems</h2>
-        </div>
-        <p class="muted">I develop digital products, engineer business systems and create data-driven solutions for organisations, businesses, founders and research teams.</p>
+      <div class="sec-head rv">
+        <p class="eyebrow">What I build</p>
+        <h2 id="what-heading">Five areas of work, each with a clear deliverable</h2>
+        <p class="muted">Websites and web applications are different jobs, so they are listed separately. Every area links to real work.</p>
       </div>
-      <ol class="what-grid list-plain">
+      <ol class="svc-grid list-plain">
         {serviceGroups.map((g, i) => (
-          <li>
+          <li class="svc rv" style={`--d:${i * 0.05}s`}>
             <a href={`/services/#${g.id}`}>
-              <span class="what-num">{String(i + 1).padStart(2, '0')}</span>
-              <span class="what-name">{g.name}</span>
-              <span class="what-short">{g.short}</span>
+              <span class="svc-num">{String(i + 1).padStart(2, '0')}</span>
+              <h3>{g.name}</h3>
+              <p>{g.short}</p>
+              <ul class="svc-cats list-plain">{g.categories.map((c) => <li>{c.name}</li>)}</ul>
+              <span class="svc-more">See deliverables <span class="arr" aria-hidden="true">→</span></span>
             </a>
           </li>
         ))}
       </ol>
-      <a class="btn what-all" href="/services/">See all services</a>
     </div>
   </section>
 
-  <section class="section" aria-labelledby="work-heading">
+  <section class="section section--night" aria-labelledby="work-heading">
     <div class="wrap">
-      <div class="section-intro">
-        <div>
-          <p class="eyebrow">Selected work</p>
-          <h2 id="work-heading">Real systems, shown as they are</h2>
-        </div>
-        <p class="muted">Every screen on this site comes from a real interface. Where a project belongs to a client, identifying details have been withheld.</p>
+      <div class="sec-head rv">
+        <p class="eyebrow">Selected engineering work</p>
+        <h2 id="work-heading">Real systems, shown as they are</h2>
+        <p>Every screen is a real interface. Client names, staff details and internal addresses are withheld.</p>
       </div>
-      <div class="work-grid">
-        {featured.map((p) => <ProjectCard project={p} />)}
+      <div class="work">
+        {[ks, omsp, ss].map((p, i) => (
+          <article class:list={['proj', 'rv', { 'proj--flip': i % 2 === 1 }]}>
+            <a class="proj-media" href={`/projects/${p.slug}/`} tabindex="-1" aria-hidden="true"><Frame shot={p.shots[0]} label={p.name} /></a>
+            <div class="proj-body">
+              <p class="eyebrow">{p.kicker}</p>
+              <h3><a href={`/projects/${p.slug}/`}>{p.name}</a></h3>
+              <p class="proj-role">{p.role}</p>
+              <p>{p.summary}</p>
+              <ul class="tag-list" aria-label="Technologies">{p.stack.slice(0, 6).map((t) => <li>{t}</li>)}</ul>
+              <a class="proj-link" href={`/projects/${p.slug}/`}>Read the case study <span class="arr" aria-hidden="true">→</span></a>
+            </div>
+          </article>
+        ))}
       </div>
-      <div class="more-work">
+      <div class="more-work rv">
         <p class="eyebrow">Also</p>
         <ul class="list-plain more-list">
-          {others.map((p) => (
-            <li><a href={`/projects/${p.slug}/`}>{p.name}</a> <span class="muted">· {p.kicker}</span></li>
-          ))}
+          {others.map((p) => <li><a href={`/projects/${p.slug}/`}>{p.name}</a> <span>· {p.kicker}</span></li>)}
         </ul>
         <a class="btn" href="/projects/">All projects</a>
       </div>
     </div>
   </section>
 
-  <section class="section section--surface" aria-labelledby="paths-heading">
+  <section class="section" aria-labelledby="cap-heading">
     <div class="wrap">
-      <div class="section-intro">
-        <div>
-          <p class="eyebrow">How I can help</p>
-          <h2 id="paths-heading">Four ways people work with me</h2>
-        </div>
-        <p class="muted">Choose the route that fits. Each link opens an email with the right subject line.</p>
+      <div class="sec-head rv">
+        <p class="eyebrow">Technical capabilities</p>
+        <h2 id="cap-heading">Grouped by how well each is evidenced</h2>
       </div>
-      <Pathways />
+      <div class="cap-grid">
+        <div class="cap cap--main rv">
+          <h3>{skills.delivered.label}</h3>
+          {skills.delivered.groups.map((g) => <div class="cap-row"><span>{g.name}</span><ul class="tag-list">{g.items.map((t) => <li>{t}</li>)}</ul></div>)}
+        </div>
+        <div class="cap rv" style="--d:.08s">
+          <h3>{skills.analysis.label}</h3>
+          <ul class="check-list">{skills.analysis.groups[0].items.map((t) => <li>{t}</li>)}</ul>
+        </div>
+        <div class="cap rv" style="--d:.16s">
+          <h3>{skills.growing.label}</h3>
+          <p class="muted small">{skills.growing.groups[0].name}</p>
+          <ul class="tag-list">{skills.growing.groups[0].items.map((t) => <li>{t}</li>)}</ul>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section class="section" aria-labelledby="research-heading">
-    <div class="wrap split">
-      <div>
+  <section class="section section--surface" aria-labelledby="research-heading">
+    <div class="wrap">
+      <div class="sec-head rv">
         <p class="eyebrow">Research and writing</p>
         <h2 id="research-heading">Grounded in science, written for practice</h2>
       </div>
       <div class="rw-grid">
-        <a class="rw-item" href="/research/">
-          <span class="rw-label">Publication · Co-author</span>
+        <a class="rw-item rv" href="/research/">
+          <span class="rw-label">Publication · Co-author · 2025</span>
           <span class="rw-title">Spatiotemporal Variability of Shoreline Changes Along the Bonny-Island Coast, River State</span>
-          <span class="rw-more">Read about the research →</span>
+          <span class="rw-meta">Journal of Earth and Atmospheric Research, 8(1), 114–133</span>
+          <span class="rw-more">About the research <span class="arr" aria-hidden="true">→</span></span>
         </a>
-        <a class="rw-item" href="/writing/">
+        <a class="rw-item rv" style="--d:.08s" href="/writing/">
           <span class="rw-label">Book · Forthcoming</span>
           <span class="rw-title">The Technical Business Leader</span>
-          <span class="rw-more">About the book →</span>
+          <span class="rw-meta">Manuscript complete. Sole author.</span>
+          <span class="rw-more">About the book <span class="arr" aria-hidden="true">→</span></span>
         </a>
       </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="paths-heading">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <p class="eyebrow">How I can help</p>
+        <h2 id="paths-heading">Four ways people work with me</h2>
+        <p class="muted">Each link opens an email with the right subject line.</p>
+      </div>
+      <Pathways />
     </div>
   </section>
 
@@ -136,41 +183,90 @@ const others = projects.filter((p) => !p.featured);
 </BaseLayout>
 
 <style>
-  .hero { padding-block: clamp(3.5rem, 2rem + 6vw, 7rem) clamp(3rem, 2rem + 4vw, 5.5rem); border-bottom: 1px solid var(--line); }
-  .hero-grid { display: grid; gap: var(--space-5); grid-template-columns: 1fr; align-items: end; }
-  @media (min-width: 64rem) { .hero-grid { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); } }
-  .hero h1 { max-width: 15ch; margin-bottom: 0.45em; }
-  .hero .lede { margin-bottom: 2rem; }
-  .hero-panel { border-left: 2px solid var(--violet); padding-left: var(--space-3); }
-  .hero-photo { width: 7rem; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 8px; margin-bottom: 1.4rem; background: var(--surface-2); }
-  @media (min-width: 64rem) { .hero-photo { width: 9rem; } }
-  .hero-panel dl { margin: 0; display: grid; gap: 1.1rem; }
-  .hero-panel dt { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
-  .hero-panel dd { margin: 0.15rem 0 0; color: var(--ink-2); }
-  .split { display: grid; gap: var(--space-4); grid-template-columns: 1fr; }
-  @media (min-width: 64rem) { .split { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); } }
-  .split h2 { max-width: 16ch; }
-  .what-grid { display: grid; gap: 0; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.5rem), 1fr)); border-top: 2px solid var(--ink); }
-  .what-grid li { margin: 0; border-bottom: 1px solid var(--line); }
-  .what-grid a { display: grid; gap: 0.3rem; padding: 1.1rem 1rem 1.2rem 0; text-decoration: none; color: var(--ink); height: 100%; }
-  .what-grid a:hover .what-name { color: var(--violet); }
-  .what-num { font-family: var(--mono); font-size: 0.75rem; color: var(--violet); }
-  .what-name { font-family: var(--serif); font-weight: 600; font-size: var(--step-1); line-height: 1.25; }
-  .what-short { font-size: var(--step--1); color: var(--ink-2); }
-  .what-all { margin-top: var(--space-3); }
-  .section-intro { display: grid; gap: var(--space-2) var(--space-4); grid-template-columns: 1fr; margin-bottom: var(--space-4); align-items: end; }
-  @media (min-width: 64rem) { .section-intro { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); } }
-  .section-intro h2 { margin: 0; max-width: 18ch; }
-  .section-intro p { margin: 0; }
-  .work-grid { display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
-  .more-work { margin-top: var(--space-4); display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; padding-top: var(--space-3); border-top: 1px solid var(--line); }
+  .hero { position: relative; overflow: hidden; padding-block: clamp(3rem, 2rem + 5vw, 6.5rem) clamp(3.5rem, 2rem + 5vw, 6rem); }
+  .hero-bg { position: absolute; inset: 0; opacity: .9; mask-image: radial-gradient(ellipse 80% 70% at 70% 40%, #000 30%, transparent 80%); -webkit-mask-image: radial-gradient(ellipse 80% 70% at 70% 40%, #000 30%, transparent 80%); }
+  .hero-grid { position: relative; display: grid; gap: clamp(2.5rem, 2rem + 3vw, 4rem); align-items: center; }
+  @media (min-width: 64rem) { .hero-grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); } }
+  .hero .eyebrow { margin-bottom: 1.4rem; }
+  .role { font-family: var(--display); font-weight: 650; font-size: clamp(1rem, .9rem + .4vw, 1.2rem); color: var(--night-text); margin-bottom: 1rem; letter-spacing: -.01em; }
+  .hero h1 { max-width: 13ch; margin-bottom: 1.4rem; }
+  .hero h1 span { color: var(--violet-light); }
+  .hero .lede { color: var(--night-muted); max-width: 36rem; margin-bottom: 2rem; }
+  .arr--up { transition: transform .25s cubic-bezier(.2,.7,.2,1); }
+  .btn--primary:hover .arr--up { transform: translate(3px, -3px); }
+  .hero-visual { position: relative; padding: 0 0 18% 0; }
+  .hv-main { position: relative; z-index: 1; width: 92%; margin-left: auto; }
+  .hv-side { position: absolute; z-index: 2; left: 0; bottom: 0; width: 52%; }
+  .hv-photo { position: absolute; z-index: 3; right: -2%; bottom: -4%; width: clamp(7.5rem, 5rem + 8vw, 10rem); margin: 0; padding: 6px; border-radius: 16px; background: rgba(25,27,36,.92); box-shadow: 0 18px 40px -18px rgba(0,0,0,.7), 0 0 0 1px rgba(255,255,255,.08); }
+  .hv-photo :global(img) { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 11px; }
+  .hv-photo figcaption { display: grid; padding: .5rem .3rem .2rem; font-size: .72rem; line-height: 1.35; color: var(--night-muted); }
+  .hv-photo strong { color: #fff; font-weight: 650; }
+  @media (prefers-reduced-motion: no-preference) {
+    .hv-main, .hv-side { transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+    .hero-visual:hover .hv-main { transform: translateY(-4px); }
+    .hero-visual:hover .hv-side { transform: translateY(4px); }
+  }
+
+  .facts { background: var(--surface); border-bottom: 1px solid var(--line); }
+  .facts-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); margin: 0 auto; }
+  .facts-row div { padding: 1.4rem 1.2rem 1.4rem 0; border-bottom: 1px solid var(--line); }
+  @media (min-width: 60rem) { .facts-row div { border-bottom: 0; border-left: 1px solid var(--line); padding-left: 1.4rem; } .facts-row div:first-child { border-left: 0; padding-left: 0; } }
+  .facts dt { font-family: var(--mono); font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .facts dd { margin: .25rem 0 0; font-family: var(--display); font-weight: 650; letter-spacing: -.01em; }
+
+  .sec-head { max-width: 44rem; margin-bottom: clamp(2rem, 1.5rem + 2vw, 3.5rem); }
+  .sec-head h2 { margin: 0 0 .8rem; }
+  .sec-head .eyebrow { margin-bottom: .8rem; }
+
+  .svc-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr)); }
+  .svc { margin: 0; }
+  .svc a { position: relative; display: flex; flex-direction: column; height: 100%; padding: 1.6rem 1.5rem 1.4rem; border: 1px solid var(--line); border-radius: var(--radius); text-decoration: none; color: var(--ink); background: var(--paper); transition: border-color .25s, box-shadow .25s, transform .25s cubic-bezier(.2,.7,.2,1); }
+  .svc a::before { content: ''; position: absolute; inset: 0 0 auto; height: 3px; border-radius: var(--radius) var(--radius) 0 0; background: var(--violet-fill); transform: scaleX(0); transform-origin: left; transition: transform .35s cubic-bezier(.2,.7,.2,1); }
+  .svc a:hover, .svc a:focus-visible { border-color: #cfc6f7; box-shadow: 0 18px 40px -26px rgba(64,40,160,.45); transform: translateY(-3px); }
+  .svc a:hover::before, .svc a:focus-visible::before { transform: scaleX(1); }
+  .svc-num { font-family: var(--mono); font-size: .78rem; color: var(--violet); }
+  .svc h3 { font-size: 1.3rem; margin: .7rem 0 .5rem; }
+  .svc p { color: var(--ink-2); margin-bottom: 1rem; }
+  .svc-cats { margin-bottom: 1.2rem; display: grid; gap: .35rem; }
+  .svc-cats li { position: relative; margin: 0; padding-left: 1.1rem; font-size: .92rem; }
+  .svc-cats li::before { content: ''; position: absolute; left: 0; top: .62em; width: 6px; height: 6px; border-radius: 2px; background: var(--violet-fill); }
+  .svc-more { margin-top: auto; font-weight: 650; font-size: .92rem; color: var(--violet); }
+
+  .work { display: grid; gap: clamp(3rem, 2rem + 4vw, 6rem); }
+  .proj { display: grid; gap: 1.8rem; align-items: center; }
+  @media (min-width: 60rem) { .proj { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 3.5rem; } .proj--flip .proj-media { order: 2; } }
+  .proj-media { display: block; border-radius: 12px; }
+  .proj-media :global(.frame) { transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+  .proj-media :global(.frame img) { transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+  .proj:hover .proj-media :global(.frame) { transform: translateY(-4px); }
+  .proj:hover .proj-media :global(.frame img) { transform: scale(1.025); }
+  .proj h3 { font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.3rem); margin: .2rem 0 .5rem; }
+  .proj h3 a { color: #fff; text-decoration: none; background: linear-gradient(var(--violet-light), var(--violet-light)) 0 100% / 0 2px no-repeat; transition: background-size .35s; }
+  .proj h3 a:hover { background-size: 100% 2px; }
+  .proj-role { font-weight: 600; color: var(--night-text) !important; margin-bottom: .8rem; }
+  .proj .tag-list { margin-bottom: 1.4rem; }
+  .proj-link { font-weight: 650; color: var(--violet-light); text-decoration: none; }
+  .more-work { margin-top: var(--space-5); display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; padding-top: var(--space-3); border-top: 1px solid var(--line); }
   .more-work .eyebrow { margin: 0; }
   .more-list { flex: 1; display: flex; flex-direction: column; gap: 0.2rem; }
-  .more-list a { font-weight: 600; }
-  .rw-grid { display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
-  .rw-item { display: flex; flex-direction: column; gap: 0.6rem; padding: var(--space-3); border: 1px solid var(--line); border-radius: var(--radius); text-decoration: none; color: var(--ink); background: #fff; transition: border-color .15s ease; }
-  .rw-item:hover { border-color: var(--violet); color: var(--ink); }
+  .more-list a { font-weight: 600; color: #fff; }
+  .more-list span { color: var(--night-muted); }
+
+  .cap-grid { display: grid; gap: 1rem; }
+  @media (min-width: 60rem) { .cap-grid { grid-template-columns: 1.6fr 1fr 1fr; } }
+  .cap { padding: 1.6rem; border: 1px solid var(--line); border-radius: var(--radius); }
+  .cap--main { background: var(--surface); }
+  .cap h3 { font-size: 1.1rem; margin-bottom: 1.1rem; }
+  .cap-row { display: grid; gap: .5rem; padding-block: .8rem; border-top: 1px solid var(--line); }
+  @media (min-width: 40rem) { .cap-row { grid-template-columns: 7.5rem 1fr; align-items: start; } }
+  .cap-row > span { font-family: var(--mono); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding-top: .3rem; }
+  .cap-row .tag-list li { background: var(--paper); }
+
+  .rw-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
+  .rw-item { display: flex; flex-direction: column; gap: 0.7rem; padding: 1.8rem; border: 1px solid var(--line); border-radius: var(--radius); text-decoration: none; color: var(--ink); background: var(--paper); transition: border-color .25s, transform .25s cubic-bezier(.2,.7,.2,1); }
+  .rw-item:hover { border-color: #cfc6f7; color: var(--ink); transform: translateY(-3px); }
   .rw-label { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--violet); }
-  .rw-title { font-family: var(--serif); font-size: var(--step-1); line-height: 1.3; font-weight: 600; }
-  .rw-more { margin-top: auto; font-weight: 600; color: var(--violet); font-size: 0.93rem; }
+  .rw-title { font-family: var(--display); font-size: 1.3rem; line-height: 1.3; font-weight: 700; letter-spacing: -.015em; }
+  .rw-meta { color: var(--muted); font-size: .93rem; }
+  .rw-more { margin-top: auto; padding-top: .6rem; font-weight: 650; color: var(--violet); }
 </style>

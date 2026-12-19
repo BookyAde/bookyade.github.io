@@ -1,7 +1,7 @@
 ---
 // A neutral window frame around a real, sanitised project screenshot.
 import { Image } from 'astro:assets';
-import type { Shot } from '../../data/projects';
+import type { Shot } from '../data/projects';
 interface Props { shot: Shot; class?: string; sizes?: string; eager?: boolean; label?: string }
 const { shot, class: cls = '', sizes = '(min-width: 64rem) 40rem, 92vw', eager = false, label } = Astro.props;
 ---

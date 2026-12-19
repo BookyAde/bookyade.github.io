@@ -1,11 +1,12 @@
 ---
 import { nav, site } from '../data/site';
+import Wordmark from './Wordmark.astro';
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
   <div class="wrap footer-grid">
     <div>
-      <p class="footer-brand">{site.brand}</p>
+      <Wordmark font="manrope" class="footer-wm" decorative />
       <p class="footer-name">{site.name}</p>
       <p class="footer-title">{site.title}</p>
     </div>
@@ -28,14 +29,14 @@ const year = new Date().getFullYear();
 </footer>
 
 <style>
-  .site-footer { background: var(--night); color: var(--night-muted); padding-block: var(--space-5) var(--space-3); }
+  .site-footer { background: #0b0c10; color: var(--night-muted); padding-block: var(--space-5) var(--space-3); }
   .footer-grid { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); }
-  .footer-brand { font-family: var(--mono); letter-spacing: 0.16em; color: #fff; font-size: 0.85rem; margin-bottom: 0.4rem; }
-  .footer-name { font-family: var(--serif); color: #fff; font-size: 1.2rem; margin-bottom: 0.2rem; }
+  .site-footer :global(.footer-wm) { width: 140px; color: #fff; --wm-accent: var(--violet-light); margin-bottom: 1rem; }
+  .footer-name { font-family: var(--display); font-weight: 700; color: #fff; font-size: 1.15rem; margin-bottom: 0.2rem; }
   .footer-title { font-size: 0.9rem; }
   .footer-links li { margin-bottom: 0.35rem; }
   .footer-links a { color: var(--night-text); text-decoration: none; font-size: 0.93rem; }
   .footer-links a:hover { color: #fff; text-decoration: underline; }
-  .footer-base { border-top: 1px solid #34313e; margin-top: var(--space-4); padding-top: var(--space-3); font-size: 0.82rem; }
+  .footer-base { border-top: 1px solid var(--night-line); margin-top: var(--space-4); padding-top: var(--space-3); font-size: 0.82rem; }
   .footer-base p { margin: 0; }
 </style>

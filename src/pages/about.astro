@@ -1,4 +1,5 @@
 ---
+import Circuit from '../components/Circuit.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { experience, skills } from '../data/experience';
@@ -8,6 +9,7 @@ import portrait from '../assets/profile/alabi-winner-ojichukwu.jpg';
 ---
 <BaseLayout title="About" description="Background, experience and technical capabilities of Alabi Winner Ojichukwu (BOOKYADE), software engineer and technology solutions developer.">
   <header class="page-head">
+    <div class="page-head-bg" aria-hidden="true"><Circuit /></div>
     <div class="wrap">
       <p class="eyebrow">About</p>
       <h1>From measuring coastlines to engineering systems</h1>

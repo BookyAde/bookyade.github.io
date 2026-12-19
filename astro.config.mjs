@@ -6,6 +6,6 @@ export default defineConfig({
   site: 'https://bookyade.github.io',
   trailingSlash: 'always',
   build: { format: 'directory' },
-  integrations: [sitemap({ filter: (page) => !page.includes('/lab/') })],
+  integrations: [sitemap()],
   image: { responsiveStyles: false },
 });

@@ -1,4 +1,5 @@
 ---
+import Circuit from '../components/Circuit.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Pathways from '../components/Pathways.astro';
 import CtaBand from '../components/CtaBand.astro';
@@ -7,6 +8,7 @@ import { serviceGroups, engagementModels } from '../data/services';
 ---
 <BaseLayout title="Services" description="Websites, web applications, business systems, backend and data engineering, GIS and research technology, automation and engineering support from Alabi Winner Ojichukwu (BOOKYADE).">
   <header class="page-head">
+    <div class="page-head-bg" aria-hidden="true"><Circuit /></div>
     <div class="wrap">
       <p class="eyebrow">What I do</p>
       <h1>Technology built around real problems</h1>

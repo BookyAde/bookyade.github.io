@@ -1,0 +1,53 @@
+---
+// A simple, responsive flow diagram of a project's verified structure.
+// Steps run left to right on wide screens and top to bottom on phones.
+// A small pulse travels along each connector unless motion is reduced or paused.
+import type { Architecture } from '../data/projects';
+interface Props { arch: Architecture }
+const { arch } = Astro.props;
+---
+<figure class="arch">
+  {arch.rows.map((row, r) => (
+    <div class:list={['arch-row', { 'arch-row--alt': r > 0 }]}>
+      <p class="arch-label">{row.label}</p>
+      <ol class="arch-flow" style={`--n:${row.steps.length}`}>
+        {row.steps.map((s, i) => (
+          <li class="arch-step rv" style={`--d:${i * 0.08}s; --k:${i}`}>
+            <span class="arch-num">{String(i + 1).padStart(2, '0')}</span>
+            <strong>{s.name}</strong>
+            <span>{s.detail}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  ))}
+  <figcaption>{arch.note}</figcaption>
+</figure>
+
+<style>
+  .arch { margin: 0; display: grid; gap: 1.5rem; }
+  .arch-label { font-family: var(--mono); font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--violet); margin-bottom: .8rem; }
+  .arch-flow { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.6rem; }
+  @media (min-width: 60rem) { .arch-flow { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 2rem; } }
+  .arch-step { position: relative; margin: 0; display: grid; gap: .25rem; align-content: start; padding: 1.1rem 1.1rem 1.2rem; border-radius: 12px; border: 1px solid var(--line); background: var(--paper); }
+  .arch-row--alt .arch-step { background: transparent; border-style: dashed; }
+  .arch-num { font-family: var(--mono); font-size: .7rem; color: var(--muted); }
+  .arch-step strong { font-family: var(--display); font-weight: 700; font-size: 1.02rem; color: var(--ink); letter-spacing: -.01em; }
+  .arch-step span:last-child { font-size: .88rem; line-height: 1.5; color: var(--ink-2); }
+  /* connector: below each step on phones, to the right on wide screens */
+  .arch-step:not(:last-child)::after { content: ''; position: absolute; left: 1.6rem; top: 100%; width: 2px; height: 1.6rem; background: linear-gradient(var(--line), var(--line)); }
+  .arch-step:not(:last-child)::before { content: ''; position: absolute; z-index: 1; left: calc(1.6rem - 2px); top: 100%; width: 6px; height: 6px; border-radius: 50%; background: var(--violet-fill); opacity: 0; }
+  @media (min-width: 60rem) {
+    .arch-step:not(:last-child)::after { left: 100%; top: 50%; width: 2rem; height: 2px; }
+    .arch-step:not(:last-child)::before { left: 100%; top: calc(50% - 2px); }
+  }
+  @keyframes arch-pulse-v { 0% { opacity: 0; transform: translateY(0); } 15% { opacity: 1; } 85% { opacity: 1; } 100% { opacity: 0; transform: translateY(1.6rem); } }
+  @keyframes arch-pulse-h { 0% { opacity: 0; transform: translateX(0); } 15% { opacity: 1; } 85% { opacity: 1; } 100% { opacity: 0; transform: translateX(2rem); } }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html:not(.motion-paused)) .arch-step:not(:last-child)::before { animation: arch-pulse-v 2.4s ease-in-out infinite; animation-delay: calc(var(--k) * .4s); }
+  }
+  @media (prefers-reduced-motion: no-preference) and (min-width: 60rem) {
+    :global(html:not(.motion-paused)) .arch-step:not(:last-child)::before { animation-name: arch-pulse-h; }
+  }
+  figcaption { font-size: var(--step--1); color: var(--muted); max-width: 46rem; }
+</style>

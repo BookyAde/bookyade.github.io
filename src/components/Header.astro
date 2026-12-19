@@ -1,21 +1,15 @@
 ---
 import { nav, site } from '../data/site';
+import Wordmark from './Wordmark.astro';
+import MotionToggle from './MotionToggle.astro';
 const path = Astro.url.pathname;
 const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
 ---
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="/" aria-label={`${site.brand}, home`}>
-      <span class="brand-mark" aria-hidden="true">B</span>
-      <span class="brand-text">
-        <span class="brand-name">{site.brand}</span>
-        <span class="brand-sub">{site.name}</span>
-      </span>
+      <Wordmark font="manrope" class="brand-wm" decorative />
     </a>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
-      <span class="nav-toggle-bars" aria-hidden="true"></span>
-      <span class="nav-toggle-label">Menu</span>
-    </button>
     <nav id="site-nav" class="site-nav" aria-label="Main">
       <ul>
         {nav.map((item) => (
@@ -25,6 +19,13 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
         ))}
       </ul>
     </nav>
+    <div class="header-tools">
+      <MotionToggle class="hdr-mt" />
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="nav-toggle-bars" aria-hidden="true"></span>
+        <span class="nav-toggle-label">Menu</span>
+      </button>
+    </div>
   </div>
 </header>
 
@@ -44,27 +45,32 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
         toggle.focus();
       }
     });
-    window.matchMedia('(min-width: 60rem)').addEventListener('change', (e) => { if (e.matches) setOpen(false); });
+    window.matchMedia('(min-width: 64rem)').addEventListener('change', (e) => { if (e.matches) setOpen(false); });
   }
 </script>
 
 <style>
-  .site-header { position: sticky; top: 0; z-index: 50; background: rgba(251, 250, 247, 0.94); backdrop-filter: saturate(140%) blur(8px); border-bottom: 1px solid var(--line); }
-  .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4.25rem; }
-  .brand { display: inline-flex; align-items: center; gap: 0.7rem; text-decoration: none; color: var(--ink); }
-  .brand-mark { display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 7px; background: var(--ink); color: #fff; font-family: var(--serif); font-weight: 600; font-size: 1.15rem; }
-  .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
-  .brand-name { font-family: var(--mono); font-weight: 500; font-size: 0.82rem; letter-spacing: 0.16em; }
-  .brand-sub { font-size: 0.78rem; color: var(--muted); }
-  .site-nav ul { display: flex; gap: 0.25rem; list-style: none; margin: 0; padding: 0; }
+  .site-header { position: sticky; top: 0; z-index: 50; background: rgba(16, 17, 22, 0.86); backdrop-filter: saturate(140%) blur(12px); -webkit-backdrop-filter: saturate(140%) blur(12px); border-bottom: 1px solid rgba(255, 255, 255, 0.07); color: var(--night-text); }
+  .header-inner { display: flex; align-items: center; gap: 1rem; min-height: 4rem; }
+  .brand { display: block; padding: 6px 0; color: #fff; text-decoration: none; margin-right: auto; }
+  .brand :global(.brand-wm) { width: 150px; --wm-accent: var(--violet-light); }
+  @media (min-width: 48rem) { .brand :global(.brand-wm) { width: 176px; } }
+  .site-nav ul { display: flex; gap: 0.1rem; list-style: none; margin: 0; padding: 0; }
   .site-nav li { margin: 0; }
-  .site-nav a { display: block; padding: 0.5rem 0.75rem; border-radius: 6px; color: var(--ink-2); text-decoration: none; font-size: 0.93rem; font-weight: 500; }
-  .site-nav a:hover { background: var(--surface); color: var(--ink); }
-  .site-nav a[aria-current='page'] { color: var(--violet); box-shadow: inset 0 -2px 0 var(--violet); border-radius: 0; }
+  .site-nav a { position: relative; display: block; padding: 0.55rem 0.7rem; color: var(--night-muted); text-decoration: none; font-size: 0.92rem; font-weight: 550; transition: color .2s; }
+  .site-nav a::after { content: ''; position: absolute; left: 0.7rem; right: 0.7rem; bottom: 0.25rem; height: 2px; border-radius: 2px; background: var(--violet-light); transform: scaleX(0); transform-origin: left; transition: transform .3s cubic-bezier(.2,.7,.2,1); }
+  .site-nav a:hover, .site-nav a:focus-visible, .site-nav a[aria-current='page'] { color: #fff; }
+  .site-nav a:hover::after, .site-nav a:focus-visible::after, .site-nav a[aria-current='page']::after { transform: scaleX(1); }
+  .header-tools { display: flex; align-items: center; gap: 0.5rem; }
+  .header-tools :global(.hdr-mt) { color: var(--night-muted); border-color: var(--night-line); }
   .nav-toggle { display: none; }
+  @media (max-width: 40rem) {
+    .header-tools :global(.hdr-mt .mt-label) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .header-tools :global(.hdr-mt) { padding: 0; width: 44px; justify-content: center; }
+  }
 
-  @media (max-width: 59.99rem) {
-    :global(html.js) .nav-toggle { display: inline-flex; align-items: center; gap: 0.55rem; background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 0.5rem 0.9rem; font: inherit; font-size: 0.9rem; font-weight: 600; color: var(--ink); cursor: pointer; }
+  @media (max-width: 63.99rem) {
+    :global(html.js) .nav-toggle { display: inline-flex; align-items: center; gap: 0.55rem; min-height: 44px; background: transparent; border: 1px solid var(--night-line); border-radius: 999px; padding: 0 0.95rem; font: inherit; font-size: 0.9rem; font-weight: 600; color: #fff; cursor: pointer; }
     .nav-toggle-bars { position: relative; width: 1rem; height: 2px; background: currentColor; }
     .nav-toggle-bars::before, .nav-toggle-bars::after { content: ''; position: absolute; left: 0; width: 1rem; height: 2px; background: currentColor; transition: transform .15s ease; }
     .nav-toggle-bars::before { top: -5px; }
@@ -74,12 +80,13 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
     .nav-toggle[aria-expanded='true'] .nav-toggle-bars::after { transform: translateY(-5px) rotate(-45deg); }
     .header-inner { flex-wrap: wrap; }
     /* Without JavaScript the links stay visible and wrap. */
-    .site-nav { width: 100%; padding-bottom: 0.75rem; }
+    .site-nav { order: 3; width: 100%; padding-bottom: 0.75rem; }
     .site-nav ul { flex-wrap: wrap; }
     :global(html.js) .site-nav { display: none; }
     :global(html.js) .site-nav.is-open { display: block; }
-    :global(html.js) .site-nav.is-open ul { flex-direction: column; gap: 0; border-top: 1px solid var(--line); padding-top: 0.5rem; }
-    :global(html.js) .site-nav.is-open a { padding: 0.8rem 0.25rem; font-size: 1.05rem; border-bottom: 1px solid var(--line); border-radius: 0; }
-    :global(html.js) .site-nav.is-open a[aria-current='page'] { box-shadow: inset 3px 0 0 var(--violet); padding-left: 0.85rem; }
+    :global(html.js) .site-nav.is-open ul { flex-direction: column; gap: 0; border-top: 1px solid var(--night-line); padding-top: 0.5rem; }
+    :global(html.js) .site-nav.is-open a { padding: 0.85rem 0.25rem; font-size: 1.05rem; border-bottom: 1px solid var(--night-line); }
+    :global(html.js) .site-nav.is-open a::after { display: none; }
+    :global(html.js) .site-nav.is-open a[aria-current='page'] { box-shadow: inset 3px 0 0 var(--violet-light); padding-left: 0.85rem; }
   }
 </style>
