@@ -129,7 +129,7 @@ export const serviceGroups: ServiceGroup[] = [
     deliverables: ['Automated workflows with clear failure alerts', 'Plans and architecture documents you can act on', 'Audit findings ranked by priority', 'Regular fixes and improvements on an agreed schedule'],
     evidence: [
       { label: 'OMSP Institutional Platform', href: '/projects/omsp/', what: 'automated email, form workflows and certificate generation' },
-      { label: 'RoyalRide', href: '/projects/royalride/', what: 'collaborative product development in a partnership' },
+      { label: 'RoyalRide', href: '/projects/royalride/', what: 'ride-hailing product and company website, built end to end as technical lead' },
     ],
     cta: { label: 'Automate a process or discuss a project', href: mailto('Project enquiry: automation, consulting or support') },
   },

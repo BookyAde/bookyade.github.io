@@ -233,19 +233,19 @@ export const projects: Project[] = [
   {
     slug: 'royalride',
     name: 'RoyalRide',
-    kicker: 'Ride-hailing product and company website',
-    role: 'Partner in product development; built the company website',
+    kicker: 'Ride-hailing service, designed and built end to end',
+    role: 'Technical lead: designed and built end to end',
     period: '2026',
-    status: 'In development as a partnership',
+    status: 'Early access in Aba',
     summary:
-      'A ride-hailing product for tricycle (keke) transport in Abia State, developed as a partnership. The product and its codebase belong to the partnership, not to me alone.',
+      'A ride-hailing service for keke and car rides in Aba, Abia State, with the fare shown before booking and payment from an in-app wallet. As technical lead for the Royal Ride firm, I designed and built it end to end.',
     context: [
-      'RoyalRide is a collaborative product. I contribute to its development alongside partners, and I do not claim to have built the whole system independently.',
+      'Royal Ride is a ride-hailing service starting in Aba. I am the technical lead for the firm, and I designed and built the product end to end on my own.',
       'I built the company’s public website, royalride.tech. It explains the service to riders and vehicle owners in Aba, covers safety and the wallet, and invites early-access enquiries by email.',
       'This portfolio also shows an interactive interface prototype of the rider app, published in this site’s repository under the working name Wayfare.',
     ],
     contributions: {
-      heading: 'What the public work covers',
+      heading: 'What I built',
       items: [
         'The royalride.tech website, with pages for riders, vehicle owners, safety, an FAQ and legal policies.',
         'An onboarding flow with phone or email sign-up, one-time-code verification and a choice between riding and listing a keke.',
