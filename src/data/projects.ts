@@ -8,9 +8,6 @@ import ssDash from '../assets/work/sentinelstream/sentinelstream-dashboard.png';
 import ssFeed from '../assets/work/sentinelstream/sentinelstream-event-feed.png';
 import careOverview from '../assets/work/care-operations-platform/care-platform-overview.png';
 import careAlerts from '../assets/work/care-operations-platform/care-platform-alerts.png';
-import rideHome from '../assets/work/royalride/ride-prototype-home.png';
-import rideRole from '../assets/work/royalride/ride-prototype-choose-role.png';
-import rideWallet from '../assets/work/royalride/ride-prototype-wallet.png';
 import rideSite from '../assets/work/royalride/royalride-website-home.png';
 import rrBooking from '../assets/work/royalride/royalride-app-booking.png';
 import rrWallet from '../assets/work/royalride/royalride-app-wallet.png';
@@ -253,7 +250,7 @@ export const projects: Project[] = [
     context: [
       'Royal Ride lets riders book a keke or a car, see the fare before booking, and pay from a prepaid wallet. Drivers apply with photo documents and are approved by staff before they can go online. Safety is built in, with SOS alerts, trusted contacts and trip-sharing links.',
       'I am the technical lead for the firm, and I built every part myself: the product design, a FastAPI backend of about 25,000 lines of Python with 54 database migrations, a React Native app of about 16,600 lines, a staff admin panel, the public website, and a backend test suite of about 1,470 tests.',
-      'The screens below come from the live website, the app as shown on that website, and the admin panel running on a local demo database. Every name and figure in the admin screens is generated demo data, not real riders or real revenue.',
+      'The screens below come from the live website, the current app as shown on that website, and the admin panel running on a local demo database. Every name and figure in the admin screens is generated demo data, not real riders or real revenue.',
     ],
     contributions: {
       heading: 'What I built',
@@ -265,7 +262,6 @@ export const projects: Project[] = [
         'Staff admin panel: driver application review, in-person registration with camera capture, rides with cancel and reassign, live SOS on a map, flagged ratings, a complaints inbox, financial oversight, analytics, staff roles and an audit log of every staff action.',
         'Pricing management: per-vehicle prices with a live preview of what trips would cost, a required reason, passcode and emailed code for every change, and version history.',
         'The royalride.tech website (Astro), with pages for riders, vehicle owners, safety, an FAQ and legal policies.',
-        'An early interactive prototype of the rider app, published in this site’s repository under the working name Wayfare.',
       ],
     },
     capabilities: [
@@ -295,11 +291,8 @@ export const projects: Project[] = [
       note: 'Simplified from the project’s own code and documentation.',
     },
     stack: ['React Native', 'Expo', 'NativeWind', 'Python', 'FastAPI', 'PostgreSQL', 'SQLAlchemy', 'Alembic', 'Paystack', 'Mapbox', 'Cloudflare R2', 'htmx', 'Alpine.js', 'Chart.js', 'Astro'],
-    note: 'Website screenshot taken from the live site on 19 December 2026. App screens are as shown on royalride.tech. Admin screens use generated demo data; some phone numbers and plates are covered even so.',
-    links: [
-      { label: 'Visit royalride.tech', href: 'https://royalride.tech/' },
-      { label: 'Open the early prototype', href: '/rride/' },
-    ],
+    note: 'Website screenshot taken from the live site on 19 December 2026. App screens are as published on royalride.tech. Admin screens use generated demo data; some phone numbers and plates are covered even so.',
+    links: [{ label: 'Visit royalride.tech', href: 'https://royalride.tech/' }],
     shots: [
       { src: rideSite, group: 'Company website', device: 'desktop',
         alt: 'RoyalRide website home page with the headline Keke and car rides in Aba, with the fare shown before you book, a street photo of Aba and a phone showing the booking screen',
@@ -331,15 +324,6 @@ export const projects: Project[] = [
       { src: rrRegister, group: 'Staff admin panel (demo data)', device: 'desktop',
         alt: 'Royal Ride admin Register a person form at the vehicle and documents step, with plate number, NIN, ID document type and photo uploads, and a summary panel',
         caption: 'Registering a driver in person, step 4 of 5.' },
-      { src: rideHome, group: 'Early prototype (Wayfare)', device: 'mobile',
-        alt: 'Rider app prototype home screen with a map, destination shortcuts for market, school, work and errands, a prompt to fund the wallet and a Where to search box',
-        caption: 'Prototype: rider home screen.' },
-      { src: rideRole, group: 'Early prototype (Wayfare)', device: 'mobile',
-        alt: 'Rider app prototype onboarding screen asking How will you use Wayfare, with options I want to ride and I own a keke',
-        caption: 'Prototype: choosing a role during onboarding.' },
-      { src: rideWallet, group: 'Early prototype (Wayfare)', device: 'mobile',
-        alt: 'Rider app prototype wallet screen with a balance card, fund wallet button, promo code entry and a transaction list',
-        caption: 'Prototype: wallet and transactions.' },
     ],
     featured: false,
   },

@@ -14,7 +14,10 @@ Every image used on the redesigned site is a capture of a real interface. Origin
 | care-operations-platform/care-platform-overview.png | Anonymised care platform, admin overview (prototype) | Captured from the `bsp-admin/` prototype in this repository, 2× phone frame | Greeting name, worker and client names and avatars removed; no brand visible |
 | care-operations-platform/care-platform-alerts.png | Anonymised care platform, alerts (prototype) | Captured from the `bsp-admin/` prototype | Worker and client names, addresses and avatars removed |
 | royalride/royalride-website-home.png | RoyalRide company website, home page | Captured live from royalride.tech on 2026-12-19 (1440 px viewport, first screen only) | None needed: people in the photo are already blurred by the site, and no addresses or contact details are in view |
-| royalride/ride-prototype-home.png | RoyalRide rider app prototype (working name Wayfare), home | Captured from `rride/dashboard.html` | None needed |
+| royalride/royalride-app-booking.png, -app-wallet.png, -app-safety.png, -app-drive.png | Royal Ride mobile app, current screens | Cropped from the app images published on royalride.tech (`website/public/media/*-9x16.webp` in the RoyalRide repo) | None needed: already public |
+| royalride/royalride-admin-analytics.png, -admin-finance.png, -admin-pricing.png, -admin-register.png | Royal Ride staff admin panel | From the RoyalRide repo's own screenshots (`docs/admin-screens/redesign-2`, `docs/pricing-ui-screens`), taken on a local demo database with generated data | Cropped; no real people or real figures |
+| royalride/royalride-admin-live-sos.png | Royal Ride admin, Live SOS | Same source, generated demo data | Generated phone numbers and plates covered anyway, in case they match real ones |
+| royalride/ride-prototype-home.png (no longer shown) | RoyalRide rider app prototype (working name Wayfare), home | Captured from `rride/dashboard.html` | None needed |
 | royalride/ride-prototype-wallet.png | RoyalRide rider app prototype, wallet | Captured from `rride/dashboard.html` | None needed |
 | royalride/ride-prototype-choose-role.png | RoyalRide rider app prototype, onboarding role choice | Captured from `rride/onboarding.html` | None needed |
 
