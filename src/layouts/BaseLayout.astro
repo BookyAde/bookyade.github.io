@@ -51,7 +51,6 @@ const ogUrl = new URL(ogImage, site.url).href;
     <script is:inline>
       (function () {
         var d = document.documentElement; d.classList.add('js');
-        try { if (localStorage.getItem('bk-motion') === 'paused') d.classList.add('motion-paused'); } catch (e) {}
       })();
     </script>
   </head>

@@ -42,7 +42,7 @@ const jsonLd = {
         </dl>
         {project.links && (
           <div class="btn-row case-links">
-            {project.links.map((l) => <a class="btn btn--primary" href={l.href} rel={l.href.startsWith('http') ? 'noopener' : undefined}>{l.label}</a>)}
+            {project.links.map((l, i) => <a class:list={["btn", { "btn--primary": i === 0 }]} href={l.href} rel={l.href.startsWith('http') ? 'noopener' : undefined}>{l.label}</a>)}
           </div>
         )}
       </div>

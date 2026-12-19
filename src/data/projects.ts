@@ -11,6 +11,7 @@ import careAlerts from '../assets/work/care-operations-platform/care-platform-al
 import rideHome from '../assets/work/royalride/ride-prototype-home.png';
 import rideRole from '../assets/work/royalride/ride-prototype-choose-role.png';
 import rideWallet from '../assets/work/royalride/ride-prototype-wallet.png';
+import rideSite from '../assets/work/royalride/royalride-website-home.png';
 
 export interface Shot {
   src: ImageMetadata;
@@ -232,32 +233,44 @@ export const projects: Project[] = [
   {
     slug: 'royalride',
     name: 'RoyalRide',
-    kicker: 'Ride-hailing product, built in partnership',
-    role: 'Partner in collaborative product development',
+    kicker: 'Ride-hailing product and company website',
+    role: 'Partner in product development; built the company website',
     period: '2026',
     status: 'In development as a partnership',
     summary:
       'A ride-hailing product for tricycle (keke) transport in Abia State, developed as a partnership. The product and its codebase belong to the partnership, not to me alone.',
     context: [
       'RoyalRide is a collaborative product. I contribute to its development alongside partners, and I do not claim to have built the whole system independently.',
-      'What this portfolio shows publicly is an interactive interface prototype of the rider app, published in this site’s repository under the working name Wayfare.',
+      'I built the company’s public website, royalride.tech. It explains the service to riders and vehicle owners in Aba, covers safety and the wallet, and invites early-access enquiries by email.',
+      'This portfolio also shows an interactive interface prototype of the rider app, published in this site’s repository under the working name Wayfare.',
     ],
     contributions: {
-      heading: 'What the prototype covers',
+      heading: 'What the public work covers',
       items: [
+        'The royalride.tech website, with pages for riders, vehicle owners, safety, an FAQ and legal policies.',
         'An onboarding flow with phone or email sign-up, one-time-code verification and a choice between riding and listing a keke.',
         'Address, notification, location, passcode and biometric setup steps.',
         'A rider dashboard with Home, Activity, Wallet and Account sections that share one wallet state.',
       ],
     },
     capabilities: [
-      'Clickable end-to-end walkthrough rather than static mock-ups',
+      'A live public website for the company',
+      'Clickable end-to-end prototype walkthrough rather than static mock-ups',
       'Separate paths for riders and keke owners from the first screens',
     ],
     stack: ['React', 'Tailwind CSS'],
-    note: 'Prototype screens only. They show interface design, not the production system.',
-    links: [{ label: 'Open the interactive prototype', href: '/rride/' }],
+    note: 'The website screenshot was taken from the live site on 19 December 2026. The prototype screens show interface design, not the production system.',
+    links: [
+      { label: 'Visit royalride.tech', href: 'https://royalride.tech/' },
+      { label: 'Open the interactive prototype', href: '/rride/' },
+    ],
     shots: [
+      {
+        src: rideSite,
+        alt: 'RoyalRide website home page with the headline Keke and car rides in Aba, with the fare shown before you book, a street photo of Aba and a phone showing the booking screen',
+        caption: 'The royalride.tech website, home page.',
+        device: 'desktop',
+      },
       {
         src: rideHome,
         alt: 'Rider app prototype home screen with a map, destination shortcuts for market, school, work and errands, a prompt to fund the wallet and a Where to search box',

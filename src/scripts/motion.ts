@@ -1,23 +1,4 @@
-// Site motion helpers: scroll reveals and the pause switch.
-const root = document.documentElement;
-
-function syncToggles() {
-  const paused = root.classList.contains('motion-paused');
-  document.querySelectorAll<HTMLButtonElement>('[data-motion-toggle]').forEach((b) => {
-    b.setAttribute('aria-pressed', String(paused));
-    const label = b.querySelector('.mt-label');
-    if (label) label.textContent = paused ? 'Play animation' : 'Pause animation';
-  });
-}
-document.addEventListener('click', (e) => {
-  const btn = (e.target as Element).closest?.('[data-motion-toggle]');
-  if (!btn) return;
-  const paused = root.classList.toggle('motion-paused');
-  try { localStorage.setItem('bk-motion', paused ? 'paused' : 'on'); } catch {}
-  syncToggles();
-});
-syncToggles();
-
+// Site motion helpers: scroll reveals and tabbed showcases.
 // Reveal on scroll: content is visible by default; it is only hidden for the
 // entrance when JavaScript runs, motion is allowed and the browser supports it.
 const items = document.querySelectorAll<HTMLElement>('.rv');

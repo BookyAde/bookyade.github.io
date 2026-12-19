@@ -13,6 +13,7 @@ Every image used on the redesigned site is a capture of a real interface. Origin
 | sentinelstream/sentinelstream-event-feed.png | SentinelStream, event feed | `assets/sentinel-event-feed.png` in this repository | None needed |
 | care-operations-platform/care-platform-overview.png | Anonymised care platform, admin overview (prototype) | Captured from the `bsp-admin/` prototype in this repository, 2× phone frame | Greeting name, worker and client names and avatars removed; no brand visible |
 | care-operations-platform/care-platform-alerts.png | Anonymised care platform, alerts (prototype) | Captured from the `bsp-admin/` prototype | Worker and client names, addresses and avatars removed |
+| royalride/royalride-website-home.png | RoyalRide company website, home page | Captured live from royalride.tech on 2026-12-19 (1440 px viewport, first screen only) | None needed: people in the photo are already blurred by the site, and no addresses or contact details are in view |
 | royalride/ride-prototype-home.png | RoyalRide rider app prototype (working name Wayfare), home | Captured from `rride/dashboard.html` | None needed |
 | royalride/ride-prototype-wallet.png | RoyalRide rider app prototype, wallet | Captured from `rride/dashboard.html` | None needed |
 | royalride/ride-prototype-choose-role.png | RoyalRide rider app prototype, onboarding role choice | Captured from `rride/onboarding.html` | None needed |

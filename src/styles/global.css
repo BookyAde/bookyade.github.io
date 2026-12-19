@@ -176,11 +176,3 @@ a:hover .arr, a:focus-visible .arr { transform: translateX(4px); }
   html.js:not(.motion-paused) .rv:not(.in) { opacity: 0; transform: translateY(18px); }
   html.js .rv { transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0s); }
 }
-
-/* ---------- Pause switch ---------- */
-.motion-toggle { display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; padding: 0 .85rem; border-radius: 999px; border: 1px solid currentColor; background: transparent; color: inherit; cursor: pointer; font-size: .82rem; font-weight: 600; }
-.motion-toggle svg { width: 14px; height: 14px; fill: currentColor; }
-.motion-toggle .mt-play, .motion-toggle[aria-pressed="true"] .mt-pause { display: none; }
-.motion-toggle[aria-pressed="true"] .mt-play { display: block; }
-@media (prefers-reduced-motion: reduce) { .motion-toggle { display: none; } }
-html.motion-paused *, html.motion-paused *::before, html.motion-paused *::after { animation-play-state: paused !important; }

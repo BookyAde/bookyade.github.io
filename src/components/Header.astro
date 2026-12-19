@@ -1,7 +1,6 @@
 ---
 import { nav, site } from '../data/site';
 import Wordmark from './Wordmark.astro';
-import MotionToggle from './MotionToggle.astro';
 const path = Astro.url.pathname;
 const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
 ---
@@ -20,7 +19,6 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
       </ul>
     </nav>
     <div class="header-tools">
-      <MotionToggle class="hdr-mt" />
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
         <span class="nav-toggle-bars" aria-hidden="true"></span>
         <span class="nav-toggle-label">Menu</span>
@@ -62,12 +60,7 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
   .site-nav a:hover, .site-nav a:focus-visible, .site-nav a[aria-current='page'] { color: #fff; }
   .site-nav a:hover::after, .site-nav a:focus-visible::after, .site-nav a[aria-current='page']::after { transform: scaleX(1); }
   .header-tools { display: flex; align-items: center; gap: 0.5rem; }
-  .header-tools :global(.hdr-mt) { color: var(--night-muted); border-color: var(--night-line); }
   .nav-toggle { display: none; }
-  @media (max-width: 40rem) {
-    .header-tools :global(.hdr-mt .mt-label) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-    .header-tools :global(.hdr-mt) { padding: 0; width: 44px; justify-content: center; }
-  }
 
   @media (max-width: 63.99rem) {
     :global(html.js) .nav-toggle { display: inline-flex; align-items: center; gap: 0.55rem; min-height: 44px; background: transparent; border: 1px solid var(--night-line); border-radius: 999px; padding: 0 0.95rem; font: inherit; font-size: 0.9rem; font-weight: 600; color: #fff; cursor: pointer; }
