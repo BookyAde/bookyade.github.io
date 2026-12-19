@@ -1,0 +1,32 @@
+---
+import { mailto } from '../data/site';
+const paths = [
+  { who: 'Businesses', need: 'Technology solutions', text: 'Operations platforms, internal tools, dashboards and data workflows built around how your organisation actually works.', cta: 'Discuss a project', href: mailto('Project enquiry: business technology') },
+  { who: 'Startup founders', need: 'A technical development partner', text: 'Help turning a product idea into working software, from first architecture decisions to a usable release.', cta: 'Talk about your product', href: mailto('Project enquiry: startup product development') },
+  { who: 'Employers', need: 'Software and data roles', text: 'Experience across full-stack product work, backend services and data engineering, with real systems to show for it.', cta: 'Discuss a role', href: mailto('Employment opportunity') },
+  { who: 'Researchers and institutions', need: 'Technical research collaboration', text: 'Geospatial and scientific data analysis, and research software, from a marine science and technology background.', cta: 'Propose a collaboration', href: mailto('Research collaboration enquiry') },
+];
+---
+<ol class="paths list-plain">
+  {paths.map((p, i) => (
+    <li class="path">
+      <span class="path-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+      <h3>{p.who}</h3>
+      <p class="path-need">{p.need}</p>
+      <p class="path-text">{p.text}</p>
+      <a class="path-link" href={p.href}>{p.cta}<span aria-hidden="true"> →</span></a>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .paths { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15.5rem), 1fr)); border-top: 1px solid var(--line); }
+  .path { margin: 0; padding: var(--space-3) var(--space-3) var(--space-3) 0; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; }
+  @media (min-width: 60rem) { .path { border-bottom: 0; border-right: 1px solid var(--line); padding: var(--space-3); } .path:first-child { padding-left: 0; } .path:last-child { border-right: 0; } }
+  .path-num { font-family: var(--mono); font-size: 0.75rem; color: var(--violet); margin-bottom: 1rem; }
+  .path h3 { margin-bottom: 0.15rem; }
+  .path-need { font-size: var(--step--1); color: var(--muted); margin-bottom: 0.8rem; }
+  .path-text { color: var(--ink-2); flex: 1; }
+  .path-link { font-weight: 600; text-decoration: none; }
+  .path-link:hover { text-decoration: underline; }
+</style>

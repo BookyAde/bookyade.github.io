@@ -1,0 +1,165 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import Pathways from '../components/Pathways.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { site } from '../data/site';
+import { featured, projects } from '../data/projects';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: site.name,
+    alternateName: site.brand,
+    jobTitle: site.title,
+    url: site.url,
+    email: `mailto:${site.email}`,
+    sameAs: [site.github, site.linkedin],
+    knowsAbout: ['Software engineering', 'Business systems', 'Data engineering', 'Geospatial analysis', 'Marine science'],
+  },
+  { '@context': 'https://schema.org', '@type': 'WebSite', name: `${site.name} (${site.brand})`, url: site.url },
+];
+const others = projects.filter((p) => !p.featured);
+---
+<BaseLayout jsonLd={jsonLd} type="profile">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">{site.name} · {site.title}</p>
+        <h1>{site.headline}</h1>
+        <p class="lede">{site.intro}</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="/projects/">View selected work</a>
+          <a class="btn" href="/contact/">Start an enquiry</a>
+        </div>
+      </div>
+      <aside class="hero-panel" aria-label="At a glance">
+        <dl>
+          <div><dt>Now</dt><dd>Software Developer at Gurugeeks, and CTO of OMSP</dd></div>
+          <div><dt>Builds</dt><dd>Software products, business systems and data-driven solutions</dd></div>
+          <div><dt>Background</dt><dd>Marine science and technology, with published shoreline-change research</dd></div>
+          <div><dt>Open to</dt><dd>Project engagements, software and data roles, and research collaboration</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section--surface" aria-labelledby="what-heading">
+    <div class="wrap">
+      <div class="split">
+        <div>
+          <p class="eyebrow">What I do</p>
+          <h2 id="what-heading">Practical engineering across products, operations and data</h2>
+        </div>
+        <div class="what-grid">
+          <div>
+            <h3>Software products</h3>
+            <p>Desktop, web and mobile-first applications taken from first design decisions to working releases.</p>
+          </div>
+          <div>
+            <h3>Business systems</h3>
+            <p>Operational platforms for point of sale, bookings, accounting, membership and administration.</p>
+          </div>
+          <div>
+            <h3>Data and research</h3>
+            <p>Data pipelines, event processing and geospatial analysis grounded in a scientific background.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="work-heading">
+    <div class="wrap">
+      <div class="section-intro">
+        <div>
+          <p class="eyebrow">Selected work</p>
+          <h2 id="work-heading">Real systems, shown as they are</h2>
+        </div>
+        <p class="muted">Every screen on this site comes from a real interface. Where a project belongs to a client, identifying details have been withheld.</p>
+      </div>
+      <div class="work-grid">
+        {featured.map((p) => <ProjectCard project={p} />)}
+      </div>
+      <div class="more-work">
+        <p class="eyebrow">Also</p>
+        <ul class="list-plain more-list">
+          {others.map((p) => (
+            <li><a href={`/projects/${p.slug}/`}>{p.name}</a> <span class="muted">· {p.kicker}</span></li>
+          ))}
+        </ul>
+        <a class="btn" href="/projects/">All projects</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--surface" aria-labelledby="paths-heading">
+    <div class="wrap">
+      <div class="section-intro">
+        <div>
+          <p class="eyebrow">How I can help</p>
+          <h2 id="paths-heading">Four ways people work with me</h2>
+        </div>
+        <p class="muted">Choose the route that fits. Each link opens an email with the right subject line.</p>
+      </div>
+      <Pathways />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="research-heading">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">Research and writing</p>
+        <h2 id="research-heading">Grounded in science, written for practice</h2>
+      </div>
+      <div class="rw-grid">
+        <a class="rw-item" href="/research/">
+          <span class="rw-label">Publication · Co-author</span>
+          <span class="rw-title">Spatiotemporal Variability of Shoreline Changes Along the Bonny Coastline, Rivers State</span>
+          <span class="rw-more">Read about the research →</span>
+        </a>
+        <a class="rw-item" href="/writing/">
+          <span class="rw-label">Book · Forthcoming</span>
+          <span class="rw-title">The Technical Business Leader</span>
+          <span class="rw-more">About the book →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>
+
+<style>
+  .hero { padding-block: clamp(3.5rem, 2rem + 6vw, 7rem) clamp(3rem, 2rem + 4vw, 5.5rem); border-bottom: 1px solid var(--line); }
+  .hero-grid { display: grid; gap: var(--space-5); grid-template-columns: 1fr; align-items: end; }
+  @media (min-width: 64rem) { .hero-grid { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); } }
+  .hero h1 { max-width: 15ch; margin-bottom: 0.45em; }
+  .hero .lede { margin-bottom: 2rem; }
+  .hero-panel { border-left: 2px solid var(--violet); padding-left: var(--space-3); }
+  .hero-panel dl { margin: 0; display: grid; gap: 1.1rem; }
+  .hero-panel dt { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+  .hero-panel dd { margin: 0.15rem 0 0; color: var(--ink-2); }
+  .split { display: grid; gap: var(--space-4); grid-template-columns: 1fr; }
+  @media (min-width: 64rem) { .split { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); } }
+  .split h2 { max-width: 16ch; }
+  .what-grid { display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); }
+  .what-grid h3 { padding-top: 1rem; border-top: 2px solid var(--ink); }
+  .what-grid p { color: var(--ink-2); margin: 0; }
+  .section-intro { display: grid; gap: var(--space-2) var(--space-4); grid-template-columns: 1fr; margin-bottom: var(--space-4); align-items: end; }
+  @media (min-width: 64rem) { .section-intro { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); } }
+  .section-intro h2 { margin: 0; max-width: 18ch; }
+  .section-intro p { margin: 0; }
+  .work-grid { display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
+  .more-work { margin-top: var(--space-4); display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; padding-top: var(--space-3); border-top: 1px solid var(--line); }
+  .more-work .eyebrow { margin: 0; }
+  .more-list { flex: 1; display: flex; flex-direction: column; gap: 0.2rem; }
+  .more-list a { font-weight: 600; }
+  .rw-grid { display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
+  .rw-item { display: flex; flex-direction: column; gap: 0.6rem; padding: var(--space-3); border: 1px solid var(--line); border-radius: var(--radius); text-decoration: none; color: var(--ink); background: #fff; transition: border-color .15s ease; }
+  .rw-item:hover { border-color: var(--violet); color: var(--ink); }
+  .rw-label { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--violet); }
+  .rw-title { font-family: var(--serif); font-size: var(--step-1); line-height: 1.3; font-weight: 600; }
+  .rw-more { margin-top: auto; font-weight: 600; color: var(--violet); font-size: 0.93rem; }
+</style>

@@ -1,0 +1,50 @@
+---
+import { Image } from 'astro:assets';
+import type { Project } from '../data/projects';
+interface Props { project: Project; headingLevel?: 'h2' | 'h3' }
+const { project, headingLevel = 'h3' } = Astro.props;
+const H = headingLevel;
+const shot = project.shots[0];
+const mobile = shot.device === 'mobile';
+---
+<article class="pcard">
+  <a class="pcard-media" href={`/projects/${project.slug}/`} tabindex="-1" aria-hidden="true" class:list={[{ 'is-mobile': mobile }]}>
+    <Image src={shot.src} alt="" widths={mobile ? [280, 420] : [480, 720, 960]} sizes="(min-width: 60rem) 34rem, 100vw" format="webp" quality={82} loading="lazy" />
+  </a>
+  <div class="pcard-body">
+    <p class="eyebrow">{project.kicker}</p>
+    <H class="pcard-title"><a href={`/projects/${project.slug}/`}>{project.name}</a></H>
+    <p class="pcard-summary">{project.summary}</p>
+    <dl class="pcard-meta">
+      <div><dt>Role</dt><dd>{project.role}</dd></div>
+      <div><dt>Status</dt><dd>{project.status}</dd></div>
+    </dl>
+    <ul class="tag-list" aria-label="Technologies">
+      {project.stack.slice(0, 5).map((t) => <li>{t}</li>)}
+    </ul>
+  </div>
+</article>
+
+<style>
+  .pcard { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; height: 100%; position: relative; }
+  .pcard-media { display: block; aspect-ratio: 16 / 10; overflow: hidden; background: var(--surface-2); border-bottom: 1px solid var(--line); }
+  .pcard-media img { width: 100%; height: 100%; object-fit: cover; object-position: top left; transition: transform .3s ease; }
+  .pcard-media.is-mobile { display: grid; place-items: end center; padding-top: 1.5rem; background: linear-gradient(180deg, var(--surface) 0%, var(--surface-2) 100%); }
+  .pcard-media.is-mobile img { width: auto; height: 100%; object-fit: contain; object-position: top center; }
+  .pcard:hover .pcard-media img { transform: scale(1.015); }
+  @media (prefers-reduced-motion: reduce) { .pcard-media img { transition: none; } .pcard:hover .pcard-media img { transform: none; } }
+  .pcard-body { padding: var(--space-3); display: flex; flex-direction: column; gap: 0.25rem; flex: 1; }
+  .pcard-body .eyebrow { margin-bottom: 0.5rem; }
+  .pcard-title { font-size: var(--step-2); margin-bottom: 0.4rem; }
+  .pcard-title a { color: var(--ink); text-decoration: none; }
+  .pcard-title a::after { content: ''; position: absolute; inset: 0; }
+  .pcard-title a:focus-visible { outline: none; }
+  .pcard:focus-within { outline: 2px solid var(--violet); outline-offset: 3px; }
+  .pcard-title a:hover { color: var(--violet); }
+  .pcard-summary { color: var(--ink-2); }
+  .pcard-meta { display: grid; gap: 0.35rem; margin: 0.25rem 0 1rem; font-size: var(--step--1); }
+  .pcard-meta div { display: grid; grid-template-columns: 4.5rem 1fr; gap: 0.5rem; }
+  .pcard-meta dt { color: var(--muted); font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; padding-top: 0.15rem; }
+  .pcard-meta dd { margin: 0; color: var(--ink-2); }
+  .tag-list { margin-top: auto; }
+</style>

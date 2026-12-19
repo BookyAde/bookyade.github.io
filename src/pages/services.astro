@@ -1,0 +1,84 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Pathways from '../components/Pathways.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { mailto } from '../data/site';
+const services = [
+  { name: 'Business and operations systems', text: 'Platforms that run day-to-day operations, such as point of sale, bookings, stock, attendance and accounting, designed around how your teams actually work.', example: 'Keystone OS', href: '/projects/keystone-os/' },
+  { name: 'Web platforms and administration', text: 'Public websites joined to the administrative tools behind them: forms, submissions, events, communications and certificates.', example: 'OMSP Institutional Platform', href: '/projects/omsp/' },
+  { name: 'Backend services and data workflows', text: 'APIs, background processing and data pipelines that are built to handle failures, including retries, dead-letter handling and replay.', example: 'SentinelStream', href: '/projects/sentinelstream/' },
+  { name: 'Product development partnership', text: 'Working alongside founders on interface prototypes, architecture and implementation for a product taking shape.', example: 'RoyalRide', href: '/projects/royalride/' },
+  { name: 'Technical research support', text: 'Geospatial and scientific data analysis, and research software, for academic and institutional projects.', example: 'Shoreline-change research', href: '/research/' },
+];
+const steps = [
+  { t: 'Understand', d: 'We agree the problem, who it affects and what a good result looks like.' },
+  { t: 'Shape', d: 'I propose a scope and architecture that fit your constraints and budget.' },
+  { t: 'Build', d: 'I build in working increments that you can see and try as the work progresses.' },
+  { t: 'Hand over', d: 'You receive documented, maintainable software and a clear view of what comes next.' },
+];
+---
+<BaseLayout title="Services" description="Software engineering, business systems, backend and data services, product partnership and technical research support from Alabi Winner Ojichukwu (BOOKYADE).">
+  <header class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">Services</p>
+      <h1>Engineering support for real organisational problems</h1>
+      <p class="lede">I take on focused engagements where software, data or research capability makes a measurable difference to how an organisation works.</p>
+    </div>
+  </header>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <ol class="svc list-plain">
+        {services.map((s, i) => (
+          <li class="svc-item">
+            <span class="svc-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <div>
+              <h2>{s.name}</h2>
+              <p>{s.text}</p>
+              <p class="svc-ex">Example: <a href={s.href}>{s.example}</a></p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--surface" aria-labelledby="process-heading">
+    <div class="wrap">
+      <p class="eyebrow">Approach</p>
+      <h2 id="process-heading">How an engagement runs</h2>
+      <ol class="steps list-plain">
+        {steps.map((s, i) => (
+          <li><span class="step-num" aria-hidden="true">{i + 1}</span><h3>{s.t}</h3><p>{s.d}</p></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="who-heading">
+    <div class="wrap">
+      <p class="eyebrow">Who I work with</p>
+      <h2 id="who-heading">Pick the route that fits you</h2>
+      <Pathways />
+      <p class="muted small svc-foot">Not sure which applies? <a href={mailto('General enquiry')}>Send a general enquiry</a>.</p>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>
+
+<style>
+  .svc { border-top: 1px solid var(--line); }
+  .svc-item { display: grid; grid-template-columns: 3rem 1fr; gap: var(--space-2); padding-block: var(--space-4); border-bottom: 1px solid var(--line); margin: 0; }
+  @media (min-width: 48rem) { .svc-item { grid-template-columns: 6rem 1fr; } }
+  .svc-num { font-family: var(--mono); color: var(--violet); padding-top: 0.5rem; }
+  .svc-item h2 { font-size: var(--step-2); margin-bottom: 0.4em; }
+  .svc-item p { max-width: 44rem; color: var(--ink-2); }
+  .svc-ex { font-size: var(--step--1); color: var(--muted) !important; margin: 0; }
+  .steps { display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); margin-top: var(--space-4); }
+  .steps li { margin: 0; padding-top: 1rem; border-top: 2px solid var(--ink); }
+  .step-num { font-family: var(--mono); font-size: 0.8rem; color: var(--violet); }
+  .steps h3 { margin: 0.4rem 0 0.3rem; }
+  .steps p { color: var(--ink-2); margin: 0; }
+  .svc-foot { margin-top: var(--space-3); }
+</style>

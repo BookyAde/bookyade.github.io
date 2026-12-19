@@ -1,0 +1,54 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { mailto, site } from '../data/site';
+const routes = [
+  { h: 'Project engagements', p: 'For businesses and founders who need software, a business system or data work. A short note on the problem, timing and any constraints is a good start.', cta: 'Start a project enquiry', href: mailto('Project enquiry') },
+  { h: 'Employment opportunities', p: 'For employers recruiting for software or data roles. Include the role and organisation, and I can send a CV on request.', cta: 'Discuss a role', href: mailto('Employment opportunity') },
+  { h: 'Research collaboration', p: 'For researchers and institutions seeking technical research support, particularly geospatial and scientific data analysis.', cta: 'Propose a collaboration', href: mailto('Research collaboration enquiry') },
+];
+---
+<BaseLayout title="Contact" description="Contact Alabi Winner Ojichukwu (BOOKYADE) about project engagements, employment opportunities or research collaboration.">
+  <header class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">Contact</p>
+      <h1>Start a conversation</h1>
+      <p class="lede">Choose the kind of enquiry. Each option opens an email to me with the subject already filled in.</p>
+    </div>
+  </header>
+
+  <section class="section section--tight">
+    <div class="wrap routes">
+      {routes.map((r) => (
+        <div class="route">
+          <h2>{r.h}</h2>
+          <p>{r.p}</p>
+          <a class="btn btn--primary" href={r.href}>{r.cta}</a>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section section--surface section--tight" aria-labelledby="direct-heading">
+    <div class="wrap direct">
+      <h2 id="direct-heading">Direct</h2>
+      <dl>
+        <div><dt>Email</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
+        <div><dt>GitHub</dt><dd><a href={site.github} rel="noopener">github.com/bookyade</a></dd></div>
+        <div><dt>LinkedIn</dt><dd><a href={site.linkedin} rel="noopener">linkedin.com/in/bookyade</a></dd></div>
+        <div><dt>Time zone</dt><dd>West Africa Time (UTC+1)</dd></div>
+      </dl>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .routes { display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); }
+  .route { display: flex; flex-direction: column; padding: var(--space-3); background: #fff; border: 1px solid var(--line); border-radius: var(--radius); border-top: 3px solid var(--violet); }
+  .route h2 { font-size: var(--step-2); }
+  .route p { color: var(--ink-2); flex: 1; }
+  .route .btn { align-self: flex-start; }
+  .direct h2 { font-size: var(--step-2); }
+  .direct dl { display: grid; gap: var(--space-2) var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); margin: 0; }
+  .direct dt { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+  .direct dd { margin: 0.25rem 0 0; overflow-wrap: anywhere; }
+</style>

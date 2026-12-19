@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { projects } from '../../data/projects';
+---
+<BaseLayout title="Projects" description="Case studies of software products, business systems and data work by Alabi Winner Ojichukwu, with real, sanitised screenshots and clear attribution.">
+  <header class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">Projects</p>
+      <h1>Work I can show, with my part made clear</h1>
+      <p class="lede">Each case study states my role, the project’s status and what I was responsible for. Team products and partnerships are described as exactly that.</p>
+    </div>
+  </header>
+  <section class="section section--tight">
+    <div class="wrap grid-list">
+      {projects.map((p) => <ProjectCard project={p} headingLevel="h2" />)}
+    </div>
+  </section>
+  <section class="section section--surface section--tight" aria-labelledby="team-heading">
+    <div class="wrap narrow">
+      <p class="eyebrow">Team experience</p>
+      <h2 id="team-heading">Exceed App at Gurugeeks</h2>
+      <p>Exceed App is an existing Gurugeeks product. I work on it as a Software Developer within the team, so it appears under my <a href="/about/#experience">professional experience</a> rather than as a project of my own.</p>
+    </div>
+  </section>
+  <CtaBand />
+</BaseLayout>
+
+<style>
+  .grid-list { display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr)); }
+</style>

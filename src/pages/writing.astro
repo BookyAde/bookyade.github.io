@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { mailto, site } from '../data/site';
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Book',
+  name: 'The Technical Business Leader',
+  author: { '@type': 'Person', name: site.name },
+  creativeWorkStatus: 'Forthcoming',
+};
+---
+<BaseLayout title="Writing" description="Writing by Alabi Winner Ojichukwu, including the forthcoming book The Technical Business Leader." jsonLd={jsonLd}>
+  <header class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">Writing</p>
+      <h1>Writing about technology and leadership</h1>
+      <p class="lede">I write about where engineering and business decisions meet.</p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="wrap book">
+      <div class="book-cover" aria-hidden="true">
+        <span class="bc-label">Forthcoming</span>
+        <span class="bc-title">The Technical Business Leader</span>
+        <span class="bc-author">{site.name}</span>
+      </div>
+      <div class="book-copy">
+        <p class="eyebrow">Book · Forthcoming · Sole author</p>
+        <h2>The Technical Business Leader</h2>
+        <p class="lede">A forthcoming book on the space between technical work and business leadership.</p>
+        <p>I am the sole author. The book has not yet been published, and details of its release will appear here when they are confirmed.</p>
+        <a class="btn" href={mailto('The Technical Business Leader: interest')}>Ask to hear about the release</a>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>
+
+<style>
+  .book { display: grid; gap: var(--space-5); grid-template-columns: 1fr; align-items: center; }
+  @media (min-width: 56rem) { .book { grid-template-columns: 18rem 1fr; } }
+  .book-cover { aspect-ratio: 2 / 3; max-width: 18rem; border-radius: 4px 10px 10px 4px; background: var(--night); color: #fff; padding: 1.75rem 1.5rem; display: flex; flex-direction: column; box-shadow: inset 6px 0 0 #2b2835, 0 24px 40px -24px rgba(21, 20, 26, 0.6); }
+  .bc-label { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; color: #c9bcf6; }
+  .bc-title { font-family: var(--serif); font-size: 1.9rem; line-height: 1.12; margin-top: auto; }
+  .bc-author { margin-top: 1rem; font-size: 0.85rem; color: var(--night-muted); padding-top: 0.75rem; border-top: 1px solid #3a3746; }
+  .book-copy h2 { font-size: var(--step-3); }
+</style>

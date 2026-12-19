@@ -1,0 +1,101 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { mailto, site } from '../data/site';
+const title = 'Spatiotemporal Variability of Shoreline Changes Along the Bonny Coastline, Rivers State';
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ScholarlyArticle',
+  headline: title,
+  author: [{ '@type': 'Person', name: 'O. R. Ashiru' }, { '@type': 'Person', name: site.name }],
+  datePublished: '2025',
+  isPartOf: { '@type': 'Periodical', name: 'Journal of Earth and Atmospheric Research' },
+  about: ['Shoreline change', 'Coastal geomorphology', 'Remote sensing', 'Niger Delta'],
+};
+---
+<BaseLayout title="Research" description="Marine science and technology background, research interests, technical research capabilities and the co-authored publication of Alabi Winner Ojichukwu." jsonLd={jsonLd}>
+  <header class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">Research</p>
+      <h1>Scientific training that shapes how I engineer</h1>
+      <p class="lede">My academic foundation is in marine science and technology. I continue to work where data, geography and software meet.</p>
+    </div>
+  </header>
+
+  <section class="section section--tight" aria-labelledby="pub-heading">
+    <div class="wrap">
+      <p class="eyebrow">Publication</p>
+      <h2 id="pub-heading" class="visually-hidden">Publication</h2>
+      <article class="pub">
+        <p class="pub-type">Journal article · 2025 · Co-author</p>
+        <h3 class="pub-title">{title}</h3>
+        <p class="pub-cite">Ashiru, O. R., &amp; Alabi, W. O. (2025). <em>Journal of Earth and Atmospheric Research</em>, 8(1), 114–133.</p>
+        <p class="pub-role">I carried out the technical research and analysis under academic supervision and am a co-author of the paper.</p>
+      </article>
+      <div class="prose pub-body">
+        <h3>What the study examines</h3>
+        <p>The study analyses how the shoreline along the Bonny coast in Rivers State, Nigeria, has changed over time and space, identifying where the coast has eroded and where it has built up.</p>
+        <p>Shoreline change of this kind matters for coastal communities, infrastructure and planning in the Niger Delta, where erosion and accretion can shift quickly.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--surface" aria-labelledby="cap-heading">
+    <div class="wrap">
+      <div class="cols">
+        <div>
+          <p class="eyebrow">Capabilities</p>
+          <h2 id="cap-heading">Technical research I can contribute</h2>
+        </div>
+        <ul class="check-list cap-list">
+          <li>Shoreline and coastal change analysis from multi-date satellite imagery</li>
+          <li>Geospatial data preparation, analysis and mapping</li>
+          <li>Scientific data analysis in Python and SQL</li>
+          <li>Research software and data tools that make results repeatable</li>
+          <li>Clear presentation of results for decision makers</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="int-heading">
+    <div class="wrap">
+      <div class="cols">
+        <div>
+          <p class="eyebrow">Interests</p>
+          <h2 id="int-heading">Research interests</h2>
+        </div>
+        <ul class="interests list-plain">
+          <li><h3>Coastal and marine environments</h3><p>Shoreline dynamics, erosion and coastal change in West Africa.</p></li>
+          <li><h3>Environmental data systems</h3><p>Software that turns environmental and geospatial data into usable evidence.</p></li>
+          <li><h3>Applied geospatial analysis</h3><p>Spatial methods that support planning and risk awareness.</p></li>
+        </ul>
+      </div>
+      <div class="collab">
+        <p>Researchers and institutions looking for technical collaboration are welcome to get in touch.</p>
+        <a class="btn btn--primary" href={mailto('Research collaboration enquiry')}>Propose a collaboration</a>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>
+
+<style>
+  .pub { border-left: 3px solid var(--violet); padding: var(--space-1) 0 var(--space-1) var(--space-3); max-width: 52rem; }
+  .pub-type { font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--violet); }
+  .pub-title { font-size: var(--step-2); line-height: 1.25; }
+  .pub-cite { color: var(--ink-2); }
+  .pub-role { font-size: var(--step--1); color: var(--muted); margin: 0; }
+  .pub-body { margin-top: var(--space-4); }
+  .cols { display: grid; gap: var(--space-4); grid-template-columns: 1fr; }
+  @media (min-width: 64rem) { .cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); } }
+  .cols h2 { max-width: 16ch; }
+  .cap-list li { font-size: var(--step-1); color: var(--ink-2); margin-bottom: 0.7rem; }
+  .interests { display: grid; gap: var(--space-3); }
+  .interests li { margin: 0; padding-top: 1rem; border-top: 1px solid var(--line); }
+  .interests h3 { margin-bottom: 0.25rem; }
+  .interests p { color: var(--ink-2); margin: 0; }
+  .collab { margin-top: var(--space-5); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding: var(--space-3); background: var(--violet-soft); border-radius: var(--radius); }
+  .collab p { margin: 0; font-size: var(--step-1); font-family: var(--serif); }
+</style>

@@ -1,0 +1,100 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { experience, skills } from '../data/experience';
+import { site } from '../data/site';
+---
+<BaseLayout title="About" description="Background, experience and technical capabilities of Alabi Winner Ojichukwu (BOOKYADE), software engineer and technology solutions developer.">
+  <header class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">About</p>
+      <h1>From measuring coastlines to engineering systems</h1>
+      <p class="lede">I am {site.name}, and I work under the name {site.brand}. I build software products, business systems and data-driven solutions.</p>
+    </div>
+  </header>
+
+  <section class="section section--tight">
+    <div class="wrap about-grid">
+      <div class="prose">
+        <h2>How I work</h2>
+        <p>My background is in marine science and technology. My research involved measuring shoreline change from satellite imagery, and it taught me to define what is being measured, to check that the numbers can be trusted, and to present results in a form someone can act on.</p>
+        <p>I bring the same habits to software. Since March 2026 I have worked as an independent software developer and as CTO of the Organization of Marine Science Professionals. I have designed and built a hospitality operations platform end to end, and I now work as a Software Developer in the team at Gurugeeks.</p>
+        <p>My focus is practical engineering: understanding the problem, choosing a sensible architecture, building it properly and keeping it maintainable. I am steadily growing into broader technical leadership through the products and systems I am responsible for.</p>
+      </div>
+      <aside class="about-side" aria-label="Summary">
+        <dl>
+          <div><dt>Name</dt><dd>{site.name}</dd></div>
+          <div><dt>Professional identity</dt><dd>{site.brand}</dd></div>
+          <div><dt>Title</dt><dd>{site.title}</dd></div>
+          <div><dt>Academic background</dt><dd>Marine Science and Technology</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section--surface" id="experience" aria-labelledby="exp-heading">
+    <div class="wrap">
+      <p class="eyebrow">Experience</p>
+      <h2 id="exp-heading">Professional timeline</h2>
+      <ol class="timeline list-plain">
+        {experience.map((r) => (
+          <li class="tl-item">
+            <p class="tl-period">{r.period}</p>
+            <div>
+              <h3>{r.title} <span class="tl-org">· {r.org}</span></h3>
+              <p class="tl-kind">{r.kind}</p>
+              <ul class="check-list">
+                {r.points.map((pt) => <li>{pt}</li>)}
+              </ul>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="skills-heading">
+    <div class="wrap">
+      <p class="eyebrow">Capabilities</p>
+      <h2 id="skills-heading">Technologies, by how I have used them</h2>
+      <p class="lede">I list technologies by where I have actually applied them, not by self-rated percentages.</p>
+      <div class="skills">
+        {[skills.delivered, skills.analysis, skills.growing].map((block) => (
+          <div class="skill-block">
+            <h3>{block.label}</h3>
+            {block.groups.map((g) => (
+              <div class="skill-group">
+                <p class="skill-name">{g.name}</p>
+                <ul class="tag-list">{g.items.map((i) => <li>{i}</li>)}</ul>
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>
+
+<style>
+  .about-grid { display: grid; gap: var(--space-5); grid-template-columns: 1fr; }
+  @media (min-width: 64rem) { .about-grid { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); } }
+  .about-side { border-top: 2px solid var(--ink); padding-top: var(--space-2); align-self: start; }
+  .about-side dl { margin: 0; display: grid; gap: 1rem; }
+  .about-side dt { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+  .about-side dd { margin: 0.2rem 0 0; }
+  .timeline { margin-top: var(--space-4); border-top: 1px solid var(--line); }
+  .tl-item { display: grid; gap: 0.5rem var(--space-4); grid-template-columns: 1fr; padding-block: var(--space-3); border-bottom: 1px solid var(--line); margin: 0; }
+  @media (min-width: 48rem) { .tl-item { grid-template-columns: 14rem 1fr; } }
+  .tl-period { font-family: var(--mono); font-size: 0.8rem; color: var(--violet); margin: 0.3rem 0 0; }
+  .tl-item h3 { margin-bottom: 0.1rem; }
+  .tl-org { font-family: var(--sans); font-weight: 400; color: var(--muted); font-size: 0.95em; }
+  .tl-kind { font-size: var(--step--1); color: var(--muted); margin-bottom: 0.6rem; }
+  .tl-item .check-list { margin: 0; }
+  .tl-item .check-list li { color: var(--ink-2); }
+  .skills { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); margin-top: var(--space-4); }
+  .skill-block h3 { padding-top: 1rem; border-top: 2px solid var(--ink); }
+  .skill-group { margin-bottom: 1.1rem; }
+  .skill-name { font-size: var(--step--1); color: var(--muted); margin-bottom: 0.5rem; }
+</style>

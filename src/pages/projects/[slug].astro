@@ -1,0 +1,120 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Screenshot from '../../components/Screenshot.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { projects, type Project } from '../../data/projects';
+import { site } from '../../data/site';
+
+export function getStaticPaths() {
+  return projects.map((project, i) => ({
+    params: { slug: project.slug },
+    props: { project, next: projects[(i + 1) % projects.length] },
+  }));
+}
+interface Props { project: Project; next: Project }
+const { project, next } = Astro.props;
+const mobileShots = project.shots.every((s) => s.device === 'mobile');
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CreativeWork',
+  name: project.name,
+  description: project.summary,
+  url: new URL(`/projects/${project.slug}/`, site.url).href,
+  creator: { '@type': 'Person', name: site.name, url: site.url },
+  keywords: project.stack.join(', '),
+};
+---
+<BaseLayout title={project.name} description={project.summary} jsonLd={jsonLd} type="article">
+  <article>
+    <header class="page-head case-head">
+      <div class="wrap">
+        <p class="crumb"><a href="/projects/">Projects</a> <span aria-hidden="true">/</span> <span>{project.name}</span></p>
+        <p class="eyebrow">{project.kicker}</p>
+        <h1>{project.name}</h1>
+        <p class="lede">{project.summary}</p>
+        <dl class="facts">
+          <div><dt>Role</dt><dd>{project.role}</dd></div>
+          <div><dt>Period</dt><dd>{project.period}</dd></div>
+          <div><dt>Status</dt><dd>{project.status}</dd></div>
+        </dl>
+        {project.links && (
+          <div class="btn-row case-links">
+            {project.links.map((l) => <a class="btn btn--primary" href={l.href} rel={l.href.startsWith('http') ? 'noopener' : undefined}>{l.label}</a>)}
+          </div>
+        )}
+      </div>
+    </header>
+
+    <section class="section section--tight case-lead" aria-label="Screens">
+      <div class:list={['wrap', mobileShots ? 'shots-mobile' : 'shots-desktop']}>
+        {mobileShots
+          ? project.shots.map((s, i) => <Screenshot shot={s} eager={i === 0} />)
+          : <Screenshot shot={project.shots[0]} eager />}
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="wrap case-body">
+        <div class="prose">
+          <h2>Context</h2>
+          {project.context.map((para) => <p>{para}</p>)}
+          <h2>{project.contributions.heading}</h2>
+          <ul class="check-list">
+            {project.contributions.items.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+        <aside class="case-side" aria-label="Project summary">
+          <h2 class="side-h">What it delivers</h2>
+          <ul class="check-list">
+            {project.capabilities.map((c) => <li>{c}</li>)}
+          </ul>
+          <h2 class="side-h">Technologies</h2>
+          <ul class="tag-list">
+            {project.stack.map((t) => <li>{t}</li>)}
+          </ul>
+          {project.note && <p class="case-note">{project.note}</p>}
+        </aside>
+      </div>
+    </section>
+
+    {!mobileShots && project.shots.length > 1 && (
+      <section class="section section--surface section--tight" aria-label="More screens">
+        <div class="wrap more-shots">
+          {project.shots.slice(1).map((s) => <Screenshot shot={s} sizes="(min-width: 64rem) 34rem, 100vw" />)}
+        </div>
+      </section>
+    )}
+
+    <nav class="wrap next-project" aria-label="Next project">
+      <span class="eyebrow">Next project</span>
+      <a href={`/projects/${next.slug}/`}>{next.name} <span aria-hidden="true">→</span></a>
+    </nav>
+  </article>
+  <CtaBand />
+</BaseLayout>
+
+<style>
+  .case-head h1 { max-width: none; }
+  .crumb { font-size: var(--step--1); color: var(--muted); margin-bottom: var(--space-3); }
+  .crumb a { color: var(--muted); }
+  .facts { display: grid; gap: var(--space-2) var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); margin: var(--space-4) 0 0; padding-top: var(--space-3); border-top: 1px solid var(--line); }
+  .facts dt { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+  .facts dd { margin: 0.25rem 0 0; color: var(--ink-2); }
+  .case-links { margin-top: var(--space-4); }
+  .shots-mobile { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); align-items: start; }
+  .case-body { display: grid; gap: var(--space-5); grid-template-columns: 1fr; }
+  @media (min-width: 64rem) { .case-body { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); } }
+  .case-body h2 { font-size: var(--step-2); margin-top: 1.4em; }
+  .case-body h2:first-child { margin-top: 0; }
+  .case-side { align-self: start; border-top: 2px solid var(--ink); padding-top: var(--space-2); }
+  @media (min-width: 64rem) { .case-side { position: sticky; top: 6rem; } }
+  .side-h { font-family: var(--mono); font-size: 0.75rem !important; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); font-weight: 500; margin: var(--space-3) 0 0.8rem !important; }
+  .side-h:first-child { margin-top: var(--space-1) !important; }
+  .case-side .check-list li { color: var(--ink-2); font-size: 0.97rem; }
+  .case-note { margin-top: var(--space-3); padding: var(--space-2); background: var(--violet-soft); border-radius: 8px; font-size: var(--step--1); color: var(--ink-2); }
+  .more-shots { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); }
+  .next-project { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; padding-block: var(--space-4); border-top: 1px solid var(--line); }
+  .next-project .eyebrow { margin: 0; }
+  .next-project a { font-family: var(--serif); font-size: var(--step-2); text-decoration: none; color: var(--ink); }
+  .next-project a:hover { color: var(--violet); }
+</style>

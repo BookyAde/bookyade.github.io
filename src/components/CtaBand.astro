@@ -1,0 +1,25 @@
+---
+import { mailto } from '../data/site';
+interface Props { heading?: string; text?: string }
+const { heading = 'Have a problem worth solving?', text = 'Tell me what you are working on, whether it is a project, a role or a research collaboration.' } = Astro.props;
+---
+<section class="section section--night cta" aria-labelledby="cta-heading">
+  <div class="wrap cta-inner">
+    <div>
+      <p class="eyebrow">Work together</p>
+      <h2 id="cta-heading">{heading}</h2>
+      <p>{text}</p>
+    </div>
+    <div class="btn-row">
+      <a class="btn btn--primary" href={mailto('Enquiry from your portfolio')}>Email me</a>
+      <a class="btn" href="/contact/">See enquiry options</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta-inner { display: grid; gap: var(--space-4); align-items: end; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); }
+  .cta h2 { max-width: 20ch; }
+  .cta .btn-row { justify-content: flex-start; }
+  @media (min-width: 60rem) { .cta .btn-row { justify-content: flex-end; } }
+</style>
