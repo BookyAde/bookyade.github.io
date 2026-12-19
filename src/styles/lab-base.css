@@ -1,0 +1,61 @@
+/* Shared base for the /lab/ design-direction prototypes.
+   Colour and type live on each direction's wrapper, not here. */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; }
+img, svg { display: block; max-width: 100%; }
+img { height: auto; }
+h1, h2, h3, h4, p, ul, ol, dl, figure { margin: 0; }
+ul[class], ol[class] { list-style: none; padding: 0; }
+button { font: inherit; }
+.vh { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip-link { position: absolute; left: 1rem; top: -4rem; z-index: 100; padding: .7rem 1rem; border-radius: 8px; background: #fff; color: #101116; font-weight: 700; text-decoration: none; }
+.skip-link:focus { top: 1rem; }
+
+/* ---------- Wordmark ---------- */
+.wm { --wm-dur: 11s; --wm-accent: #7655E8; height: auto; overflow: visible; color: currentColor; }
+.wm-l { fill: currentColor; stroke: var(--wm-accent); stroke-width: 1.4px; vector-effect: non-scaling-stroke; stroke-dasharray: 1 1; stroke-dashoffset: 0; stroke-opacity: 0; transform-box: fill-box; transform-origin: 50% 100%; stroke-linejoin: round; }
+.wm-rule { stroke: var(--wm-accent); stroke-width: 2px; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-dasharray: 1 1; stroke-dashoffset: 0; }
+.wm-dot { fill: var(--wm-accent); opacity: 0; }
+
+@keyframes wm-letter {
+  0%   { stroke-dashoffset: 1; stroke-opacity: 1; fill-opacity: 0; opacity: 1; transform: none; }
+  15%  { stroke-dashoffset: 0; stroke-opacity: 1; fill-opacity: 0; }
+  24%  { fill-opacity: 1; stroke-opacity: 1; }
+  30%  { stroke-opacity: 0; fill-opacity: 1; }
+  88%  { opacity: 1; transform: none; fill-opacity: 1; stroke-opacity: 0; stroke-dashoffset: 0; }
+  95%  { opacity: 0; transform: translateY(-14%); }
+  100% { opacity: 0; transform: translateY(-14%); stroke-dashoffset: 1; }
+}
+@keyframes wm-rule {
+  0%, 22% { stroke-dashoffset: 1; opacity: 1; }
+  34% { stroke-dashoffset: 0; }
+  88% { stroke-dashoffset: 0; opacity: 1; }
+  95%, 100% { stroke-dashoffset: -1; opacity: 1; }
+}
+@keyframes wm-dot {
+  0%, 30% { opacity: 0; transform: translateX(0); }
+  33% { opacity: 1; }
+  60% { opacity: 1; transform: translateX(var(--run)); }
+  64%, 100% { opacity: 0; transform: translateX(var(--run)); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.motion-paused) .wm-l { animation: wm-letter var(--wm-dur) cubic-bezier(.45,.05,.25,1) infinite both; animation-delay: calc(var(--i) * 70ms); }
+  html:not(.motion-paused) .wm-rule { animation: wm-rule var(--wm-dur) ease-in-out infinite both; }
+  html:not(.motion-paused) .wm-dot { animation: wm-dot var(--wm-dur) cubic-bezier(.6,0,.3,1) infinite both; }
+}
+
+/* ---------- Reveal on scroll ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  html.js:not(.motion-paused) .rv:not(.in) { opacity: 0; transform: translateY(18px); }
+  html.js .rv { transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0s); }
+}
+
+/* ---------- Pause switch ---------- */
+.motion-toggle { display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; padding: 0 .85rem; border-radius: 999px; border: 1px solid currentColor; background: transparent; color: inherit; cursor: pointer; font-size: .82rem; font-weight: 600; }
+.motion-toggle svg { width: 14px; height: 14px; fill: currentColor; }
+.motion-toggle .mt-play, .motion-toggle[aria-pressed="true"] .mt-pause { display: none; }
+.motion-toggle[aria-pressed="true"] .mt-play { display: block; }
+@media (prefers-reduced-motion: reduce) { .motion-toggle { display: none; } }
+html.motion-paused *, html.motion-paused *::before, html.motion-paused *::after { animation-play-state: paused !important; }

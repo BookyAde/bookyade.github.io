@@ -1,0 +1,12 @@
+---
+// One switch that pauses every looping animation on the page (WCAG 2.2.2).
+// The choice is remembered on this device. Hidden when the visitor's system
+// already asks for reduced motion, because nothing loops in that case.
+interface Props { class?: string }
+const { class: cls = '' } = Astro.props;
+---
+<button type="button" class:list={['motion-toggle', cls]} aria-pressed="false" data-motion-toggle>
+  <svg class="mt-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="3" width="3" height="10" rx="1" /><rect x="9.5" y="3" width="3" height="10" rx="1" /></svg>
+  <svg class="mt-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6a.6.6 0 0 0 .9.5l7.6-4.8a.6.6 0 0 0 0-1L5.9 2.7a.6.6 0 0 0-.9.5Z" /></svg>
+  <span class="mt-label">Pause animation</span>
+</button>

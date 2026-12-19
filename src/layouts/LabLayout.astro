@@ -1,0 +1,31 @@
+---
+// Layout for the Phase 2 design-direction prototypes under /lab/.
+// These pages are for review only: noindex, excluded from the sitemap,
+// and to be removed before the chosen direction is deployed.
+import '../styles/lab-base.css';
+interface Props { title: string; theme?: string }
+const { title, theme = '#101116' } = Astro.props;
+---
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content={theme} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script is:inline>
+      (function () {
+        var d = document.documentElement; d.classList.add('js');
+        try { if (localStorage.getItem('bk-motion') === 'paused') d.classList.add('motion-paused'); } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <slot />
+    <script>
+      import '../scripts/lab-motion';
+    </script>
+  </body>
+</html>

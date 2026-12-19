@@ -1,0 +1,44 @@
+---
+// Decorative engineering geometry: a fine grid, a few nodes and connectors,
+// with small signal pulses travelling along the connectors. It shows no real
+// architecture and carries no information, so it is hidden from assistive tech.
+interface Props { class?: string; tone?: 'dark' | 'light' }
+const { class: cls = '', tone = 'dark' } = Astro.props;
+const uid = Math.random().toString(36).slice(2, 7);
+const paths = [
+  'M20 300 H160 V180 H300',
+  'M300 180 H440 V80 H580',
+  'M300 180 V340 H520',
+  'M160 300 V420 H360',
+];
+const nodes = [[160, 300], [300, 180], [440, 80], [520, 340], [360, 420], [580, 80]];
+---
+<svg class:list={['circuit', `circuit--${tone}`, cls]} viewBox="0 0 600 480" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <pattern id={`grid-${tone}-${uid}`} width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" class="c-grid" /></pattern>
+  </defs>
+  <rect width="600" height="480" fill={`url(#grid-${tone}-${uid})`} />
+  {paths.map((d) => <path d={d} class="c-line" />)}
+  {paths.map((d, i) => <path d={d} class="c-pulse" pathLength="1" style={`--k:${i}`} />)}
+  {nodes.map(([x, y], i) => <g class="c-node" style={`--k:${i}`}><circle cx={x} cy={y} r="9" class="c-halo" /><circle cx={x} cy={y} r="3.5" class="c-core" /></g>)}
+</svg>
+<style>
+  .circuit { width: 100%; height: 100%; }
+  .c-grid { stroke-width: 1; }
+  .circuit--dark .c-grid { stroke: rgba(255,255,255,.045); }
+  .circuit--light .c-grid { stroke: rgba(16,17,22,.06); }
+  .c-line { fill: none; stroke-width: 1.2; }
+  .circuit--dark .c-line { stroke: rgba(161,139,255,.28); }
+  .circuit--light .c-line { stroke: rgba(118,85,232,.3); }
+  .c-pulse { fill: none; stroke: #a18bff; stroke-width: 2; stroke-linecap: round; stroke-dasharray: .07 .93; stroke-dashoffset: 1; opacity: 0; }
+  .circuit--light .c-pulse { stroke: #7655e8; }
+  .c-core { fill: #a18bff; }
+  .circuit--light .c-core { fill: #7655e8; }
+  .c-halo { fill: none; stroke: #a18bff; stroke-width: 1; opacity: .35; transform-box: fill-box; transform-origin: center; }
+  @keyframes pulse-run { 0% { stroke-dashoffset: 1; opacity: 0; } 8% { opacity: 1; } 70% { opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+  @keyframes halo { 0%, 100% { transform: scale(1); opacity: .35; } 50% { transform: scale(1.5); opacity: 0; } }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html:not(.motion-paused)) .c-pulse { animation: pulse-run 5.5s cubic-bezier(.5,0,.5,1) infinite; animation-delay: calc(var(--k) * 1.3s); }
+    :global(html:not(.motion-paused)) .c-halo { animation: halo 4s ease-in-out infinite; animation-delay: calc(var(--k) * .6s); }
+  }
+</style>

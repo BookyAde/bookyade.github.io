@@ -1,0 +1,18 @@
+---
+// A neutral window frame around a real, sanitised project screenshot.
+import { Image } from 'astro:assets';
+import type { Shot } from '../../data/projects';
+interface Props { shot: Shot; class?: string; sizes?: string; eager?: boolean; label?: string }
+const { shot, class: cls = '', sizes = '(min-width: 64rem) 40rem, 92vw', eager = false, label } = Astro.props;
+---
+<figure class:list={['frame', cls]}>
+  <div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i>{label && <span>{label}</span>}</div>
+  <Image src={shot.src} alt={shot.alt} widths={[480, 800, 1200]} sizes={sizes} format="webp" quality={82} loading={eager ? 'eager' : 'lazy'} />
+</figure>
+<style>
+  .frame { margin: 0; border-radius: 12px; overflow: hidden; background: #1b1d27; box-shadow: 0 1px 0 rgba(255,255,255,.06) inset, 0 24px 60px -24px rgba(8,8,14,.55), 0 0 0 1px rgba(255,255,255,.07); }
+  .frame-bar { display: flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; background: #23252f; }
+  .frame-bar i { width: 8px; height: 8px; border-radius: 50%; background: #4a4d5c; }
+  .frame-bar span { margin-left: 10px; font: 500 11px/1 ui-monospace, monospace; color: #a3a6b4; letter-spacing: .04em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .frame :global(img) { width: 100%; height: auto; display: block; }
+</style>

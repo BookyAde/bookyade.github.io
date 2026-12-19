@@ -1,0 +1,28 @@
+---
+// Animated BOOKYADE wordmark. Each letter is the real glyph outline from the
+// self-hosted display font (see src/data/wordmark.ts). The outline is traced,
+// filled, underlined by a short signal line, held, then cleared, on a loop.
+// With reduced motion, or when the visitor pauses animation, it is shown still.
+import { wordmarks, type WordmarkFont } from '../../data/wordmark';
+interface Props { font: WordmarkFont; class?: string; label?: string; decorative?: boolean }
+const { font, class: cls = '', label = 'BOOKYADE', decorative = false } = Astro.props;
+const wm = wordmarks[font];
+const [vx, vy, vw, vh] = wm.viewBox.split(' ').map(Number);
+const ruleY = vy + vh + 9;
+const id = `wm-${font}-${Math.random().toString(36).slice(2, 7)}`;
+---
+<svg
+  class:list={['wm', cls]}
+  viewBox={`${vx} ${vy} ${vw} ${vh + 14}`}
+  role={decorative ? undefined : 'img'}
+  aria-hidden={decorative ? 'true' : undefined}
+  aria-labelledby={decorative ? undefined : id}
+  focusable="false"
+>
+  {!decorative && <title id={id}>{label}</title>}
+  <g class="wm-letters">
+    {wm.letters.map((l, i) => <path class="wm-l" d={l.d} pathLength="1" style={`--i:${i}`} />)}
+  </g>
+  <line class="wm-rule" x1={vx + 2} x2={vx + vw - 2} y1={ruleY} y2={ruleY} pathLength="1" />
+  <circle class="wm-dot" cx={vx + 2} cy={ruleY} r="3.2" style={`--run:${vw - 4}px`} />
+</svg>
