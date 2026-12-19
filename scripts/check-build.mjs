@@ -29,7 +29,7 @@ for (const file of html) {
 }
 
 const sensitive = [
-  /LEXWORLD/i, /Sidiku/i, /Bountiful/i, /bountifulsupport/i, /UniVied/i, /\b10\.11\.127\.16\b/, /\b172\.25\.80\.1\b/,
+  /LEXWORLD/i, /Sidiku/i, /Bountiful/i, /bountifulsupport/i, /UniVied/i, /chinedu\.k@/i, /\b10\.11\.127\.16\b/, /\b172\.25\.80\.1\b/,
   /Amrita/i, /localhost/i, /BEGIN [A-Z ]*PRIVATE KEY/, /postgres(ql)?:\/\/[^\s"']*@/i, /sk_(live|test)_/, /eyJhbGciOi/,
   /SUPABASE_SERVICE_ROLE/i, /api[_-]?key\s*[:=]\s*["'][A-Za-z0-9]{16,}/i,
 ];
