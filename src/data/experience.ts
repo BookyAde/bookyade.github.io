@@ -24,7 +24,7 @@ export const experience: Role[] = [
     title: 'Backend and Data Engineering',
     org: 'Buildit',
     kind: 'Engagement',
-    points: ['Backend and data engineering work during a fixed-term engagement.'],
+    points: ['Short-term backend and data engineering engagement.'],
   },
   {
     period: 'From June 2026',

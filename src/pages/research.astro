@@ -2,74 +2,65 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { mailto, site } from '../data/site';
-const title = 'Spatiotemporal Variability of Shoreline Changes Along the Bonny Coastline, Rivers State';
+// Title as recorded on the original portfolio. To be checked against the journal before deployment.
+const title = 'Spatiotemporal Variability of Shoreline Changes Along the Bonny-Island Coast, River State';
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'ScholarlyArticle',
   headline: title,
   author: [{ '@type': 'Person', name: 'O. R. Ashiru' }, { '@type': 'Person', name: site.name }],
   datePublished: '2025',
-  isPartOf: { '@type': 'Periodical', name: 'Journal of Earth and Atmospheric Research' },
-  about: ['Shoreline change', 'Coastal geomorphology', 'Remote sensing', 'Niger Delta'],
+  isPartOf: { '@type': 'PublicationIssue', issueNumber: '1', isPartOf: { '@type': 'PublicationVolume', volumeNumber: '8', isPartOf: { '@type': 'Periodical', name: 'Journal of Earth and Atmospheric Research' } } },
+  pagination: '114-133',
+  about: ['Shoreline change', 'Coastal monitoring', 'Remote sensing', 'Rivers State, Nigeria'],
 };
+const interests = [
+  { h: 'Coastal change', items: ['Shoreline change analysis and coastal monitoring', 'Flood and environmental monitoring', 'Marine pollution monitoring'] },
+  { h: 'Remote sensing and mapping', items: ['Remote sensing and GIS', 'Bathymetric surveys and seabed topography visualisation', 'Geophysical and subsurface exploration methods'] },
+  { h: 'Ocean data', items: ['Oceanographic data processing and analysis', 'Sea surface temperature and wave data', 'Python-based scientific analysis and mapping'] },
+];
 ---
-<BaseLayout title="Research" description="Marine science and technology background, research interests, technical research capabilities and the co-authored publication of Alabi Winner Ojichukwu." jsonLd={jsonLd}>
+<BaseLayout title="Research" description="Marine science background, research interests and the co-authored shoreline-change publication of Alabi Winner Ojichukwu." jsonLd={jsonLd}>
   <header class="page-head">
     <div class="wrap">
       <p class="eyebrow">Research</p>
-      <h1>Scientific training that shapes how I engineer</h1>
-      <p class="lede">My academic foundation is in marine science and technology. I continue to work where data, geography and software meet.</p>
+      <h1>Where marine science meets data and software</h1>
+      <p class="lede">My academic foundation is a B.Tech in Marine Science and Technology from the Federal University of Technology, Akure. I continue to work where geospatial analysis, data engineering and technology meet.</p>
     </div>
   </header>
 
   <section class="section section--tight" aria-labelledby="pub-heading">
     <div class="wrap">
-      <p class="eyebrow">Publication</p>
-      <h2 id="pub-heading" class="visually-hidden">Publication</h2>
+      <p class="eyebrow" id="pub-heading">Publication</p>
       <article class="pub">
         <p class="pub-type">Journal article · 2025 · Co-author</p>
-        <h3 class="pub-title">{title}</h3>
+        <h2 class="pub-title">{title}</h2>
         <p class="pub-cite">Ashiru, O. R., &amp; Alabi, W. O. (2025). <em>Journal of Earth and Atmospheric Research</em>, 8(1), 114–133.</p>
         <p class="pub-role">I carried out the technical research and analysis under academic supervision and am a co-author of the paper.</p>
       </article>
       <div class="prose pub-body">
-        <h3>What the study examines</h3>
-        <p>The study analyses how the shoreline along the Bonny coast in Rivers State, Nigeria, has changed over time and space, identifying where the coast has eroded and where it has built up.</p>
-        <p>Shoreline change of this kind matters for coastal communities, infrastructure and planning in the Niger Delta, where erosion and accretion can shift quickly.</p>
+        <h3>What the study covers</h3>
+        <p>The paper examines how the shoreline along the Bonny coastline in Rivers State, Nigeria, has changed across space and time. It is my principal documented example of academic research.</p>
       </div>
     </div>
   </section>
 
-  <section class="section section--surface" aria-labelledby="cap-heading">
+  <section class="section section--surface" aria-labelledby="int-heading">
     <div class="wrap">
       <div class="cols">
         <div>
-          <p class="eyebrow">Capabilities</p>
-          <h2 id="cap-heading">Technical research I can contribute</h2>
-        </div>
-        <ul class="check-list cap-list">
-          <li>Shoreline and coastal change analysis from multi-date satellite imagery</li>
-          <li>Geospatial data preparation, analysis and mapping</li>
-          <li>Scientific data analysis in Python and SQL</li>
-          <li>Research software and data tools that make results repeatable</li>
-          <li>Clear presentation of results for decision makers</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="int-heading">
-    <div class="wrap">
-      <div class="cols">
-        <div>
-          <p class="eyebrow">Interests</p>
+          <p class="eyebrow">Interests and technical experience</p>
           <h2 id="int-heading">Research interests</h2>
+          <p class="muted small">These are research interests and areas of technical experience. They are not a list of commercially delivered surveys or projects.</p>
         </div>
-        <ul class="interests list-plain">
-          <li><h3>Coastal and marine environments</h3><p>Shoreline dynamics, erosion and coastal change in West Africa.</p></li>
-          <li><h3>Environmental data systems</h3><p>Software that turns environmental and geospatial data into usable evidence.</p></li>
-          <li><h3>Applied geospatial analysis</h3><p>Spatial methods that support planning and risk awareness.</p></li>
-        </ul>
+        <div class="interests">
+          {interests.map((g) => (
+            <div class="int-group">
+              <h3>{g.h}</h3>
+              <ul class="check-list">{g.items.map((i) => <li>{i}</li>)}</ul>
+            </div>
+          ))}
+        </div>
       </div>
       <div class="collab">
         <p>Researchers and institutions looking for technical collaboration are welcome to get in touch.</p>
@@ -89,13 +80,12 @@ const jsonLd = {
   .pub-role { font-size: var(--step--1); color: var(--muted); margin: 0; }
   .pub-body { margin-top: var(--space-4); }
   .cols { display: grid; gap: var(--space-4); grid-template-columns: 1fr; }
-  @media (min-width: 64rem) { .cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); } }
+  @media (min-width: 64rem) { .cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr); } }
   .cols h2 { max-width: 16ch; }
-  .cap-list li { font-size: var(--step-1); color: var(--ink-2); margin-bottom: 0.7rem; }
-  .interests { display: grid; gap: var(--space-3); }
-  .interests li { margin: 0; padding-top: 1rem; border-top: 1px solid var(--line); }
-  .interests h3 { margin-bottom: 0.25rem; }
-  .interests p { color: var(--ink-2); margin: 0; }
-  .collab { margin-top: var(--space-5); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding: var(--space-3); background: var(--violet-soft); border-radius: var(--radius); }
+  .interests { display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
+  .int-group { padding-top: 1rem; border-top: 2px solid var(--ink); }
+  .int-group h3 { margin-bottom: 0.6rem; }
+  .int-group li { color: var(--ink-2); }
+  .collab { margin-top: var(--space-5); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding: var(--space-3); background: #fff; border: 1px solid var(--line); border-radius: var(--radius); }
   .collab p { margin: 0; font-size: var(--step-1); font-family: var(--serif); }
 </style>

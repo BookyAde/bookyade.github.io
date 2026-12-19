@@ -17,7 +17,7 @@ import { site } from '../data/site';
     <div class="wrap about-grid">
       <div class="prose">
         <h2>How I work</h2>
-        <p>My background is in marine science and technology. My research involved measuring shoreline change from satellite imagery, and it taught me to define what is being measured, to check that the numbers can be trusted, and to present results in a form someone can act on.</p>
+        <p>I studied Marine Science and Technology at the Federal University of Technology, Akure (FUTA), graduating in 2023 with a B.Tech, Second Class Upper. My research involved measuring shoreline change from satellite imagery, and it taught me to define what is being measured, to check that the numbers can be trusted, and to present results in a form someone can act on.</p>
         <p>I bring the same habits to software. Since March 2026 I have worked as an independent software developer and as CTO of the Organization of Marine Science Professionals. I have designed and built a hospitality operations platform end to end, and I now work as a Software Developer in the team at Gurugeeks.</p>
         <p>My focus is practical engineering: understanding the problem, choosing a sensible architecture, building it properly and keeping it maintainable. I am steadily growing into broader technical leadership through the products and systems I am responsible for.</p>
       </div>
@@ -26,7 +26,7 @@ import { site } from '../data/site';
           <div><dt>Name</dt><dd>{site.name}</dd></div>
           <div><dt>Professional identity</dt><dd>{site.brand}</dd></div>
           <div><dt>Title</dt><dd>{site.title}</dd></div>
-          <div><dt>Academic background</dt><dd>Marine Science and Technology</dd></div>
+          <div><dt>Education</dt><dd>B.Tech Marine Science and Technology, Second Class Upper<br />Federal University of Technology, Akure (FUTA), 2017–2023</dd></div>
         </dl>
       </aside>
     </div>
@@ -50,6 +50,16 @@ import { site } from '../data/site';
           </li>
         ))}
       </ol>
+      <div class="edu" id="education">
+        <p class="eyebrow">Education</p>
+        <div class="tl-item">
+          <p class="tl-period">2017 to 2023</p>
+          <div>
+            <h3>B.Tech Marine Science and Technology <span class="tl-org">· Federal University of Technology, Akure (FUTA)</span></h3>
+            <p class="tl-kind">Second Class Upper</p>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -93,6 +103,8 @@ import { site } from '../data/site';
   .tl-kind { font-size: var(--step--1); color: var(--muted); margin-bottom: 0.6rem; }
   .tl-item .check-list { margin: 0; }
   .tl-item .check-list li { color: var(--ink-2); }
+  .edu { margin-top: var(--space-5); }
+  .edu .tl-item { border-top: 1px solid var(--line); }
   .skills { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); margin-top: var(--space-4); }
   .skill-block h3 { padding-top: 1rem; border-top: 2px solid var(--ink); }
   .skill-group { margin-bottom: 1.1rem; }

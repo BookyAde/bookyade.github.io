@@ -8,6 +8,7 @@ export const site = {
   url: 'https://bookyade.github.io',
   email: 'alabiwinner9@gmail.com',
   github: 'https://github.com/bookyade',
+  // TODO before deployment: owner to verify this LinkedIn address is current.
   linkedin: 'https://linkedin.com/in/bookyade',
   description:
     'Alabi Winner Ojichukwu (BOOKYADE) is a software engineer and technology solutions developer building software products, business systems and data-driven solutions.',
