@@ -32,7 +32,10 @@ export const serviceGroups: ServiceGroup[] = [
       },
     ],
     deliverables: ['A responsive site or application, tested on phone and desktop', 'An admin area where your team manages content or data', 'Deployment to your hosting and domain', 'Handover notes so your team, or another developer, can carry on'],
-    evidence: [{ label: 'OMSP Institutional Platform', href: '/projects/omsp/', what: 'public website, application forms and admin platform' }],
+    evidence: [
+      { label: 'OMSP Institutional Platform', href: '/projects/omsp/', what: 'public website, application forms and admin platform' },
+      { label: 'RoyalRide', href: '/projects/royalride/', what: 'company website and a staff admin panel for a ride-hailing service' },
+    ],
     cta: { label: 'Build a website or web app', href: mailto('Project enquiry: website or web application') },
   },
   {
@@ -57,6 +60,7 @@ export const serviceGroups: ServiceGroup[] = [
     evidence: [
       { label: 'Keystone OS', href: '/projects/keystone-os/', what: 'hospitality operations: POS, front desk, bookings, stores and accounting, running offline on a local network' },
       { label: 'Care Operations Platform', href: '/projects/care-operations-platform/', what: 'visit verification, shifts and messaging for a care agency' },
+      { label: 'RoyalRide', href: '/projects/royalride/', what: 'ride-hailing operations: driver vetting, live SOS, complaints, finance, analytics and audit log' },
     ],
     cta: { label: 'Build a business system', href: mailto('Project enquiry: business system') },
   },
@@ -82,6 +86,7 @@ export const serviceGroups: ServiceGroup[] = [
     evidence: [
       { label: 'SentinelStream', href: '/projects/sentinelstream/', what: 'event ingestion, queues, retries, dead-letter handling and replay' },
       { label: 'OMSP Institutional Platform', href: '/projects/omsp/', what: 'database, authentication and submission reporting' },
+      { label: 'RoyalRide', href: '/projects/royalride/', what: 'FastAPI backend with server-set fares, a Paystack-funded wallet and about 1,470 tests' },
     ],
     cta: { label: 'Discuss a backend or data project', href: mailto('Project enquiry: backend or data engineering') },
   },
@@ -129,7 +134,7 @@ export const serviceGroups: ServiceGroup[] = [
     deliverables: ['Automated workflows with clear failure alerts', 'Plans and architecture documents you can act on', 'Audit findings ranked by priority', 'Regular fixes and improvements on an agreed schedule'],
     evidence: [
       { label: 'OMSP Institutional Platform', href: '/projects/omsp/', what: 'automated email, form workflows and certificate generation' },
-      { label: 'RoyalRide', href: '/projects/royalride/', what: 'ride-hailing product and company website, built end to end as technical lead' },
+      { label: 'RoyalRide', href: '/projects/royalride/', what: 'ride-hailing platform: mobile app, backend, admin panel and website, built end to end' },
     ],
     cta: { label: 'Automate a process or discuss a project', href: mailto('Project enquiry: automation, consulting or support') },
   },

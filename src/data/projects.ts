@@ -12,12 +12,23 @@ import rideHome from '../assets/work/royalride/ride-prototype-home.png';
 import rideRole from '../assets/work/royalride/ride-prototype-choose-role.png';
 import rideWallet from '../assets/work/royalride/ride-prototype-wallet.png';
 import rideSite from '../assets/work/royalride/royalride-website-home.png';
+import rrBooking from '../assets/work/royalride/royalride-app-booking.png';
+import rrWallet from '../assets/work/royalride/royalride-app-wallet.png';
+import rrSafety from '../assets/work/royalride/royalride-app-safety.png';
+import rrDrive from '../assets/work/royalride/royalride-app-drive.png';
+import rrAnalytics from '../assets/work/royalride/royalride-admin-analytics.png';
+import rrFinance from '../assets/work/royalride/royalride-admin-finance.png';
+import rrPricing from '../assets/work/royalride/royalride-admin-pricing.png';
+import rrRegister from '../assets/work/royalride/royalride-admin-register.png';
+import rrSos from '../assets/work/royalride/royalride-admin-live-sos.png';
 
 export interface Shot {
   src: ImageMetadata;
   alt: string;
   caption: string;
   device?: 'desktop' | 'mobile';
+  /** Optional heading that groups screens on the case study page. */
+  group?: string;
 }
 
 export interface Project {
@@ -233,62 +244,102 @@ export const projects: Project[] = [
   {
     slug: 'royalride',
     name: 'RoyalRide',
-    kicker: 'Ride-hailing service, designed and built end to end',
+    kicker: 'Ride-hailing platform: mobile app, backend, admin panel and website',
     role: 'Technical lead: designed and built end to end',
     period: '2026',
-    status: 'Early access in Aba',
+    status: 'Early access in Aba. Android tester builds; backend deployed.',
     summary:
-      'A ride-hailing service for keke and car rides in Aba, Abia State, with the fare shown before booking and payment from an in-app wallet. As technical lead for the Royal Ride firm, I designed and built it end to end.',
+      'A ride-hailing platform for keke and car rides in Aba, Abia State. As technical lead for the Royal Ride firm, I designed and built all of it on my own: the rider and driver mobile app, the backend API, the staff admin panel and the company website.',
     context: [
-      'Royal Ride is a ride-hailing service starting in Aba. I am the technical lead for the firm, and I designed and built the product end to end on my own.',
-      'I built the company’s public website, royalride.tech. It explains the service to riders and vehicle owners in Aba, covers safety and the wallet, and invites early-access enquiries by email.',
-      'This portfolio also shows an interactive interface prototype of the rider app, published in this site’s repository under the working name Wayfare.',
+      'Royal Ride lets riders book a keke or a car, see the fare before booking, and pay from a prepaid wallet. Drivers apply with photo documents and are approved by staff before they can go online. Safety is built in, with SOS alerts, trusted contacts and trip-sharing links.',
+      'I am the technical lead for the firm, and I built every part myself: the product design, a FastAPI backend of about 25,000 lines of Python with 54 database migrations, a React Native app of about 16,600 lines, a staff admin panel, the public website, and a backend test suite of about 1,470 tests.',
+      'The screens below come from the live website, the app as shown on that website, and the admin panel running on a local demo database. Every name and figure in the admin screens is generated demo data, not real riders or real revenue.',
     ],
     contributions: {
       heading: 'What I built',
       items: [
-        'The royalride.tech website, with pages for riders, vehicle owners, safety, an FAQ and legal policies.',
-        'An onboarding flow with phone or email sign-up, one-time-code verification and a choice between riding and listing a keke.',
-        'Address, notification, location, passcode and biometric setup steps.',
-        'A rider dashboard with Home, Activity, Wallet and Account sections that share one wallet state.',
+        'Rider and driver app (React Native, Expo): phone sign-up with one-time codes, a 4-digit passcode and biometric unlock, Mapbox maps and place search, booking with an up-front fare, live ride tracking, ratings, SOS, trusted contacts, trip sharing and push notifications.',
+        'Driver side of the app: vehicle registration with live photos and documents, going online with live location, nearby requests for the same vehicle type, and accepting, starting and completing rides.',
+        'Backend (FastAPI, PostgreSQL): server-set fares from road distance, so a rider pays exactly the quoted price; a wallet funded only through signed Paystack webhooks; the fare held at booking and charged at the end; driver earnings and platform commission.',
+        'Account security: short-lived access tokens with rotating refresh tokens and reuse detection, server-side weak-passcode checks, rate limits and log redaction.',
+        'Staff admin panel: driver application review, in-person registration with camera capture, rides with cancel and reassign, live SOS on a map, flagged ratings, a complaints inbox, financial oversight, analytics, staff roles and an audit log of every staff action.',
+        'Pricing management: per-vehicle prices with a live preview of what trips would cost, a required reason, passcode and emailed code for every change, and version history.',
+        'The royalride.tech website (Astro), with pages for riders, vehicle owners, safety, an FAQ and legal policies.',
+        'An early interactive prototype of the rider app, published in this site’s repository under the working name Wayfare.',
       ],
     },
     capabilities: [
-      'A live public website for the company',
-      'Clickable end-to-end prototype walkthrough rather than static mock-ups',
-      'Separate paths for riders and keke owners from the first screens',
+      'Fares are set by the server and locked in the quote, so the client never names its own price',
+      'Only Paystack’s signed webhook can credit a wallet',
+      'Drivers must be approved by staff, and approval is checked at every driving action',
+      'Every staff action is recorded in an audit log',
     ],
-    stack: ['React', 'Tailwind CSS'],
-    note: 'The website screenshot was taken from the live site on 19 December 2026. The prototype screens show interface design, not the production system.',
+    architecture: {
+      heading: 'How the platform fits together',
+      rows: [
+        { label: 'Riders and drivers', steps: [
+          { name: 'Mobile app', detail: 'React Native with Expo, Mapbox maps, push notifications' },
+          { name: 'Backend API', detail: 'FastAPI, with WebSockets for ride tracking' },
+          { name: 'Database', detail: 'PostgreSQL with SQLAlchemy and Alembic migrations' },
+        ] },
+        { label: 'Money, maps and documents', steps: [
+          { name: 'Paystack', detail: 'Wallet top-ups, credited only by the signed webhook' },
+          { name: 'Mapbox', detail: 'Road distance for server-side fares' },
+          { name: 'Cloudflare R2', detail: 'Driver documents, uploaded and viewed through short-lived links' },
+        ] },
+        { label: 'Staff and the public', steps: [
+          { name: 'Admin panel', detail: 'Server-rendered pages with htmx, Alpine.js and Chart.js, in the same backend' },
+          { name: 'Website', detail: 'royalride.tech, built with Astro' },
+        ] },
+      ],
+      note: 'Simplified from the project’s own code and documentation.',
+    },
+    stack: ['React Native', 'Expo', 'NativeWind', 'Python', 'FastAPI', 'PostgreSQL', 'SQLAlchemy', 'Alembic', 'Paystack', 'Mapbox', 'Cloudflare R2', 'htmx', 'Alpine.js', 'Chart.js', 'Astro'],
+    note: 'Website screenshot taken from the live site on 19 December 2026. App screens are as shown on royalride.tech. Admin screens use generated demo data; some phone numbers and plates are covered even so.',
     links: [
       { label: 'Visit royalride.tech', href: 'https://royalride.tech/' },
-      { label: 'Open the interactive prototype', href: '/rride/' },
+      { label: 'Open the early prototype', href: '/rride/' },
     ],
     shots: [
-      {
-        src: rideSite,
+      { src: rideSite, group: 'Company website', device: 'desktop',
         alt: 'RoyalRide website home page with the headline Keke and car rides in Aba, with the fare shown before you book, a street photo of Aba and a phone showing the booking screen',
-        caption: 'The royalride.tech website, home page.',
-        device: 'desktop',
-      },
-      {
-        src: rideHome,
+        caption: 'The royalride.tech website, home page.' },
+      { src: rrBooking, group: 'Rider and driver app', device: 'mobile',
+        alt: 'Royal Ride app booking screen with a map, a Where to panel with pickup and destination, and a choice of keke or car',
+        caption: 'Booking: pickup, destination, keke or car.' },
+      { src: rrWallet, group: 'Rider and driver app', device: 'mobile',
+        alt: 'Royal Ride app wallet screen with a hidden balance, a Top up button, Paystack options for card, bank transfer and USSD, and a fare held then charged timeline',
+        caption: 'Wallet: Paystack top-ups and the fare hold.' },
+      { src: rrSafety, group: 'Rider and driver app', device: 'mobile',
+        alt: 'Royal Ride app during a ride, showing the route on a map, the destination, the number of trusted contacts and a large SOS button',
+        caption: 'On a ride: trusted contacts and SOS.' },
+      { src: rrDrive, group: 'Rider and driver app', device: 'mobile',
+        alt: 'Royal Ride app vehicle registration checklist with live photo, NIN and ID document, vehicle photo, proof of ownership, guarantor and next of kin',
+        caption: 'Driver side: registering a vehicle.' },
+      { src: rrAnalytics, group: 'Staff admin panel (demo data)', device: 'desktop',
+        alt: 'Royal Ride admin analytics page with totals for rides, cancellations, revenue, new accounts and complaints, and charts of rides per day, how rides ended, revenue per day, keke or car, rides by hour and driver applications',
+        caption: 'Analytics over a chosen period. Figures are demo data.' },
+      { src: rrSos, group: 'Staff admin panel (demo data)', device: 'desktop',
+        alt: 'Royal Ride admin Live SOS page with a map of Aba showing two alert locations and a list of active alerts, with phone numbers and plates covered',
+        caption: 'Live SOS on a map. Phone numbers and plates covered.' },
+      { src: rrPricing, group: 'Staff admin panel (demo data)', device: 'desktop',
+        alt: 'Royal Ride admin pricing page for keke fares, with current prices, a form to change them, a required reason, and a table comparing what trips cost now and after the change',
+        caption: 'Pricing, with a preview of every change before it is saved.' },
+      { src: rrFinance, group: 'Staff admin panel (demo data)', device: 'desktop',
+        alt: 'Royal Ride admin financial oversight page showing total wallet balances, money held for active rides, revenue, refunds, top-ups and ride charges',
+        caption: 'Financial oversight. Figures are demo data.' },
+      { src: rrRegister, group: 'Staff admin panel (demo data)', device: 'desktop',
+        alt: 'Royal Ride admin Register a person form at the vehicle and documents step, with plate number, NIN, ID document type and photo uploads, and a summary panel',
+        caption: 'Registering a driver in person, step 4 of 5.' },
+      { src: rideHome, group: 'Early prototype (Wayfare)', device: 'mobile',
         alt: 'Rider app prototype home screen with a map, destination shortcuts for market, school, work and errands, a prompt to fund the wallet and a Where to search box',
-        caption: 'Prototype: rider home screen.',
-        device: 'mobile',
-      },
-      {
-        src: rideRole,
+        caption: 'Prototype: rider home screen.' },
+      { src: rideRole, group: 'Early prototype (Wayfare)', device: 'mobile',
         alt: 'Rider app prototype onboarding screen asking How will you use Wayfare, with options I want to ride and I own a keke',
-        caption: 'Prototype: choosing a role during onboarding.',
-        device: 'mobile',
-      },
-      {
-        src: rideWallet,
+        caption: 'Prototype: choosing a role during onboarding.' },
+      { src: rideWallet, group: 'Early prototype (Wayfare)', device: 'mobile',
         alt: 'Rider app prototype wallet screen with a balance card, fund wallet button, promo code entry and a transaction list',
-        caption: 'Prototype: wallet and transactions.',
-        device: 'mobile',
-      },
+        caption: 'Prototype: wallet and transactions.' },
     ],
     featured: false,
   },
